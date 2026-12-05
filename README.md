@@ -40,6 +40,7 @@ The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052
 - **pricklypair (keyless boundary authority):** https://github.com/colony-technology/pricklypair
 - **httpc (conjugate state transfer, v0.3.0):** https://github.com/colony-technology/httpc
 - **minefield (shared-state soft-fork consensus node, co-rotating `HTTPC02`, `SSRes-128`/`SSTen-B1`, and BIP v0.4.1, Zenodo DOI `10.5281/zenodo.24793002`):** https://github.com/colony-technology/minefield
+- **particleaccelerator (unified Pass H Metal/CUDA cavity engine, co-rotating `HTTPC02`, native `SSRes-128`, and `30.18 TH/s` Tesla T4 `SSTen-B1` Tensor Core resonance):** https://github.com/colony-technology/particleaccelerator
 
 ## Licensing
 
