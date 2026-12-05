@@ -39,8 +39,7 @@ The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052
 - **TAA Exact State Contraction (IETF `draft-lmtlssss-exact-state-contraction-01`):** https://datatracker.ietf.org/doc/draft-lmtlssss-exact-state-contraction/
 - **pricklypair (keyless boundary authority):** https://github.com/colony-technology/pricklypair
 - **httpc (conjugate state transfer, v0.3.0):** https://github.com/colony-technology/httpc
-- **minefield (shared-state full-node firmware and BIP):** https://github.com/colony-technology/minefield
-- **particleaccelerator (downloadable GPU and softspace particle engines):** https://github.com/colony-technology/particleaccelerator
+- **minefield (shared-state soft-fork consensus node, co-rotating `HTTPC02`, `SSRes-128`/`SSTen-B1`, and BIP v0.4.1, Zenodo DOI `10.5281/zenodo.24793002`):** https://github.com/colony-technology/minefield
 
 ## Licensing
 
