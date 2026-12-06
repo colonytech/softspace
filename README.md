@@ -35,7 +35,7 @@ The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052
 
 ## Connected Stack
 
-- **Aquarius Core (Paper 2.1.0, 274 Lean 4.35.0 proofs across 21 modules, Theorems A0–A25, Engine 1.4.0):** https://github.com/aquariuslab/aquarius (DOI `10.5281/zenodo.24807975`, Concept DOI `10.5281/zenodo.24620018`)
+- **Aquarius Core (Paper 2.1.0, 274 Lean 4.35.0 proofs across 21 modules, Theorems A0–A25, Engine 1.4.0):** https://github.com/aquariuslab/aquarius (DOI `10.5281/zenodo.24888654`, Concept DOI `10.5281/zenodo.24620018`)
 - **TAA Exact State Contraction (IETF `draft-lmtlssss-exact-state-contraction-01`):** https://datatracker.ietf.org/doc/draft-lmtlssss-exact-state-contraction/
 - **pricklypair (keyless boundary authority):** https://github.com/colony-technology/pricklypair
 - **httpc (conjugate state transfer, v0.3.0):** https://github.com/colony-technology/httpc
