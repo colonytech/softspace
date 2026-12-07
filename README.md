@@ -51,7 +51,9 @@ The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052
 
 ## Connected Stack
 
-- **Aquarius Core (Paper 2.2.0, 290 Lean 4.35.0 proofs across 22 modules, Theorems A0–A26, Engine 1.4.0):** https://github.com/aquariuslab/aquarius (DOI `10.5281/zenodo.24888654`, Concept DOI `10.5281/zenodo.24620018`)
+- **pure `softspace` reference corpus (`softspace-program-training-examples`):** https://github.com/libdense/softspace-program-training-examples — 7 verified pure-`softspace` C11/Python bijective primitives (`01_pass_h_cavity.c` through `07_softspace_micro_vm.py`) + 10,000-round `neon_ipr_swarm.c` (`inv_err = 0`, `interior_bits_erased = 0`, `external_disk_bytes = 0`).
+- **universal-primitives ABI & combinatorial core (`ipr_softspace_hybrid`):** https://github.com/libdense/ipr_softspace_hybrid — `include/softspace_abi.h`, `src/pure_softspace_core.c`, `docs/softspace_toolchain_optimization_guide.md`, `fmm_flip/` (8/8 verified tensor-rank certificates), `conway99/` (`c99_verify.py`), and `python/ipr_theorems.py` (190/190 Andrews-Curtis certificates).
+- **aquarius core (Paper 2.2.0, 290 Lean 4.35.0 proofs across 22 modules, Theorems A0–A26, Engine 1.4.0):** https://github.com/aquariuslab/aquarius (DOI `10.5281/zenodo.24888654`, Concept DOI `10.5281/zenodo.24620018`)
 - **TAA Exact State Contraction (IETF `draft-lmtlssss-exact-state-contraction-01`):** https://datatracker.ietf.org/doc/draft-lmtlssss-exact-state-contraction/
 - **pricklypair (keyless boundary authority):** https://github.com/colony-technology/pricklypair
 - **httpc (conjugate state transfer, v0.3.0):** https://github.com/colony-technology/httpc
