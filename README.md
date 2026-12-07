@@ -2,13 +2,13 @@
 
 Boundary-locked and nested reversible state spaces, quotient spine execution, and verifiable cavity memory.
 
-**Current Revision:** `draft-lmtlssss-softspace-01` (Softerspace & Softspace v2, Submission `173818`, State: `Confirmed`, 7 December 2026)  
+**Current Revision:** `draft-lmtlssss-softspace-01` (Softerspace & Softspace v2, Submission `173836`, State: `Posted`, 7 December 2026)  
 **IETF HTML (`-01`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-01  
 **Archival Revision:** `draft-lmtlssss-softspace-00` (Submission `173609`, State: `Posted`, 3 December 2026)  
 **IETF Datatracker:** https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/  
 **IETF HTML (`-00`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-00  
-**Zenodo Record (`-00`):** https://zenodo.org/record/24782017  
-**Zenodo DOI (`-00`):** `10.5281/zenodo.24782017` (Concept DOI: `10.5281/zenodo.24782016`)  
+**Zenodo Record (`-01`):** https://zenodo.org/record/24958328  
+**Zenodo DOI (`-01`):** `10.5281/zenodo.24958328` (Concept DOI: `10.5281/zenodo.24782016`, archival `-00`: `10.5281/zenodo.24782017`)  
 **Author:** `lmtlssss` (`colony.technology`, `lmtlssss@colony.technology`)
 
 ## Overview
@@ -36,8 +36,8 @@ The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052
 
 ## Repository Contents
 
-- `draft-lmtlssss-softspace-01.xml`: Canonical RFC XML v3 source of revision `-01` (Softerspace & Softspace v2), submitted to IETF Datatracker (`ID 173818`).
-- `receipts/ietf-submission-173818.json`, `receipts/ietf-post-status-01.json`, `receipts/ietf-datatracker-receipts-01.json`: Live Datatracker `-01` submission, confirmation/post status, and SHA-256/MD5 provenance bundle.
+- `draft-lmtlssss-softspace-01.xml`: Canonical RFC XML v3 source of revision `-01` (Softerspace & Softspace v2), submitted to IETF Datatracker (`ID 173836`).
+- `receipts/ietf-submission-173836.json`, `receipts/ietf-post-status-01.json`, `receipts/ietf-datatracker-receipts-01.json`, `receipts/zenodo-publication-receipt-01.json`: Live Datatracker `-01` (`Posted`) and Zenodo (`10.5281/zenodo.24958328`) SHA-256/MD5 provenance bundle.
 - `draft-lmtlssss-softspace-01.txt`: Compiled RFC plaintext (`xml2rfc 3.35.0`).
 - `draft-lmtlssss-softspace-01.html`: Rendered HTML specification.
 - `draft-lmtlssss-softspace-00.xml`: Archival RFC XML v3 source submitted to IETF Datatracker.
@@ -53,7 +53,7 @@ The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052
 
 - **pure `softspace` reference corpus (`softspace-program-training-examples`):** https://github.com/libdense/softspace-program-training-examples — 7 verified pure-`softspace` C11/Python bijective primitives (`01_pass_h_cavity.c` through `07_softspace_micro_vm.py`) + 10,000-round `neon_ipr_swarm.c` (`inv_err = 0`, `interior_bits_erased = 0`, `external_disk_bytes = 0`).
 - **universal-primitives ABI & combinatorial core (`ipr_softspace_hybrid`):** https://github.com/libdense/ipr_softspace_hybrid — `include/softspace_abi.h`, `src/pure_softspace_core.c`, `docs/softspace_toolchain_optimization_guide.md`, `fmm_flip/` (8/8 verified tensor-rank certificates), `conway99/` (`c99_verify.py`), and `python/ipr_theorems.py` (190/190 Andrews-Curtis certificates).
-- **aquarius core (Paper 2.2.0, 290 Lean 4.35.0 proofs across 22 modules, Theorems A0–A26, Engine 1.4.0):** https://github.com/aquariuslab/aquarius (DOI `10.5281/zenodo.24888654`, Concept DOI `10.5281/zenodo.24620018`)
+- **aquarius core (Paper 2.2.0, 290 Lean 4.35.0 proofs across 22 modules, Theorems A0–A26, Engine 1.4.0):** https://github.com/aquariuslab/aquarius (DOI `10.5281/zenodo.24958314`, Concept DOI `10.5281/zenodo.24620018`)
 - **TAA Exact State Contraction (IETF `draft-lmtlssss-exact-state-contraction-01`):** https://datatracker.ietf.org/doc/draft-lmtlssss-exact-state-contraction/
 - **pricklypair (keyless boundary authority):** https://github.com/colony-technology/pricklypair
 - **httpc (conjugate state transfer, v0.3.0):** https://github.com/colony-technology/httpc

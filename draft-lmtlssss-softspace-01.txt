@@ -9,13 +9,14 @@ Expires: 10 June 2027
 
 
  Softspace and Softerspace: Boundary-Locked and Nested Reversible State
-     Spaces, Quotient Spine Execution, and Verifiable Cavity Memory
+Spaces, Quotient Spine Execution, Pure-Softspace Training, Boundary-Cut
+                  Fanout, and Verifiable Cavity Memory
                       draft-lmtlssss-softspace-01
 
 Abstract
 
-   This document specifies a portable wire format and execution model
-   for softspace, a boundary-locked reversible state space with
+   This document specifies a portable wire format, ABI, and execution
+   model for softspace, a boundary-locked reversible state space with
    cryptographically verified cavity memory, and for softerspace
    (Softspace^2), a softspace nested inside a softspace to depth d.
    Every interior step is a bijection, and a finite composition of
@@ -23,17 +24,39 @@ Abstract
    bits and the Landauer floor (k_B T ln 2 per erased bit) applies only
    at one declared boundary cut.
 
-   Nesting splits into two regimes.  Raw byte-in-byte wrapping of
-   16-byte particle records inside 7-byte outer payload slots expands
-   storage by at least (16/7)^d (Obstruction Theorem 1).  Copy-on-write
-   XOR sub-cavities, zero-byte trit channels, composite bijections,
-   holographic residual towers, and recursive speculative rollback keep
-   inv_err = 0 while they multiply cavity density (204.48x at 256 sub-
-   cavities), host a zero-byte control plane, raise spectral precision
-   by 36.27 dB, and isolate speculative rollback.  This revision also
-   defines the Softspace v2 codec, integrity, and allocator extensions,
-   updates the measured reference regimes, and specifies the backwards-
-   compatible deterministic CBOR and COSE schema aquarius.softspace.v2.
+   Nesting and mutable state evolution obey two structural bounds.  Raw
+   byte-in-byte wrapping of 16-byte particle records inside 7-byte outer
+   payload slots expands storage by at least (16/7)^d (Obstruction
+   Theorem 1), and direct micro-gradient updates on coarse first-stage
+   PH_HOLO slabs stall under 6-bit spectral quantization (Obstruction
+   Theorem 2).  Copy-on-write XOR sub-cavities (N2), orthogonal zero-
+   byte trit channels (N3a), composite bijections and reversible
+   activation coupling (N3b), multi-scale holographic residual towers
+   (N4 Full-H32), and recursive isolated speculative cavities (N5) keep
+   inv_err = 0 and external_disk_bytes = 0 B while multiplying cavity
+   density (204.48x at 256 sub-cavities), lifting spectral precision by
+   +36.27 dB to 70.23 dB SNR (75.46 dB on smooth phase LUTs), cutting
+   deep activation VRAM by 8.0x to 42.67x, and supporting complete
+   neural training, zero-history prehistory rewind (t < 0), and
+   combinatorial discovery strictly inside RAM and VRAM.
+
+   This revision defines the five-invariant Pure-Softspace execution
+   contract, Softspace v2 extensions IMP-1 through IMP-8—covering zero-
+   ULP BF16 packing, quotient-preserving 128-bit seals, keyed 32-bit ARX
+   MACs, PH_HOLO v2 trits, coalescing slab allocation, sub-cavity wire
+   operations, the asymmetric CPU+GPU narrow-waist ABI and portable
+   .n4ss checkpoint format (IMP-7), and multi-observer boundary-cut
+   fanout reduction with deterministic integer multi-dimensional
+   particle topologies (IMP-8)—updates all six measured reference
+   regimes, and specifies the backwards-compatible deterministic CBOR
+   and COSE schema aquarius.softspace.v2.
+
+
+
+lmtlssss                  Expires 10 June 2027                  [Page 1]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
 
 Status of This Memo
 
@@ -49,14 +72,6 @@ Status of This Memo
    and may be updated, replaced, or obsoleted by other documents at any
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
-
-
-
-
-lmtlssss                  Expires 10 June 2027                  [Page 1]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
 
    This Internet-Draft will expire on 10 June 2027.
 
@@ -76,36 +91,21 @@ Copyright Notice
 
 Table of Contents
 
-   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   3
+   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   4
    2.  Conventions and Requirements Language . . . . . . . . . . . .   4
-   3.  Terminology and System Model  . . . . . . . . . . . . . . . .   4
-   4.  Separating Equivalence, Contraction, and Physical
-           Throughput  . . . . . . . . . . . . . . . . . . . . . . .   5
-   5.  Softerspace: Nested Reversible State Spaces (Softspace^2) . .   6
+   3.  Terminology and System Model  . . . . . . . . . . . . . . . .   5
+   4.  Separating Equivalence, Contraction, Fanout, and Physical
+           Throughput  . . . . . . . . . . . . . . . . . . . . . . .   7
+   5.  Softerspace: Nested Reversible State Spaces (Softspace^2) . .   8
      5.1.  Formal Nesting Model and Pure-Softspace Execution
-           Invariant . . . . . . . . . . . . . . . . . . . . . . . .   6
+           Invariant . . . . . . . . . . . . . . . . . . . . . . . .   8
      5.2.  Obstruction Theorem 1 (N1 Raw Byte-in-Byte Pass H
-           Nesting)  . . . . . . . . . . . . . . . . . . . . . . . .   7
-     5.3.  Multiplying Softerspace Topologies (N2 through N5)  . . .   7
+           Nesting)  . . . . . . . . . . . . . . . . . . . . . . . .   9
+     5.3.  Multiplying Softerspace Topologies (N2 through N5)  . . .   9
        5.3.1.  N2: Zero-Copy Virtual Sub-Cavities via Bijective XOR
-               Deltas  . . . . . . . . . . . . . . . . . . . . . . .   8
+               Deltas  . . . . . . . . . . . . . . . . . . . . . . .  10
        5.3.2.  N3a: Orthogonal Zero-Byte Trit-Channel Nesting (Fractal
-               Trit-in-Trit) . . . . . . . . . . . . . . . . . . . .   9
-       5.3.3.  N3b: Composite Bijection Nesting (E_out o E_in) . . .   9
-       5.3.4.  N4: Multi-Scale Holographic Residual Tower  . . . . .  10
-       5.3.5.  N5: Recursive IPR-in-IPR Speculative Rollback . . . .  10
-       5.3.6.  Unified Softspace^2 Architecture (N2 + N3a + N4 +
-               N5) . . . . . . . . . . . . . . . . . . . . . . . . .  11
-   6.  Softspace v2 Codec, Integrity, and Allocator Extensions (IMP-1
-           through IMP-6)  . . . . . . . . . . . . . . . . . . . . .  11
-     6.1.  IMP-1: Zero-ULP 7-in-2 and Warp-Aligned 32-in-10 BF16
-           Packing . . . . . . . . . . . . . . . . . . . . . . . . .  12
-     6.2.  IMP-2: Quotient-Preserving 128-bit CRT and ARX Feistel
-           Seal  . . . . . . . . . . . . . . . . . . . . . . . . . .  13
-     6.3.  IMP-3: Keyed 32-bit ARX MAC and Dense-64 / Dense-88
-           Particle Carriers . . . . . . . . . . . . . . . . . . . .  13
-     6.4.  IMP-4: PH_HOLO v2 Zero-Byte Trit-Channel Spectral Residual
-           Boost . . . . . . . . . . . . . . . . . . . . . . . . . .  14
+               Trit-in-Trit) . . . . . . . . . . . . . . . . . . . .  11
 
 
 
@@ -114,54 +114,54 @@ lmtlssss                  Expires 10 June 2027                  [Page 2]
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
+       5.3.3.  N3b: Composite Bijection Nesting (E_out o E_in) and
+               Reversible Coupling . . . . . . . . . . . . . . . . .  12
+       5.3.4.  N4: Multi-Scale Holographic Residual Tower  . . . . .  12
+       5.3.5.  N5: Recursive IPR-in-IPR Speculative Rollback . . . .  13
+       5.3.6.  Unified Softspace^2 Architecture (N2 + N3a + N4 +
+               N5) . . . . . . . . . . . . . . . . . . . . . . . . .  13
+     5.4.  Obstruction Theorem 2 (Gradient-Accumulation Precision
+           Cliff on First-Stage PH_HOLO) . . . . . . . . . . . . . .  14
+     5.5.  Pure-Softspace Hybrid-Swarm Training and Reversible
+           Activation Coupling . . . . . . . . . . . . . . . . . . .  14
+   6.  Softspace v2 Codec, Integrity, Allocator, ABI, and
+           Boundary-Fanout Extensions (IMP-1 through IMP-8)  . . . .  15
+     6.1.  IMP-1: Zero-ULP 7-in-2 and Warp-Aligned 32-in-10 BF16
+           Packing . . . . . . . . . . . . . . . . . . . . . . . . .  17
+     6.2.  IMP-2: Quotient-Preserving 128-bit CRT and ARX Feistel
+           Seal  . . . . . . . . . . . . . . . . . . . . . . . . . .  17
+     6.3.  IMP-3: Keyed 32-bit ARX MAC and Dense-64 / Dense-88
+           Particle Carriers . . . . . . . . . . . . . . . . . . . .  18
+     6.4.  IMP-4: PH_HOLO v2 Zero-Byte Trit-Channel Spectral Residual
+           Boost . . . . . . . . . . . . . . . . . . . . . . . . . .  18
      6.5.  IMP-5 and IMP-6: Coalescing Free-List Slab Allocator,
-           Bijective XOR Overlays, and Sub-Cavity Operations . . . .  14
-   7.  Reference Regimes and Measured Evidence . . . . . . . . . . .  15
+           Bijective XOR Overlays, and Sub-Cavity Operations . . . .  18
+     6.6.  IMP-7: Asymmetric Dual-Tier Narrow-Waist ABI, .n4ss
+           Checkpoint Format, and Memory-Hierarchy Invariants  . . .  19
+     6.7.  IMP-8: Multi-Observer Boundary-Cut Fanout Reduction and
+           Deterministic Integer Particle Topologies . . . . . . . .  20
+   7.  Reference Regimes and Measured Evidence . . . . . . . . . . .  21
      7.1.  Regime 1: Stock GPU Native Kernels and Co-Rotating
-           Resonance (measured)  . . . . . . . . . . . . . . . . . .  15
-     7.2.  Regime 2: Analytic Reversible Phase Rendering (denserender,
-           measured) . . . . . . . . . . . . . . . . . . . . . . . .  16
+           Resonance (measured)  . . . . . . . . . . . . . . . . . .  21
+     7.2.  Regime 2: Analytic Reversible Phase Rendering and
+           Pure-Softspace^2 Hybrid Rendering (denserender,
+           measured) . . . . . . . . . . . . . . . . . . . . . . . .  23
      7.3.  Regime 3: Bare-Metal Operating System Fabric and Legacy ISA
-           Equivalence (frac and RV32IMA, measured)  . . . . . . . .  17
-     7.4.  Regime 4: Verifiable Cavity Memory, Dual-Tier Pass H Neural
-           Fabric, and Capsule Swarms (jolt, measured) . . . . . . .  18
+           Equivalence (frac and RV32IMA, measured)  . . . . . . . .  23
+     7.4.  Regime 4: Verifiable Cavity Memory, Dual-Tier Neural
+           Fabric, Capsule Swarms, and Pure-Softspace Training (jolt and
+           NeonMath-PureSS, measured)  . . . . . . . . . . . . . . .  24
      7.5.  Regime 5: Physical Resonator Hardware (300 K 3D simulated
-           and benchtop CAD) . . . . . . . . . . . . . . . . . . . .  18
+           and benchtop CAD) . . . . . . . . . . . . . . . . . . . .  25
+     7.6.  Regime 6: Pure-Softspace Reference Programs, Prehistory
+           Rewind, Combinatorial Discovery, and Dense-Region Boundary
+           Fanout (measured) . . . . . . . . . . . . . . . . . . . .  25
    8.  Wire Format and Verification Procedure
-           (aquarius.softspace.v2) . . . . . . . . . . . . . . . . .  19
-     8.1.  CDDL Specification  . . . . . . . . . . . . . . . . . . .  20
-     8.2.  Observed Cavity and Pure-Softspace Swarm Receipts . . . .  23
-   9.  Implementation Status . . . . . . . . . . . . . . . . . . . .  25
-   10. Security Considerations . . . . . . . . . . . . . . . . . . .  26
-   11. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  27
-   12. References  . . . . . . . . . . . . . . . . . . . . . . . . .  27
-     12.1.  Normative References . . . . . . . . . . . . . . . . . .  27
-     12.2.  Informative References . . . . . . . . . . . . . . . . .  28
-   Appendix A.  Changes Since draft-lmtlssss-softspace-00  . . . . .  29
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  30
-
-1.  Introduction
-
-   A conventional processor fetches binary words across a bus and
-   overwrites registers in an irreversible logic unit.  Every
-   overwritten bit dissipates at least k_B T ln 2 of heat
-   [LANDAUER1961], and every step pays transport energy across the
-   memory hierarchy.
-
-   Softspace makes the state space the active medium.  Each coordinate
-   record serves as state storage and as a reversible compute register
-   along one bijective trajectory, inside one declared boundary cut.
-   Because every interior step is a bijection, interior compositions of
-   any finite depth erase zero logical bits [BENNETT1973], so physical
-   erasure occurs only where observations or new inputs cross the cut.
-
-   An outer softspace resident in memory can host inner reversible state
-   spaces.  This document calls that construction a softerspace, written
-   Softspace^2, and the nesting recurses to depth d.
-
-   How the inner state is stored decides the outcome.  Raw 16-byte
-   carrier records wrapped inside 7-byte outer payload slots expand by
-   at least (16/7)^d, while copy-on-write XOR deltas, the unused Pass H
+           (aquarius.softspace.v2) . . . . . . . . . . . . . . . . .  28
+     8.1.  CDDL Specification  . . . . . . . . . . . . . . . . . . .  29
+     8.2.  Observed Cavity, Pure-Softspace Swarm, Training, and Hybrid
+           Render Receipts . . . . . . . . . . . . . . . . . . . . .  34
+   9.  Implementation Status . . . . . . . . . . . . . . . . . . . .  35
 
 
 
@@ -170,23 +170,46 @@ lmtlssss                  Expires 10 June 2027                  [Page 3]
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
-   ternary channel, composite bijections, progressive spectral
-   residuals, and isolated coordinate charts keep inv_err = 0 and
-   deliver 204.48x multi-cavity density, a zero-byte control plane, and
-   +36.27 dB of progressive spectral SNR.
+   10. Security Considerations . . . . . . . . . . . . . . . . . . .  37
+   11. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  38
+   12. References  . . . . . . . . . . . . . . . . . . . . . . . . .  38
+     12.1.  Normative References . . . . . . . . . . . . . . . . . .  38
+     12.2.  Informative References . . . . . . . . . . . . . . . . .  39
+   Appendix A.  Changes Since draft-lmtlssss-softspace-00  . . . . .  40
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  41
 
-   One Theorem A18(c) quotient spine drives every workload in this
-   document.  On stock GPUs and host CPUs, resident Pass H slabs run
-   40-layer open-weight neural operators and 40-byte capsule swarms with
-   zero bus logit transfer, expand integer phase packs into 4K video
-   845x-859x faster than Unreal Engine 5.8.4 on the same four GPUs, boot
-   bare-metal Linux over a 1.000 x 10^15 byte sparse Skilling Hilbert
-   manifold with zero gate simulation, and sweep 21-cycle Kirchhoff
-   lattices across co-rotating air-gap links.
+1.  Introduction
+
+   A conventional processor fetches binary words across a bus and
+   overwrites registers in an irreversible logic unit.  Every
+   overwritten bit dissipates at least k_B T ln 2 of heat
+   [LANDAUER1961], and every step pays transport energy across the
+   memory hierarchy.  Similarly, a naive multi-observer networked
+   simulation repeats spatial discovery, serialization, and delivery per
+   observer, collapsing quadratically at O(N^2) as local density grows
+   [NUMA2026].
+
+   Softspace makes the state space the active medium.  Each coordinate
+   record serves simultaneously as stored volume and as a reversible
+   compute register along one bijective trajectory inside one declared
+   boundary cut.  Because every interior step is a bijection, interior
+   compositions of any finite depth erase zero logical bits
+   [BENNETT1973], so physical erasure occurs solely where observations
+   or new inputs cross the cut.
+
+   An outer softspace resident in memory hosts inner reversible state
+   spaces recursively to depth d, forming a softerspace (Softspace^2).
+   Avoiding raw carrier re-wrapping (Obstruction Theorem 1) and
+   respecting spectral gradient precision floors (Obstruction Theorem 2)
+   through N2, N3a, N3b, N4, and N5 unites reversible execution, zero-
+   history prehistory rewind (t < 0), Pure-Softspace neural training,
+   and multi-observer dense-region boundary-cut fanout under one Theorem
+   A18(c) quotient spine.
 
    Relying parties verify every payload coordinate, Merkle inclusion
-   proof, sub-cavity delta, and allocator receipt before dispatch, using
-   the deterministic CBOR and COSE structures of Section 8.
+   proof, sub-cavity delta, allocator receipt, Pure-Softspace audit,
+   .n4ss checkpoint, and boundary-fanout descriptor before dispatch
+   using the deterministic CBOR and COSE structures of Section 8.
 
 2.  Conventions and Requirements Language
 
@@ -195,6 +218,13 @@ Internet-Draft          Softspace and Softerspace          December 2026
    "OPTIONAL" in this document are to be interpreted as described in BCP
    14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
+
+
+
+lmtlssss                  Expires 10 June 2027                  [Page 4]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
 
 3.  Terminology and System Model
 
@@ -215,18 +245,51 @@ Internet-Draft          Softspace and Softerspace          December 2026
    interior logical erasure therefore stay at zero at every nesting
    depth.
 
-   The quotient spine is the exact commuting map pi that projects cavity
-   trajectories onto discrete or continuous logical states.  When pi
-   commutes with F (pi o F = F_Q o pi for a map F_Q on Q), the
+   Pure-Softspace execution designates a runtime, program, search swarm,
+   or training epoch that satisfies five simultaneous verifiable
+   invariants:
+
+   1.  History-Free Interior Bijection (inv_err = 0,
+       interior_bits_erased = 0): every interior transition F admits an
+       exact inverse F^(-1) computed solely from present state with 0 B
+       of autonomous history tape.
+
+   2.  Zero External Disk I/O (external_disk_bytes_delta = 0 B): all
+       active state, speculative branches, and rollback deltas remain
+       resident in RAM or VRAM cavities, audited by operating-system I/O
+       counters (/proc/self/io write_bytes delta) prior to optional
+       milestone export.
+
+   3.  Lossless 16-Byte Pass H Carrier and Hardened Integrity
+       (pass_h_decode_errors = 0): 56 binary payload bits and 1 ternary
+       trit (57.585 lossless bits/particle) carried in four IEEE-754
+       normal-shell non-NaN uint32 lanes, sealed with quotient-
+       preserving 128-bit bijections (IMP-2) and verified with keyed
+       32-bit ARX MACs (IMP-3) or warp 48-bit block MACs (IMP-1).
+
+   4.  Bit-Exact Reversible Overlays and Slot Conservation
+       (restore_abs_err = 0.0, outer_cross_talk_errors = 0,
+       leaked_particle_slots = 0, free_list_fragments = 1 after full
+       unfold): speculative edits push as reversible XOR deltas and
+       unwind through a coalescing free-list slab allocator (IMP-5).
 
 
 
-lmtlssss                  Expires 10 June 2027                  [Page 4]
+
+
+lmtlssss                  Expires 10 June 2027                  [Page 5]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
-   observable trace depends only on the quotient state.  This extends
+   5.  Fail-Closed Independent Replay Verification: every execution
+       emits a SHA-256-sealed receipt checked by a zero-dependency
+       verifier that aborts on any single-bit mismatch.
+
+   The quotient spine is the exact commuting map pi that projects cavity
+   trajectories onto discrete or continuous logical states.  When pi
+   commutes with F (pi o F = F_Q o pi for a map F_Q on Q), the
+   observable trace depends solely on the quotient state.  This extends
    the exact state contraction framework of
    [I-D.lmtlssss-exact-state-contraction], and Theorems A0 through A26
    of [AQUARIUS-220] carry the machine-checked proofs.
@@ -239,6 +302,16 @@ Internet-Draft          Softspace and Softerspace          December 2026
    particles circulating inside the declared boundary cut, in GPU
    memory, host RAM, or coupled physical resonator modes.
 
+   Prehistory rewind (t < 0) treats t = 0 as an arbitrary coordinate
+   origin rather than a physical barrier.  Given any state S_0 under a
+   history-free bijection T, stepping T^(-k) past t = 0 produces the
+   unique pre-causal state S_-k whose forward trajectory T^(+k)(S_-k)
+   reconstructs S_0 bit-for-bit with 0 B of stored history.  Bank-split
+   symplectic leapfrog bijections (fixed-point Q16.16 arithmetic modulo
+   2^32 coupled to a 10-bit phasegate relay-and-mirror room) and modular
+   Feistel ledgers execute exact prehistory trajectories across negative
+   and positive clocks.
+
    The Hilbert backing lattice gives every immutable payload page a
    unique 3D coordinate (x, y, z) with unit-Manhattan step locality
    (|dx| + |dy| + |dz| = 1) on a 16 x 16 x 16 Skilling Hilbert cube
@@ -246,12 +319,24 @@ Internet-Draft          Softspace and Softerspace          December 2026
    canonical non-adjacent Fibonacci Zeckendorf representation and a
    dihedral D_12 vessel sector index (ordinal mod 12), so memory follows
    a deterministic golden-ratio spiral and raw source bytes stay
-   unaltered.
+   unaltered.  For bare-metal operating-system paging, 64-bit Zeckendorf
+   and sparse Hilbert addressing extend the primary cube to
+   244,140,625,000 pages of 4 KiB (1.000 x 10^15 addressable bytes),
+   materialized lazily on demand.
 
-   For bare-metal operating-system paging, 64-bit Zeckendorf and sparse
-   Hilbert addressing extend the primary cube to 244,140,625,000 pages
-   of 4 KiB (1.000 x 10^15 addressable bytes), materialized lazily on
-   demand.
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                  [Page 6]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
 
    A reversible memory overlay is a sparse delta record aimed at an
    exact Hilbert coordinate and particle or element offset over an
@@ -261,14 +346,41 @@ Internet-Draft          Softspace and Softerspace          December 2026
    target particle.  Both overlay laws uncompute to the exact immutable
    base state (restore_abs_err = 0.0).
 
-4.  Separating Equivalence, Contraction, and Physical Throughput
+   An asymmetric dual-tier CPU+GPU softspace splits execution across the
+   capacity-and-control-flow versus dense-arithmetic boundary while
+   sharing one 16-byte SoftspaceParticle ABI.  The CPU tier ("Map, Vault
+   & Auditor") holds system-RAM lock-free collision tables,
+   canonicalization, symmetry multiplication, reversible overlays, and
+   fail-closed replay verifiers; the GPU tier ("Wave & Forge") executes
+   coalesced streaming evaluation, batched neural scoring, Tensor Core
+   waves, and on-device sampling across a double-buffered pinned
+   asynchronous narrow-waist bus (64-byte candidate or hit packets and
+   8-byte score results, with pcie_logits_bytes = 0 B).
+
+   An N4 checkpoint container (.n4ss) is a portable binary serialization
+   of a trained N4 Full-H32 model comprising a 48-byte fixed header
+   (magic 0x4E345353 "N4SS", format version 2, model dimensions,
+   parameter count, and epoch) followed by contiguous MAC-verified
+   outer_slab and inner_slab Pass H particle arrays.
+
+   Boundary-cut fanout reduction is the multi-observer discipline
+   applied at the declared boundary cut B [NUMA2026]: unobserved regions
+   execute zero work (tick-on-demand and zero-cost parked particles),
+   redundant intra-tick updates coalesce before crossing B, dirty sets
+   drive change-only observation, Area-of-Interest (AOI) chunk deltas
+   serialize once into immutable shared byte buffers delivered across
+   subscriber sets with compact per-recipient envelopes, single-writer
+   shard-per-core ownership eliminates hot-path locking, and explicit
+   tick budgets and time dilation govern overload deterministically.
+
+4.  Separating Equivalence, Contraction, Fanout, and Physical Throughput
 
    Accounting stays exact when logical erasure, algebraic contraction,
-   source-coding conservation, and wall-plug power occupy separate
-   ledger columns.  Zero interior logical erasure places the logical
-   thermodynamic floor at the boundary cut B, and physical boundary
-   telemetry records fluid drag, clock bus impedance, DRAM refresh, and
-   perimeter electronics in a column of its own.
+   boundary-cut fanout, source-coding conservation, and wall-plug power
+   occupy separate ledger columns.  Zero interior logical erasure places
+   the logical thermodynamic floor at the boundary cut B, and physical
+   boundary telemetry records fluid drag, clock bus impedance, DRAM
+   refresh, and perimeter electronics in a column of its own.
 
    High-entropy empirical payloads obey Shannon source-coding
    conservation, so a 248.8 GB neural checkpoint with near-maximal
@@ -277,7 +389,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 10 June 2027                  [Page 5]
+lmtlssss                  Expires 10 June 2027                  [Page 7]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -290,13 +402,19 @@ Internet-Draft          Softspace and Softerspace          December 2026
    Workload representation sets how often state crosses the boundary
    cut.  A legacy binary instruction set executed inside softspace
    clocks each instruction across the cut, which measures sequential
-   binary equivalence on the shared particle primitive.
+   binary equivalence on the shared particle primitive.  Multi-mode
+   engines that support both external consensus hash functions (such as
+   Bitcoin SHA-256d) and native separable cavity predicates (such as
+   SSTen-MCT21 or SSTen-B1) MUST report each workload in its own non-
+   summed ledger column.
 
    Native softspace workloads compute on Pass H coordinates through
    Chinese Remainder Theorem (CRT) phase composition, contracted boolean
-   netlists, integer phase lattices, Kirchhoff cycle matroids, or fused
-   spectral operators, so they pay the fixed pass boundary cost once per
-   bulk trajectory.
+   netlists, integer phase lattices, Kirchhoff cycle matroids, bilinear
+   tensor flip-graphs, deterministic integer contact topologies, or
+   fused spectral operators, so they pay the fixed pass boundary cost
+   once per bulk trajectory and serialize shared boundary deltas once
+   per observer group.
 
 5.  Softerspace: Nested Reversible State Spaces (Softspace^2)
 
@@ -321,22 +439,21 @@ Internet-Draft          Softspace and Softerspace          December 2026
    SoftspaceParticle cavities with external_disk_bytes = 0 B, verified
    through the /proc/self/io write_bytes delta.
 
+
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                  [Page 8]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
    The campaign finished in 2.55 s of wall time on 3,367 of 32,768 root
    particles at clock t = 39, with inv_errors = 0, restore_abs_err =
    0.0, and a 3,225-particle Pass H ledger seal (SHA-256 prefix
    9d26e56e6cc81c89).
-
-
-
-
-
-
-
-
-lmtlssss                  Expires 10 June 2027                  [Page 6]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
 
 5.2.  Obstruction Theorem 1 (N1 Raw Byte-in-Byte Pass H Nesting)
 
@@ -368,10 +485,11 @@ Internet-Draft          Softspace and Softerspace          December 2026
 5.3.  Multiplying Softerspace Topologies (N2 through N5)
 
    Four orthogonal nesting mechanisms (N2, N3a, N3b, N4) and one
-   recursive speculative search architecture (N5) bypass carrier re-
-   wrapping.  Each keeps exact bijectivity (inv_err = 0, restore_abs_err
-   = 0.0) and multiplies cavity density, zero-byte control capacity,
-   spectral fidelity, or rollback isolation, as Table 1 records.
+   recursive speculative search architecture (N5) operate directly
+   inside outer Pass H coordinates with zero carrier re-wrapping.  Each
+   keeps exact bijectivity (inv_err = 0, restore_abs_err = 0.0) and
+   multiplies cavity density, zero-byte control capacity, spectral
+   fidelity, or rollback isolation, as Table 1 records.
 
 
 
@@ -383,45 +501,45 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-
-
-
-
-
-
-lmtlssss                  Expires 10 June 2027                  [Page 7]
+lmtlssss                  Expires 10 June 2027                  [Page 9]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
-   +=====+====================+===============+========================+
-   | ID  | Topology           | Footprint vs  | Measured Pure-         |
-   |     |                    | Base          | Softspace Result       |
-   +=====+====================+===============+========================+
-   | N1  | Raw Byte-in-       | (16/7)^d      | 852 MB/s (d=1) to 43   |
-   |     | Byte (Negative     | bound; 2.286x | MB/s (d=4)             |
-   |     | Control)           | to 27.296x    |                        |
-   +-----+--------------------+---------------+------------------------+
-   | N2  | Zero-Copy          | 1.0079x (8)   | 7.94x to 204.48x       |
-   |     | Virtual Sub-       | to 1.2520x    | density; 0 cross-talk; |
-   |     | Cavity (XOR)       | (256)         | 0 slot leaks           |
-   +-----+--------------------+---------------+------------------------+
-   | N3a | Orthogonal         | 1.00x (+0 B   | 16,384 10-bit          |
-   |     | 0-Byte Trit-       | extra RAM)    | Phasegate rooms in     |
-   |     | Channel            |               | 114,688 trits; 9.54 ms |
-   +-----+--------------------+---------------+------------------------+
-   | N3b | Composite          | 1.00x L1 slab | 262,144 dual-clock     |
-   |     | Bijection          |               | particles at 1.22 GB/  |
-   |     | (E_out o E_in)     |               | s; 6.86 ms             |
-   +-----+--------------------+---------------+------------------------+
-   | N4  | Multi-Scale        | 1.00x (D1) to | 33.96 dB (186.8 Mw/s)  |
-   |     | Holographic        | 2.00x (D2)    | to 70.23 dB SNR (RMSE  |
-   |     | Residual           | BF16          | 0.000019)              |
-   +-----+--------------------+---------------+------------------------+
-   | N5  | Recursive IPR-     | Shared root + | 9/9 Andrews-Curtis     |
-   |     | in-IPR             | isolated      | solved; 513 vs 91      |
-   |     | Rollback           | probes        | Aut_0 anchors          |
-   +-----+--------------------+---------------+------------------------+
+   +=====+================+===============+============================+
+   | ID  | Topology       | Footprint     | Measured Pure-Softspace    |
+   |     |                | vs Base       | Result                     |
+   +=====+================+===============+============================+
+   | N1  | Raw Byte-in-   | (16/7)^d      | 852 MB/s (d=1) to 43 MB/s  |
+   |     | Byte (Negative | bound;        | (d=4)                      |
+   |     | Control)       | 2.286x to     |                            |
+   |     |                | 27.296x       |                            |
+   +-----+----------------+---------------+----------------------------+
+   | N2  | Zero-Copy      | 1.0079x       | 7.94x to 204.48x density   |
+   |     | Virtual Sub-   | (8) to        | (up to 549x LoRA/RLVR); 0  |
+   |     | Cavity (XOR)   | 1.2520x       | cross-talk; 0 slot leaks   |
+   |     |                | (256)         |                            |
+   +-----+----------------+---------------+----------------------------+
+   | N3a | Orthogonal     | 1.00x (+0     | 16,384 10-bit Phasegate    |
+   |     | 0-Byte Trit-   | B extra       | rooms in 114,688 trits;    |
+   |     | Channel        | RAM)          | 9.54 ms; 0 B loss-scale/   |
+   |     |                |               | heat flags                 |
+   +-----+----------------+---------------+----------------------------+
+   | N3b | Composite      | 1.00x L1      | 262,144 dual-clock         |
+   |     | Bijection /    | slab;         | particles at 1.22 GB/s;    |
+   |     | RevCoupling    | O(1)          | 8.0x-42.67x activation     |
+   |     |                | depth L       | VRAM cut                   |
+   +-----+----------------+---------------+----------------------------+
+   | N4  | Multi-Scale    | 1.00x         | 33.96 to 70.23 dB neural   |
+   |     | Holographic    | (D1) to       | SNR (75.46 dB smooth       |
+   |     | Residual       | 2.00x         | LUTs); cos 0.99997 at lr = |
+   |     |                | (D2) BF16     | 3e-4                       |
+   +-----+----------------+---------------+----------------------------+
+   | N5  | Recursive IPR- | Shared        | 9/9 AC solved (513         |
+   |     | in-IPR         | root +        | anchors); FMM R=7..49;     |
+   |     | Rollback       | isolated      | 8-cut render & 6/6         |
+   |     |                | probes        | training unfolds (0.0 err) |
+   +-----+----------------+---------------+----------------------------+
 
       Table 1: Measured Pure-Softspace Topologies (0 B External Disk,
                                 inv_err = 0)
@@ -437,124 +555,6 @@ Internet-Draft          Softspace and Softerspace          December 2026
    < 0, while the shared outer slab and every sibling cavity stay
    unchanged.
 
-   This mechanism matches copy-on-write paging after a process fork, in
-   which every child reads one parent image and owns only the records it
-   writes.
-
-
-
-
-
-lmtlssss                  Expires 10 June 2027                  [Page 8]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
-
-   Sub-cavities add delta state and no base copies (extra_base_bytes =
-   0), so in Round A2 (measured) 8 inner sub-cavities fit in 1.0079x
-   base RAM (7.94x cavity density against independent slab copies), 64
-   in 1.0630x (60.21x), and 256 in 1.2520x (204.48x), with 0 outer
-   cross-talk errors, 0 rollback errors, and 0 leaked particle slots.
-
-   The N2 design targets Merlin swarms of 256 to 10,240 agents that
-   share one base weight manifold and keep private LoRA or state
-   overlays, speculative execution and Monte Carlo Tree Search (MCTS)
-   whose rejected branches subcavity_unfold discards in O(1) time, and
-   path-compressed version trees of depth d = 100 to 10,000+.
-
-5.3.2.  N3a: Orthogonal Zero-Byte Trit-Channel Nesting (Fractal Trit-in-
-        Trit)
-
-   Topology N3a reclaims the ternary channel (log_2 3, approximately
-   1.585 bits per particle) of an outer Pass H slab whose 56-bit binary
-   channel already holds weights or OS pages.  Because 7 outer trits
-   provide 3^7 = 2,187 > 1,024 = 2^10 states, every 7 outer particles
-   host one exact 10-bit inner reversible cell with 0 B of additional
-   memory, orthogonal to the 56-bit binary payload.  The inner cells
-   occupy the trit channel the way notes occupy the margin of a printed
-   page, so they evolve and rewind without touching the 56-bit payload.
-
-   In Round A3 (measured), N3a hosted 16,384 live 10-bit Dense-Aquarius
-   Phasegate automata inside 114,688 outer trits and ran full forward
-   evolution and reverse uncompute in 9.54 ms, with 0 B extra RAM, 0
-   outer binary payload errors, and 0 inner rewind errors.
-
-   Applied recursively, N3a builds an inline zero-byte provenance and
-   telemetry tower.  Because ceil(57.585 / log_2 3) = ceil(36.33) = 37,
-   the trit channels of 37 outer particles hold one full 57.585-bit
-   inner particle, so each layer occupies 1/37 of the layer below.
-
-   The tower design places primary weights in the Layer 0 bits56
-   channel, per-block checksums and access-heat counters in Layer 1
-   (1/37 scale), per-layer Merkle digests in Layer 2 (1/37^2 scale), and
-   the whole-model root digest in Layers 3 through 5, all inside the
-   same physical allocation.
-
-5.3.3.  N3b: Composite Bijection Nesting (E_out o E_in)
-
-   Topology N3b composes an inner reversible transition E_in^(t_inner)
-   with an outer reversible transport or co-rotation shell
-   E_out^(t_outer) in place over the same 16-byte particle coordinates.
-   Bijections of the 128-bit normal-shell record set form a group under
-   composition, so (E_out o E_in)^(-1) = E_in^(-1) o E_out^(-1) recovers
-   the exact state at 1.00x particle footprint without re-wrapping a
-
-
-
-lmtlssss                  Expires 10 June 2027                  [Page 9]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
-
-   byte.
-
-   In Round A3 (measured), N3b evolved and inverted 262,144 dual-clock
-   particles along independent (t_inner, t_outer) trajectories at 1.00x
-   the L1 slab footprint and 1.22 GB/s (6.86 ms), with 0 inversion
-   errors.  N3b supports dual-clock physical/logical co-rotation, in
-   which either clock rewinds past t = 0 independently, and layered
-   multi-key tenant or epoch sealing (key_outer composed over key_inner)
-   at zero memory expansion.
-
-5.3.4.  N4: Multi-Scale Holographic Residual Tower
-
-   Topology N4 nests progressive spectral residual slabs inside an outer
-   holographic Pass H carrier.  PH_HOLO rotates 32 weights through the
-   orthonormal 32-point Rademacher-Walsh-Hadamard transform H_32 D_s
-   into 4 Pass H particles at 1.00x BF16 footprint.  Depth 1 holds that
-   coarse spectral carrier and Depth 2 holds a nested Pass H slab with
-   the transform residual, so one model copy serves two precisions, the
-   way a progressive image stream delivers a coarse scan first and its
-   refinement second.
-
-   In Round A4 (measured), N4 ran on 524,288 heavy-tailed neural weights
-   with 2% x 6x magnitude outliers.  Depth 1 PH_HOLO alone (1.00x BF16,
-   186.8M weights/s) reached correlation 0.9997994 and 33.96 dB SNR, and
-   nested sparse residual tiers reached 35.70 dB at 1.25x BF16 (Sparse-
-   K4) and 37.71 dB at 1.50x BF16 (Sparse-K8).
-
-   The full Depth 2 H_32 residual slab (2.00x BF16 in total, 33.3%
-   smaller than the 3.00x of v1 PH_BF16) raised correlation to
-   1.0000000, cut RMSE 65.1x to 0.000019, and reached 70.23 dB SNR
-   (+36.27 dB, or 11.7 effective bits at 6.02 dB per bit).
-
-   The tiered swarm design assigns Depth 1 alone to 10,240 Tier-3 Scout
-   agents, which prune candidate trajectories at full bandwidth, and
-   Depth 1 + Depth 2 composed in register to 32 to 64 Tier-1 Finalists
-   and to outlier-sensitive projections (Q/K/V, MoE routers, LM head).
-   Depths 3 and 4 extend the same tower to a 106-142 dB design range for
-   scientific FP32 tensors.
-
-5.3.5.  N5: Recursive IPR-in-IPR Speculative Rollback
-
-   Topology N5 organizes combinatorial theorem proving and kernel
-   synthesis as a three-depth softerspace.  Depth 0, the outer root
-   softspace, holds verified proofs, 8x and 48x Aut_0 symmetry anchors,
-   and canonical scorer weights.  Depth 1 spawns isolated inner sub-
-   cavities with rotated coordinate charts (Aut(F_2) basis transforms
-   and Rank-3 catalytic lifts), and Depth 2 runs high-uphill macro-
-   tunneling bursts inside Depth 1 probes.
-
 
 
 lmtlssss                  Expires 10 June 2027                 [Page 10]
@@ -562,47 +562,47 @@ lmtlssss                  Expires 10 June 2027                 [Page 10]
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
-   If a probe fails, subcavity_unfold discards it in O(1) time with zero
-   outer contamination, and only independently verified Meet-in-the-
-   Middle collisions promote upward to reposition the global t < 0
-   rewind surface.
+   Sub-cavities add delta state and zero base copies (extra_base_bytes =
+   0), so in Round A2 (measured) 8 inner sub-cavities fit in 1.0079x
+   base RAM (7.94x cavity density against independent slab copies), 64
+   in 1.0630x (60.21x), and 256 in 1.2520x (204.48x), with 0 outer
+   cross-talk errors, 0 rollback errors, and 0 leaked particle slots.
+   Across 64-branch RLVR and LoRA training swarms, N2+N5 sub-cavities
+   measure 170.22x to 549x branch density over independent model copies.
 
-   In Round A5 (measured, 0 B external disk), flat search and N5 each
-   solved 9 of 9 presentations of a pure-RAM Andrews-Curtis benchmark.
-   N5 spawned 9 isolated inner cavities, harvested 513 8x Aut_0 manifold
-   anchors against 91 for flat search, and unfolded all 9 sub-cavities
-   with 0 leaked slots.
+   The N2 design targets Merlin swarms of 256 to 10,240 agents that
+   share one base weight manifold and keep private LoRA or state
+   overlays, speculative execution and multi-cut scene rendering whose
+   rejected branches subcavity_unfold discards in O(1) time, and path-
+   compressed version trees of depth d = 100 to 10,000+.
 
-   Flat monolithic search finished the shallow targets (peak_len <= 20)
-   in 510 ms against 826 ms for N5.  Flat cavities therefore fit
-   shallow, low-rejection walks with minimal dispatch overhead, and N5
-   fits high-rejection uphill search that needs isolated basis rotations
-   and O(1) zero-pollution rollback.
+5.3.2.  N3a: Orthogonal Zero-Byte Trit-Channel Nesting (Fractal Trit-in-
+        Trit)
 
-5.3.6.  Unified Softspace^2 Architecture (N2 + N3a + N4 + N5)
+   Topology N3a reclaims the ternary channel (log_2 3, approximately
+   1.585 bits per particle) of an outer Pass H slab whose 56-bit binary
+   channel already holds weights, phase states, or OS pages.  Because 7
+   outer trits provide 3^7 = 2,187 > 1,024 = 2^10 states, every 7 outer
+   particles host one exact 10-bit inner reversible cell with 0 B of
+   additional memory, orthogonal to the 56-bit binary payload.
 
-   In Round A6 (measured), the unified Softspace^2 composition of N2
-   shared copy-on-write sub-cavities, N3a zero-byte trit control planes,
-   N4 progressive holographic residual towers, and N5 recursive
-   speculative rollback held inv_err = 0.  Implementations hosting
-   multi-agent neural swarms or speculative reversible solvers SHOULD
-   adopt this unified Softspace^2 composition.
+   In Round A3 (measured), N3a hosted 16,384 live 10-bit Dense-Aquarius
+   Phasegate automata inside 114,688 outer trits and ran full forward
+   evolution and reverse uncompute in 9.54 ms, with 0 B extra RAM, 0
+   outer binary payload errors, and 0 inner rewind errors.  During Pure-
+   Softspace neural training, N3a trits store per-block dynamic loss
+   scales, gradient-clip flags, and staleness ticks at 0 B extra memory;
+   inside denserender-hybrid, paired Pass H phase records carry 2 free
+   N3a kind/shell provenance trits at 0 B extra footprint.
 
-6.  Softspace v2 Codec, Integrity, and Allocator Extensions (IMP-1
-    through IMP-6)
-
-   In Campaign B (Rounds B1 through B6, provenance tag: measured), the
-   IPR swarm audited six foundational layers of the Softspace v1
-   reference runtime in its CUDA, C11, and portable Python components
-   and replaced each with a Softspace v2 mechanism.  Table 2 lists the
-   v1 baseline and the verified v2 gain for each layer.
-
-
-
-
-
-
-
+   Applied recursively, N3a builds an inline zero-byte provenance and
+   telemetry tower.  Because ceil(57.585 / log_2 3) = ceil(36.33) = 37,
+   the trit channels of 37 outer particles hold one full 57.585-bit
+   inner particle, so each layer occupies 1/37 of the layer below.
+   Layer 0 holds primary weights in bits56, Layer 1 (1/37 scale) holds
+   per-block checksums and access-heat counters, Layer 2 (1/37^2 scale)
+   holds per-layer Merkle digests, and Layers 3 through 5 hold the
+   whole-model root digest inside the same physical allocation.
 
 
 
@@ -618,38 +618,285 @@ lmtlssss                  Expires 10 June 2027                 [Page 11]
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
-   +=======+=============+=====================+=======================+
-   | ID    | Subsystem   | Softspace v2        | Verified Gain vs v1   |
-   |       |             | Mechanism           |                       |
-   +=======+=============+=====================+=======================+
-   | IMP-1 | PH_BF16     | 7-in-2 (112/112 b)  | -23.81% or -16.67%    |
-   |       | Packing     | & warp 32-in-10 +   | VRAM; 0.0 ULP; 0 err  |
-   |       |             | 48b MAC             | / 1.4M w              |
-   +-------+-------------+---------------------+-----------------------+
-   | IMP-2 | 128-bit     | Quotient-preserving | 0 / 262,144 fwd/bwd   |
-   |       | Reversible  | CRT + ARX Feistel   | & t < 0 errors at     |
-   |       | Seal        | seal                | 0.95 GB/s             |
-   +-------+-------------+---------------------+-----------------------+
-   | IMP-3 | Particle    | Keyed 32b ARX MAC;  | 100.00% 1-bit tamper  |
-   |       | MAC & Dense | Dense-64 (8 B/p) &  | detect; 1.727 GB/s    |
-   |       | Modes       | Dense-88 (11 B/p)   | C11 (2,702x)          |
-   +-------+-------------+---------------------+-----------------------+
-   | IMP-4 | PH_HOLO v2  | 5b peak-residual    | -4.29% RMSE / +0.381  |
-   |       | Trits       | index + 1b sign in  | dB SNR at 0 B extra   |
-   |       |             | 4 trits (0 B)       | RAM                   |
-   +-------+-------------+---------------------+-----------------------+
-   | IMP-5 | Slab        | Coalescing free-    | 0 leaked slots        |
-   |       | Allocator & | list + bijective    | (fragments = 1);      |
-   |       | XOR         | XOR particle delta  | restore_abs_err =     |
-   |       |             |                     | 0.0                   |
-   +-------+-------------+---------------------+-----------------------+
-   | IMP-6 | Sub-Cavity  | subcavity_spawn /   | extra_base_bytes =    |
-   |       | Wire Ops    | overlay_add /       | 0; 0 cross-talk; 0    |
-   |       |             | unfold / status     | leaked slots          |
-   +-------+-------------+---------------------+-----------------------+
+5.3.3.  N3b: Composite Bijection Nesting (E_out o E_in) and Reversible
+        Coupling
 
-      Table 2: Measured Softspace v2 Improvements Across Campaign B (0
+   Topology N3b composes an inner reversible transition E_in^(t_inner)
+   with an outer reversible transport or co-rotation shell
+   E_out^(t_outer) in place over the same 16-byte particle coordinates.
+   Bijections of the 128-bit normal-shell record set form a group under
+   composition, so (E_out o E_in)^(-1) = E_in^(-1) o E_out^(-1) recovers
+   the exact state at 1.00x particle footprint without re-wrapping a
+   byte.
+
+   In Round A3 (measured), N3b evolved and inverted 262,144 dual-clock
+   particles along independent (t_inner, t_outer) trajectories at 1.00x
+   the L1 slab footprint and 1.22 GB/s (6.86 ms), with 0 inversion
+   errors.  Applied to deep neural blocks as reversible residual
+   coupling layers (Q16.16 bank-split updates y_1 = x_1 + F(x_2), y_2 =
+   x_2 + G(y_1) mod 2^32), N3b uncomputes layer activations on the fly
+   during backpropagation with 0 bit errors, reducing activation memory
+   from O(L) to O(1) in layer depth L (8.0x savings at 12 layers up to
+   42.67x at 64 layers).
+
+5.3.4.  N4: Multi-Scale Holographic Residual Tower
+
+   Topology N4 nests progressive spectral residual slabs inside an outer
+   holographic Pass H carrier.  PH_HOLO rotates 32 values through the
+   orthonormal 32-point Rademacher-Walsh-Hadamard transform H_32 D_s
+   into 4 Pass H particles at 1.00x BF16 footprint.  Depth 1 holds that
+   coarse spectral carrier and Depth 2 holds a nested Pass H slab with
+   the transform residual, so one resident copy serves two precisions
+   simultaneously.
+
+   In Round A4 (measured), N4 ran on 524,288 heavy-tailed neural weights
+   with 2% x 6x magnitude outliers.  Depth 1 PH_HOLO alone (1.00x BF16,
+   186.8M weights/s) reached correlation 0.9997994 and 33.96 dB SNR, and
+   nested sparse residual tiers reached 35.70 dB at 1.25x BF16 (Sparse-
+   K4) and 37.71 dB at 1.50x BF16 (Sparse-K8).  The full Depth 2 H_32
+   residual slab (N4 Full-H32, 2.00x BF16 in total, 33.3% smaller than
+   v1 PH_BF16 at 3.00x and 12.5% smaller than IMP-1 PH_BF16 7-in-2 at
+   2.286x) raised correlation to 1.0000000, cut RMSE 65.1x to 0.000019,
+   and reached 70.23 dB SNR (+36.27 dB, or 11.7 effective bits at 6.02
+   dB per bit).  On smooth periodic inverse phase tables (denserender-
+   hybrid tables.bin), N4 Full-H32 reaches 75.458 dB SNR (1.29e-4 rad
+   max error, 1.00000000 correlation vs FP64) while reading outer Depth
+   1 alone yields 42.393 dB SNR at 50% LUT bandwidth (0.99999954 linear-
+   luminance correlation).
+
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 12]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+   The tiered swarm design assigns Depth 1 alone to 10,240 Tier-3 Scout
+   agents or fast LOD preview passes, and Depth 1 + Depth 2 composed in
+   register to 32 to 64 Tier-1 Finalists, trainable master weights, and
+   outlier-sensitive projections (Q/K/V, MoE routers, LM head).  Depths
+   3 and 4 extend the same tower to a 106-142 dB design range for
+   scientific FP32 tensors.
+
+5.3.5.  N5: Recursive IPR-in-IPR Speculative Rollback
+
+   Topology N5 organizes combinatorial theorem proving, bilinear tensor
+   discovery, scene/kernel superoptimization, and speculative neural
+   training as a three-depth softerspace.  Depth 0, the outer root
+   softspace, holds only independently verified proofs, 8x and 48x Aut_0
+   symmetry anchors, champion tensors, or master model weights.  Depth 1
+   spawns isolated N2 inner sub-cavities with rotated coordinate charts
+   (Aut(F_2) basis transforms, GL(M, F_2) x GL(K, F_2) x GL(N, F_2)
+   bilinear bases, Rank-3 catalytic lifts, or candidate training
+   hyperparameters), and Depth 2 runs high-uphill macro-tunneling bursts
+   or speculative backpropagation inside Depth 1 probes.
+
+   When a probe fails verification or triggers a loss spike or NaN,
+   subcavity_unfold discards it in O(1) time with zero outer
+   contamination, and verified promotions alone update Depth 0.
+
+   In Round A5 (measured, 0 B external disk), flat search and N5 each
+   solved 9 of 9 presentations of a pure-RAM Andrews-Curtis benchmark;
+   N5 harvested 513 8x Aut_0 manifold anchors against 91 for flat search
+   and unfolded all 9 sub-cavities with 0 leaked slots.  Flat monolithic
+   search fits shallow, low-rejection walks (510 ms vs 826 ms for
+   peak_len <= 20), whereas N5 fits high-rejection uphill search, flip-
+   graph tensor discovery, multi-cut rendering, and guarded neural
+   training.
+
+5.3.6.  Unified Softspace^2 Architecture (N2 + N3a + N4 + N5)
+
+   In Round A6 (measured), the unified Softspace^2 composition of N2
+   shared copy-on-write sub-cavities, N3a zero-byte trit control planes,
+   N4 progressive holographic residual towers, and N5 recursive
+   speculative rollback held inv_err = 0.  Implementations hosting
+   multi-agent neural swarms, Pure-Softspace training loops, hybrid
+   render pipelines, or speculative reversible solvers SHOULD adopt this
+   unified Softspace^2 composition.
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 13]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+5.4.  Obstruction Theorem 2 (Gradient-Accumulation Precision Cliff on
+      First-Stage PH_HOLO)
+
+   Obstruction Theorem 2 (empirically measured across carrier audits,
+   provenance tag: measured) defines the precision floor for mutable
+   gradient updates inside spectral Pass H carriers.  A first-stage
+   PH_HOLO v1 or v2 block (1.00x BF16) quantizes 32 Walsh-Hadamard
+   coefficients onto a 6-bit grid with step size Delta approximately
+   equal to ||v||_inf / 31.  When stochastic gradient descent or AdamW
+   applies micro-updates at learning rates lr = 1e-4 to 3e-4, update
+   magnitudes fall well below Delta/2 and collapse into quantization
+   noise.
+
+   Measured at step = 1e-4 against FP32 reference updates
+   (neon_swarm_audit.json, 0 B external disk, inv_err = 0): PH_HOLO v1
+   recorded cosine similarity 0.070085 (SNR -0.64 dB, stalled = true),
+   PH_HOLO v2 4-trit recorded cosine 0.066181 (SNR -0.67 dB, stalled =
+   true), and PH_BF16 7-in-2 round-to-nearest recorded cosine 0.825296
+   (SNR 4.90 dB).  By contrast, N4 Full-H32 (2.00x BF16) recorded cosine
+   0.999675 (SNR 31.88 dB at step = 1e-4) and cosine 0.99997 (70.20 dB
+   weight SNR, +41.61 dB update fidelity at step = 3e-4), while PH_BF16
+   7-in-2 with stochastic rounding recorded cosine 0.991224 (SNR 17.49
+   dB).
+
+   Consequently, Pure-Softspace training runtimes MUST NOT apply direct
+   gradient updates to first-stage PH_HOLO v1/v2 slabs.  Implementations
+   MUST reserve PH_HOLO v1/v2 for frozen immutable base slabs (LoRA/DoRA
+   bases, RLVR rollouts, Tier-3 scouts, and smooth read-only LUT preview
+   passes) and MUST store trainable master weights in N4 Full-H32
+   (allowing Tier-3 scouts to read the identical outer 4-particle slab
+   zero-copy at 1.00x BF16) or in IMP-1 PH_BF16 7-in-2 with stochastic
+   rounding.
+
+5.5.  Pure-Softspace Hybrid-Swarm Training and Reversible Activation
+      Coupling
+
+   Combining N4 Full-H32 master cavities, N2 zero-copy scout branches,
+   N5 isolated speculative backpropagation cavities, N3b reversible
+   residual coupling layers, N3a 0 B trit telemetry, and the Merlin
+   3-Tier Elimination Funnel executes complete neural training inside
+   Pure Softspace with external_disk_bytes_delta = 0 B and inv_errors =
+   0.
+
+   In a 4-regime live neural training benchmark across 3 seeds with
+   injected altered gradient bursts (pure-softspace-ai-training, make
+   verify, provenance tag: measured): flat AdamW collapsed from 100% to
+   11.46% accuracy (loss 279.56), pure zeroth-order MeZO-ES on N2
+   perturbations without backpropagation stalled at 36.72% (val_loss
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 14]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+   1.75), and direct PH_HOLO v1 stalled at 71.22%. The Pure-Softspace
+   Neon Hybrid Swarm (real analytical backpropagation inside isolated N5
+   cavities + N2 scouting + N4 Full-H32 atomic XOR commits) reached
+   100.00% accuracy (loss 0.0002), unfolding 6 of 6 altered bursts in
+   O(1) time via IMP-5 with restore_abs_err = 0.0 and 0 leaked slots.
+
+   Pairing N4 Full-H32 master weights, v2_dense_88b optimizer momentum
+   (11 B/particle, 1.455x), and N3b reversible activation coupling
+   reduces total full-training memory from 16.0 B/param (standard mixed-
+   precision FP32 master + AdamW) to 5.46 B/param (2.93x reduction),
+   while 64-branch N2+N5 RLVR/GRPO adapter swarms run at 6x to 549x
+   memory density over independent replicas.
+
+6.  Softspace v2 Codec, Integrity, Allocator, ABI, and Boundary-Fanout
+    Extensions (IMP-1 through IMP-8)
+
+   Across Campaign B (Rounds B1 through B6, provenance tag: measured),
+   dual-tier narrow-waist integration (IMP-7), and dense-region
+   boundary-fanout and multi-dimensional topology integration (IMP-8),
+   eight foundational runtime layers extend the Softspace v1 reference
+   substrate across CUDA, C11/OpenMP, Metal, OpenGL compute, and Python
+   components.  Table 2 summarizes each verified extension.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 15]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+   +=======+==============+=====================+======================+
+   | ID    | Subsystem    | Softspace v2        | Verified Gain vs     |
+   |       |              | Mechanism           | v1 / Naive           |
+   +=======+==============+=====================+======================+
+   | IMP-1 | PH_BF16      | 7-in-2 (112/112 b)  | -23.81% or -16.67%   |
+   |       | Packing      | & warp 32-in-10 +   | VRAM; 0.0 ULP; 0     |
+   |       |              | 48b MAC             | err / 1.4M w         |
+   +-------+--------------+---------------------+----------------------+
+   | IMP-2 | 128-bit      | Quotient-preserving | 0 / 262,144 fwd/     |
+   |       | Reversible   | CRT + ARX Feistel   | bwd & t < 0 errors   |
+   |       | Seal         | seal                | at 0.95 GB/s         |
+   +-------+--------------+---------------------+----------------------+
+   | IMP-3 | Particle MAC | Keyed 32b ARX MAC;  | 100.00% 1-bit        |
+   |       | & Dense      | Dense-64 (8 B/p) &  | tamper detect;       |
+   |       | Modes        | Dense-88 (11 B/p)   | 1.727 GB/s C11       |
+   |       |              |                     | (2,702x)             |
+   +-------+--------------+---------------------+----------------------+
+   | IMP-4 | PH_HOLO v2   | 5b peak-residual    | -4.29% RMSE /        |
+   |       | Trits        | index + 1b sign in  | +0.381 dB SNR at 0   |
+   |       |              | 4 trits (0 B)       | B extra RAM          |
+   +-------+--------------+---------------------+----------------------+
+   | IMP-5 | Slab         | Coalescing free-    | 0 leaked slots       |
+   |       | Allocator &  | list + bijective    | (fragments = 1);     |
+   |       | XOR          | XOR particle delta  | restore_abs_err =    |
+   |       |              |                     | 0.0                  |
+   +-------+--------------+---------------------+----------------------+
+   | IMP-6 | Sub-Cavity   | subcavity_spawn /   | extra_base_bytes =   |
+   |       | Wire Ops     | overlay_add /       | 0; 0 cross-talk; 0   |
+   |       |              | unfold / status     | leaked slots         |
+   +-------+--------------+---------------------+----------------------+
+   | IMP-7 | Narrow-Waist | 64 B H2D / 8 B D2H  | 0 B PCIe logits/     |
+   |       | ABI & .n4ss  | async ring; 48 B    | non-hits; 0 leaks    |
+   |       |              | N4SS container      | / 40,000 N2          |
+   |       |              |                     | unfolds              |
+   +-------+--------------+---------------------+----------------------+
+   | IMP-8 | Boundary     | Serialize-once AOI  | 1000x fewer          |
+   |       | Fanout &     | deltas; integer 1D- | encodes (0.468 ms    |
+   |       | Topo         | 8D/D4/E8/{p,q}      | C tick); 0.1 us/1M   |
+   |       |              |                     | parked               |
+   +-------+--------------+---------------------+----------------------+
+
+     Table 2: Measured Softspace v2 Extensions (IMP-1 through IMP-8, 0
                             B Disk, inv_err = 0)
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 16]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
 
 6.1.  IMP-1: Zero-ULP 7-in-2 and Warp-Aligned 32-in-10 BF16 Packing
 
@@ -666,13 +913,6 @@ Internet-Draft          Softspace and Softerspace          December 2026
    bits of 10 Pass H particles (2.50x BF16 footprint, -16.67% VRAM
    against v1).  Both profiles measured 0.0 ULP error and 0 bit errors
    across 1.4M weights.
-
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 12]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
 
 6.2.  IMP-2: Quotient-Preserving 128-bit CRT and ARX Feistel Seal
 
@@ -701,6 +941,19 @@ Internet-Draft          Softspace and Softerspace          December 2026
    preserve full 128-bit bijectivity across arbitrary 4-word inputs and
    MUST audit all four 32-bit carrier words on inverse check.
 
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 17]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
 6.3.  IMP-3: Keyed 32-bit ARX MAC and Dense-64 / Dense-88 Particle
       Carriers
 
@@ -716,27 +969,14 @@ Internet-Draft          Softspace and Softerspace          December 2026
    1.727 GB/s in multi-threaded C11/OpenMP, 2,702x the 0.64 MB/s Python
    reference.
 
-
-
-
-
-
-
-
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 13]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
-
    Integer and host-vault slabs that relax normal-shell float32 framing
    use two denser bijective packing modes against the 7-byte-per-
    particle (2.286x) baseline.  Dense-64 packs 64 payload bits (8
    payload bytes per 16-byte particle, 2.00x carrier footprint, +14.29%
    payload density), and Dense-88 packs 88 payload bits (11 payload
    bytes per particle, 1.455x carrier footprint, +57.14% payload
-   density) with 40 bits of each record outside the payload.
+   density) with 40 bits of each record outside the payload (supporting
+   16-bit MAC tags for optimizer momentum slabs).
 
 6.4.  IMP-4: PH_HOLO v2 Zero-Byte Trit-Channel Spectral Residual Boost
 
@@ -760,6 +1000,16 @@ Internet-Draft          Softspace and Softerspace          December 2026
    with a coalescing free-list slab allocator that merges adjacent free
    ranges, paired with in-place bijective XOR particle delta overlays.
 
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 18]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
    Across 120 load/unfold churn cycles and live interactive pipe audits,
    IMP-5 recorded 0 leaked particle slots, exact slot reuse on reload,
    full coalescing to free_list_fragments = 1 after complete unfold, and
@@ -777,20 +1027,120 @@ Internet-Draft          Softspace and Softerspace          December 2026
       particle delta inside the child sub-cavity and leaves outer
       coordinates unchanged.
 
-
-
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 14]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
-
    *  subcavity_unfold discards all child deltas in O(1) time and
       returns transient slots to the coalescing free-list allocator.
 
    *  subcavity_status reports active delta counts, outer_cross_talk =
       0, and leaked_slots = 0.
+
+6.6.  IMP-7: Asymmetric Dual-Tier Narrow-Waist ABI, .n4ss Checkpoint
+      Format, and Memory-Hierarchy Invariants
+
+   IMP-7 defines the portable C11/CUDA narrow-waist ABI
+   (softspace_abi.h) for asymmetric CPU+GPU softspace engines alongside
+   the .n4ss checkpoint format and verified systems invariants:
+
+   *  Shared 16-byte aligned SoftspaceParticle (theta_u32, swirl_u32,
+      shell_vessel, crt_pack) with the 12 prime CRT moduli {97, 101,
+      103, 107, 109, 113, 127, 131, 137, 139, 149, 151} and odd harmonic
+      weights {1, 3, 5, 7, 9, 11, 13, 11, 9, 7, 5, 3}.
+
+   *  Double-buffered pinned asynchronous ring (IPR_RING_SLOTS = 2, up
+      to 16,384 candidates per micro-batch) passing cache-line-aligned
+      64-byte CandidateFeaturePacket records host-to-device and compact
+      8-byte ScoreResultPacket records (float value_score, uint32
+      macro_hint) device-to-host.  Reversible scorer weight updates
+      (less than 3 KB in GPU constant memory) push and pop via
+      scorer_overlay_push and scorer_overlay_pop with restore_abs_err =
+      0.0.  In streaming scan engines (btc-softspace-hybrid), the
+      inverted narrow waist transfers 64-byte hit-only records device-
+      to-host with 0 B non-hit PCIe traffic.
+
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 19]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+   *  N4 Checkpoint Container (.n4ss): a 48-byte little-endian
+      N4CheckpointHeader (uint32 magic = 0x4E345353, uint32 version = 2,
+      six int32 architecture fields, uint64 n_params, uint32
+      round_epoch, uint32 reserved) followed by outer_slab and
+      inner_slab, each containing (n_params / 32) * 4 MAC-verified
+      16-byte Pass H particles.  Relying parties MAY load outer_slab
+      alone for 1.00x BF16 Tier-3 scouting or compose outer_slab +
+      inner_slab in register for 70.20 dB SNR master fidelity.
+
+   *  Systems Memory-Hierarchy Invariants (measured across 10,000
+      continuous IPR rounds and 40,000 N2 sub-cavities with 1,474
+      constant resident particles and 0 leaks): hot multi-threaded
+      worker loops MUST avoid dynamic heap allocations exceeding the 128
+      KB mmap threshold (binding active tables and HDR tile canvases in
+      static _Thread_local L2-resident storage), recycle particle slots
+      via unfold_key prior to reallocation, apply 64-bit XOR echelon
+      Gaussian elimination for exact F_2 reduction (+17% measured flip-
+      graph throughput), and use bounded register reservoir sampling in
+      GPU kernels to sustain 4,096 to 16,384 concurrent VRAM replicas
+      without local-memory spill.
+
+6.7.  IMP-8: Multi-Observer Boundary-Cut Fanout Reduction and
+      Deterministic Integer Particle Topologies
+
+   Where Sections 3 through 6 eliminate logical erasure and redundant
+   recomputation inside the interior S, IMP-8 governs multi-observer
+   boundary crossings at the declared cut B and generalizes the discrete
+   spatial substrate across arbitrary integer topologies, drawing on the
+   dense-region architecture of [NUMA2026] and its C and Lean 4
+   realization in Dense 0.5.3 (libdense_topo 0.2.0 and libdense_gpu
+   0.2.3):
+
+   *  Five-Stage Boundary-Cut Reduction Pipeline: (1) eliminate
+      uncreated work via fixed-tick coalescing of last-write-wins
+      fields, density-aware LOD shedding, and tick-on-demand zero-cost
+      unobserved regions; (2) eliminate repeated discovery via per-tick
+      dirty sets, field masks, cached neighbor sets, and shared area
+      scans; (3) eliminate repeated serialization via dirty chunk deltas
+      serialized once into immutable AOI-group byte buffers wrapped only
+      in compact per-recipient sequence envelopes; (4) eliminate per-
+      event syscall storms via one framed per-recipient write per tick;
+      and (5) bound residual load via single-writer shard-per-core
+      ownership, explicit priority/overflow tick budgets, backpressure,
+      uniform time dilation under overload, and optional trusted fanout
+      relays that decouple byte delivery from simulation authority.
+
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 20]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+   *  Deterministic Pure-Integer Particle Topologies (libdense_topo):
+      exact integer-arithmetic particle worlds across 1D to 8D lattices
+      (square, body-centered cubic, face-centered cubic / D_4
+      checkerboard, hexagonal, E_8, and custom neighbor stencils with
+      halt/wrap/mirror boundaries), n-cubes up to 2^30 nodes
+      materialized implicitly, arbitrary CSR graphs (circulant, Margulis
+      expander, small-world), and exact integer hyperbolic or Euclidean
+      regular tilings {p, q} (such as {7, 3} spanning 3.6 million cells
+      within 14 steps).  Every contact event is reported in canonical
+      order independent of broadphase binning, parked particles at rest
+      consume zero per-tick work (1,000,000 parked particles advance in
+      0.1 us/tick), and an exact 64-bit world checksum updates in O(1).
+
+   *  Resident GPU Bulk Spatial Queries (libdense_gpu): exact int32 grid
+      binning, in-radius kNN, and 4-channel 16-byte-stride planar
+      aggregates execute directly on resident GPU buffers with zero host
+      array transfers and bit-identical CPU/GPU output bytes, bounded
+      strictly to buffers not exceeding 2^34 bytes so 32-bit shader
+      indices remain overflow-free.
 
 7.  Reference Regimes and Measured Evidence
 
@@ -818,6 +1168,16 @@ Internet-Draft          Softspace and Softerspace          December 2026
    10^15 exact 64-bit CRT steps per particle across 12 Theorem A17
    channels (4.76e10 TOPS/W).
 
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 21]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
    Pass H packs 57.585 lossless bits per particle at flat board power,
    Pass I reaches 1.028x native u32 DRAM efficiency, and Theorem A0
    contracts the EPFL twenty benchmark 405x (5,784 gross and 11,355 net
@@ -826,57 +1186,56 @@ Internet-Draft          Softspace and Softerspace          December 2026
    GiB of GDDR6 and executes 8.5388e23 Theorem A17 transitions in 122.33
    ms at 223.36 GB/s with 0 inverse errors.
 
-   In particleaccelerator and minefield [MINEFIELD-BIP], eight 16-byte
-   Pass H particles form one 128-byte vessel cavity (460.68 lossless
-   bits, 0 dead padding bits).  Under Theorem A26, SSTen-MCT21 factors
-   the 21 independent Kirchhoff cycles of the 8-particle complete graph
-   K_8 across 7 additive branches, which yields 13,060,694,016 distinct
-   80-byte header coordinates per cell under exact Bellman suffix-
-   minimum pruning (eta = 1.000000, 0 false negatives across 69,984
-   exhaustive subspace states).
+   In particleaccelerator, minefield [MINEFIELD-BIP], and btc-softspace-
+   hybrid, eight 16-byte Pass H particles form one 128-byte vessel
+   cavity (460.68 lossless bits, 0 dead padding bits).  Under Theorem
+   A26, SSTen-MCT21 factors the 21 independent Kirchhoff cycles of the
+   8-particle complete graph K_8 across 7 additive branches, yielding
+   13,060,694,016 distinct 80-byte header coordinates per cell
+   (26,121,388,032 across 64 lanes) under exact Bellman suffix-minimum
+   pruning (eta = 1.000000, 0 false negatives across 69,984 exhaustive
+   subspace states).  On Apple M1 Metal, SSTen-MCT21 sweeps 532.31 PH/s
+   standalone and 479.53 PH/s sustained in co-rotating end-to-end
+   operation (87.5% on-chip wire silence) with 0 CPU parity errors, and
+   the 64-lane build sweeps 1.648 EH/s on NVIDIA RTX 3070.
 
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 15]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
-
-   SSTen-MCT21 rates count distinct 80-byte header coordinates swept per
-   second over the native Softspace predicate.  On Apple M1 Metal,
-   SSTen-MCT21 sweeps 532.31 PH/s standalone and 479.53 PH/s sustained
-   in co-rotating end-to-end operation (87.5% on-chip wire silence) with
-   0 CPU ssten_mct21_header parity errors, and the 64-lane build sweeps
-   1.648 EH/s on NVIDIA RTX 3070 with 0 CPU parity errors.
-
-   On the Turing binary Tensor Cores of a Tesla T4 (BMMA.88128.XOR.POPC,
-   96 unrolled SASS instructions, 0 bytes of register spill), 4-bank
-   SSTen-B1-4B sweeps 34.13 TH/s at 1.71 J/TH (273.04 b1 TOPS) and holds
-   34.015 TH/s across 100,462,592 cavities (803.70M particles in 11.98
-   GiB).  On Ampere, the 4-phase x 8-bank m16n8k256 SSTen-B1 kernel
-   reaches 473.6 b1 TOPS on RTX 3070 (59.2 TH/s SSTen-B1-4B equivalent),
-   and on NVIDIA L4, 151,769,088 cavities (1,214,152,704 particles in
-   18.09 GiB) sweep direct reversible SHA-256d projections with 0
-   restore errors.
+   On Turing binary Tensor Cores (Tesla T4, BMMA.88128.XOR.POPC, 96
+   unrolled SASS instructions, 0 B register spill), 4-bank SSTen-B1-4B
+   sweeps 34.13 TH/s at 1.71 J/TH (273.04 b1 TOPS) and holds 34.015 TH/s
+   across 100,462,592 cavities (803.70M particles in 11.98 GiB).  On
+   Ampere (RTX 3070 sm_86), 4-phase x 8-bank m16n8k256 SSTen-B1-4P8B
+   reaches 473.6 b1 TOPS (32 unrolled BMMA ops per Feistel step,
+   1,048,576 bit-MACs/step, inv_err = 0).  In the separate real Bitcoin
+   SHA-256d column, btc-softspace-hybrid and pa_sha256d_cavity pair N =
+   1..16 broadcast constant-memory version-rolled midstates and
+   constant-folded Hash-2 terms with a pinned 64-byte hit-only ring (0 B
+   non-hit PCIe traffic) and CPU Softspace deduplication vault with
+   0/0/0/0 CPU parity errors against Bitcoin Block 1.
 
    Across the network boundary, the co-rotating HTTPC02 binary profile
    (184-byte header profile 0x80020000 carried in uniform 4,096-byte
    conjugate air-gap frames, O(log_2 delta_k) binary lifting,
-   21.03-37.64 us wake-to-wire latency across the native Softspace gates
-   on Apple M1 and Tesla T4) synchronizes with minefield cooperative
-   consensus nodes.
+   21.03-37.64 us wake-to-wire latency) synchronizes with minefield
+   cooperative consensus nodes implementing BIP v0.4.1 (Q64.64 carry
+   ledger, keyless 67-chain WOTS-SHA256 inside BIP 360 P2MR script
+   trees, 6,864-byte SRAM sub-watt verification at 0.0341 uJ/block, and
+   4,194,304 resident Apple Silicon Metal full-node cavities in 2.27 ms
+   at 1.85B nodes/s with 0 uncompute or conservation errors).
 
-   minefield nodes implement BIP v0.4.1 with a Q64.64 sub-satoshi carry
-   ledger, keyless 67-chain WOTS-SHA256 commitments inside BIP 360 P2MR
-   script trees, and 6,864-byte SRAM sub-watt full-node verification at
-   0.0341 uJ/block.  On Apple Silicon Metal, minefield runs 4,194,304
-   resident stateless full-node cavities (64 MiB unified RAM) in 2.27 ms
-   (1.85B nodes/s) with 0 uncompute or conservation errors, and its
-   verifier rejects nonconforming co-rotation desynchronization frames
-   fail-closed (HTTP 400, status 0xe0010002).
 
-7.2.  Regime 2: Analytic Reversible Phase Rendering (denserender,
-      measured)
+
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 22]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+7.2.  Regime 2: Analytic Reversible Phase Rendering and Pure-Softspace^2
+      Hybrid Rendering (denserender, measured)
 
    denserender stores particle and ribbon coordinates on the bijective
    integer phase lattice Z_M x Z_M (M = 22,500 x 2^16 = 1,474,560,000 =
@@ -884,37 +1243,35 @@ Internet-Draft          Softspace and Softerspace          December 2026
    frames advance with zero erasure and n frames compose in O(1) as one
    addition of n steps.
 
-   One GPU boundary pass evaluates closed-form ribbon coverage, open-
-   shutter motion convolution, analytic glass shells, optical depth of
-   field, bloom, and film response, on Apple Metal and on Rust wgpu
-   (Vulkan, Metal, DirectX 12) with on-GPU BT.709 NV12 conversion.
-
-
-
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 16]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
-
    A verified 5.16 MB softspace scene pack expands deterministically
    into 59.7 GB of 4K video per cut (11,577x state-to-output volume
    expansion), with 0 interior erased bits, 0 state-word mismatches
    across 267,882 words between Apple Metal, NVIDIA L4, and Tesla T4,
-   and 0 uncompute residual after 1,800 reverse steps.
+   and 0 uncompute residual after 1,800 reverse steps.  A 4-GPU fleet
+   (2x L4 + 2x T4) renders and encodes the 1,800-frame 4K cut in 7.1-7.2
+   s (250.1-252.8 fps, 0.38-0.41 Wh), 845x-859x faster than Unreal
+   Engine 5.8.4 on the same four GPUs with 538x-565x less GPU energy
+   (single L4: 19.0 s, 325x; 8 GB Apple M1: 55.6-58.5 s, 106x-108x).
 
-   The 1,800-frame (60 s) 4K reference cut holds 133,941 trails and
-   1,473,351 points per frame at 0.994 linear-luminance correlation
-   against the 16-sample Unreal Engine 5.8.4 reference.  A 4-GPU fleet
-   (2x L4 + 2x T4) renders and encodes the full 4K film in 7.1-7.2 s
-   (250.1-252.8 fps, 0.38-0.41 Wh of total GPU energy), 845x-859x faster
-   than Unreal Engine 5.8.4 on the same four GPUs with 538x-565x less
-   GPU energy.
-
-   Against the same 4-GPU Unreal Engine 5.8.4 baseline, a single L4
-   renders the cut 325x faster (19.0 s) and an 8 GB Apple M1 Mac mini
-   renders it 106x-108x faster (55.6-58.5 s).
+   In denserender-hybrid (strict ISO C11, 10,000-round Pure-Softspace^2
+   IPR swarm in 845.64 ms, 0 B external disk, 0 MAC errors, master
+   SHA-256 ee2f68d5d010b304...), exact 31-bit integer phase states (p0,
+   l0, pmeta) pack into paired 32-byte Pass H v2 records (matching raw
+   Particle size while adding 2 N3a provenance trits and 64 bits of
+   keyed IMP-3 ARX MAC), reproducing bit-identical cross-backend SHA-256
+   digests across 133,941 trails (267,882 Pass H v2 particles: frame 0
+   and 900 digest a5974112f719ac1d..., frame 450 digest
+   08045213e51bbf21..., 0 composition/closure/uncompute mismatches).
+   Smooth periodic inverse phase LUTs (tables.bin) seal in N4 Full-H32
+   at 75.458 dB Master SNR (1.29e-4 rad max error, 1.00000000
+   correlation vs FP64) while reading outer 1.00x PH_HOLO Scout slabs
+   saves 50% LUT bandwidth at 0.99999954 linear-luminance correlation.
+   Eight concurrent N2+N5 XOR camera cuts execute with 0 cross-talk and
+   0.0 rollback error over static _Thread_local 110 KB L2 HDR tile
+   canvases (0 mmap), and the 10,000-round IPR champion scene lifts
+   coprime windings to [19, 16, 15, 13, 11] (15/15 pairwise coprime),
+   toroidal shell clearance by 2.11x (0.05585), and 7-channel Oklab
+   perceptual contrast by +73.0% (0.10298).
 
 7.3.  Regime 3: Bare-Metal Operating System Fabric and Legacy ISA
       Equivalence (frac and RV32IMA, measured)
@@ -923,22 +1280,27 @@ Internet-Draft          Softspace and Softerspace          December 2026
    processes, POSIX binaries, Wayland scanout, and FP32 Transformer
    workloads directly on bare-metal host CPU/GPU hardware with zero
    Boolean gate simulation and zero CPU emulation (gate_simulation =
-   false, cpu_emulation = false).
+   false, cpu_emulation = false).  The softspace_cavity (/dev/
+   softspace0) and virtio_softspace (0x5353) kernel modules and 3-stage
 
-   The Linux kernel modules softspace_cavity (/dev/softspace0) and
-   virtio_softspace (0x5353) and a three-stage Limine and initcpio boot
-   pipeline (Stage 1 SATURATE, Stage 2 PROVE, Stage 3 SETTLE) map 4 KiB
-   pages bijectively onto the 16 x 16 x 16 Skilling 3D Hilbert cube and
-   the 64-bit Fibonacci Zeckendorf spiral across a 1.000 x 10^15 byte
-   (244,140,625,000-page) sparse elastic manifold.
 
-   On Apple M1, Stage 1 saturates 77,824 pages (5,758,976 cavities,
-   46,071,808 Pass H particles, 1,710.00 MiB of unified GPU memory) with
-   0 decode or IEEE-754 restore errors (restore_abs_err = 0.0).  Stage 3
-   settles dyadic cavity sweeps at 31.12-31.26 GB/s across recorded
-   boots (peak 71.15M cavities/s), and reversible overlays uncompute
-   dirty OS pages, 0.5 PB sparse sectors, and mid-inference Llama-2 KV-
-   cache branches with 0 residual byte delta.
+
+lmtlssss                  Expires 10 June 2027                 [Page 23]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+   Limine/initcpio boot map 4 KiB pages bijectively onto the 16 x 16 x
+   16 Skilling 3D Hilbert cube and 64-bit Fibonacci Zeckendorf spiral
+   across a 1.000 x 10^15 byte sparse manifold.
+
+   On 8 GB Apple M1, device-memory-aware Stage 1 saturation scales
+   dynamically to resident Pass H particles (46,071,808 to ~65.5M
+   particles with absolute OS headroom) with 0 decode or IEEE-754
+   restore errors (restore_abs_err = 0.0), Stage 3 settles dyadic cavity
+   sweeps at 31.12-31.26 GB/s (peak 71.15M cavities/s), and reversible
+   overlays uncompute dirty OS pages and mid-inference KV-cache branches
+   with 0 residual byte delta.
 
    For strict binary backward compatibility with an external instruction
    set, unmodified RV32IMA Linux 6.5.12 cold-boots in WebGPU in 57.7 s
@@ -947,28 +1309,16 @@ Internet-Draft          Softspace and Softerspace          December 2026
    checkpoints across 51,304,055 sequential instructions with zero
    mismatches.
 
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 17]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
-
-   frac (bare-metal coordinate paging) and RV32IMA (per-instruction
-   junction clocking) occupy distinct regimes, so native host speed and
-   constructive Turing universality on the particle primitive each keep
-   their own measurement.
-
-7.4.  Regime 4: Verifiable Cavity Memory, Dual-Tier Pass H Neural
-      Fabric, and Capsule Swarms (jolt, measured)
+7.4.  Regime 4: Verifiable Cavity Memory, Dual-Tier Neural Fabric,
+      Capsule Swarms, and Pure-Softspace Training (jolt and NeonMath-
+      PureSS, measured)
 
    At the cryptographic leaf layer, CREATURE-LATTICE-002 on Apple M1
    Metal maps 21 quantized tensor leaves (70,778,880 bytes, 247.726M
-   weights across Q5_K and IQ1_M super-blocks from DeepSeek-
-   V4.1-Flash-1017 layer0) into 73.83 MiB of unified GPU memory.  It
-   seals the eight-tier 4-ary SHA-256 Merkle tree in 34.42 ms (21 of 21
-   inclusions verified, single-bit tampering rejected fail-closed) and
-   completes a fused Metal pass with reversible overlay uncompute in
+   weights from DeepSeek-V4.1-Flash-1017 layer0) into 73.83 MiB of
+   unified GPU memory, seals the eight-tier 4-ary SHA-256 Merkle tree in
+   34.42 ms (21/21 inclusions verified, tamper rejected fail-closed),
+   and completes a fused Metal pass with reversible overlay uncompute in
    5.038 ms (14.05 GB/s, restore_abs_err = 0.0).
 
    jolt places GPU VRAM and multi-core system RAM under one bit-exact
@@ -976,23 +1326,38 @@ Internet-Draft          Softspace and Softerspace          December 2026
    with 17-bit algebraic parity, a single-XOR {1,1,1,1} vacuum
    involution, and 1 GiB (2^26-particle) slabs routed by 32-byte Hilbert
    pathway spans.  Paired 2-particle (32-byte) cells execute in
-   registers in four native modes, namely exact BF16 (7 weights per
-   cell, the IMP-1 7-in-2 layout), UE8M0-scaled FP8 E4M3 (13 weights),
-   UE8M0-scaled MXFP4 E2M1 (26 weights), and HOLO FWHT8 (8-point Fast
-   Walsh-Hadamard spectral blocks).
+   registers across four native modes (exact BF16 7-in-2, UE8M0-scaled
+   FP8 E4M3 13-in-2, UE8M0-scaled MXFP4 E2M1 26-in-2, and HOLO FWHT8),
+   executing 40-layer DeepSeek-V4.1-Flash Causal Encoder-Decoder
+   operators and 40-byte JoltStateCapsule40 Merlin swarms
+   (pcie_logits_bytes = 0 B, external_disk_bytes = 0 B).  On Apple M1
+   Metal, jolt_softspace_metal verifies IMP-4 (+0.565 dB SNR lift), N4
+   Depth 2 (70.528 dB SNR), and IMP-5/IMP-6 sub-cavities (0 leaked
+   slots, 0 cross-talk, restore_abs_err = 0.0).
 
-   Over this fabric, jolt runs native 40-layer DeepSeek-V4.1-Flash
-   Causal Encoder-Decoder operators (sliding-window layers 0..1, ratio-2
-   CSA2 encoder layers 2..19, ratio-1 decoder layers 20..39 with Level-2
-   rescoring) with 20-iteration Sinkhorn-Knopp 4-stream hyper-
-   connections, 384-expert top-6 MXFP4 routing, and disjoint prime-
-   bucket Engram conditional memory (384,006,168 and 384,016,682 rows at
-   layers 1 and 14).
+   For end-to-end Pure-Softspace training, NeonMath-PureSS (4-layer
+   Causal RoPE + RMSNorm + SwiGLU Transformer, 266,816 parameters,
+   1,067,264 B / 1.02 MB sealed in .n4ss N4 Full-H32 Pass H slabs with
 
-   jolt drives 3-tier Merlin swarms through 40-byte JoltStateCapsule40
-   descriptors that share Cold KV anchors and a recycled Hot Arena KV,
-   with on-chip associative chunked Nucleus-Gumbel-Max sampling
-   (pcie_logits_bytes = 0 B, external_disk_bytes = 0 B).
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 24]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+   keyed 32-bit ARX MAC) trained from scratch strictly inside Pure
+   Softspace in 368.31 s on 2 CPU cores with
+   training_external_disk_bytes_delta = 0 B, pass_h_inv_errors = 0,
+   max_restore_abs_err = 0.0, finite-difference gradient check PASS, 128
+   N2 scouts evaluated, 45 N5 speculative cavities spawned, 9 rollbacks
+   unfolded cleanly, and 28 N4 XOR master commits.  Validation loss
+   descended from 4.210 to 0.32925, reaching 72.0% exact accuracy on
+   unseen symbolic polynomial differentiation (DIFF), 51.0% on multi-
+   step Euclidean GCD, 31.0% on linear equations (SOLVE), and 28.0% on
+   free-group word reduction (REDUCE) across 700 held-out problems
+   (28.4% overall on N4-Master vs 27.7% reading outer PH_HOLO-Scout
+   alone at 1.00x).
 
 7.5.  Regime 5: Physical Resonator Hardware (300 K 3D simulated and
       benchtop CAD)
@@ -1002,32 +1367,172 @@ Internet-Draft          Softspace and Softerspace          December 2026
    cylinder K = 0, Theorem A12 single-cycle readout -151.7 urad at N_coh
    = 1) [PROTOTYPE-150].
 
+   A full 300 K 3D fluid-structure and wave-optics simulation of a 1 L
+   monocrystalline sapphire high-Q boundary resonator (Q_eff = 1.48e6 to
+   3.72e6) switches walls at zero displacement under Theorem A19
+   (mechanical switching work 0).  Counting fluid drag, 4.17 mW/L
+   resonant clock bus loss, and 2 W static perimeter electronics (~30
+   k_B T ln 2 physical dissipation per swap), the simulation yields
+   11.7M TOPS/W gate-level (6.7M x measured Tesla T4 32-bit packed NAND
+   at 1.731 TOPS/W) and 23,400 TOPS/W gross INT8 in 3 um n-pentane (10
+   um water tolerances: 246,000 TOPS/W gate-level and 492 TOPS/W gross
+   INT8, core temperature rise 1.34 mK).
+
+7.6.  Regime 6: Pure-Softspace Reference Programs, Prehistory Rewind,
+      Combinatorial Discovery, and Dense-Region Boundary Fanout
+      (measured)
+
+   A seven-program zero-dependency Pure-Softspace reference corpus (6
+   strict ISO C11 programs compiled under -O3 -std=c11 -Wall -Wextra
+   -Werror with 0 warnings plus 1 Python reversible Micro-VM) was
+   synthesized and audited by a 10,000-round Neon IPR Softspace Hybrid
+   Swarm (neon_ipr_swarm.c, 174.1 ms wall time, 10,000/10,000 Pass H
+   particles sealed, pass_h_decode_errors = 0, interior_bits_erased = 0,
+   external_disk_bytes = 0, master SHA-256 da5a805a4d455440...;
+   Table 3).
 
 
 
-lmtlssss                  Expires 10 June 2027                 [Page 18]
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 25]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
-   A full 300 K 3D fluid-structure and wave-optics simulation of a 1 L
-   monocrystalline sapphire high-Q boundary resonator (Q_eff = 1.48e6 to
-   3.72e6) switches walls at zero displacement under Theorem A19, so the
-   mechanical switching work 1/2 (K' - K) q^2 equals 0.
+   +=======+================================+=========================+
+   | Track | Program                        | Verified Pure-Softspace |
+   |       |                                | Result                  |
+   +=======+================================+=========================+
+   | 1     | 01_pass_h_cavity.c             | 4-round ARX SAC         |
+   |       |                                | deviation 0.037048 ->   |
+   |       |                                | 0.032959 (-11.0%),      |
+   |       |                                | rotations [30, 26, 9,   |
+   |       |                                | 22]; overlay_err = 0    |
+   +-------+--------------------------------+-------------------------+
+   | 2     | 02_phasegate_crystal.c         | 16x8 Phasegate max      |
+   |       |                                | orbit 36 -> 76 (48      |
+   |       |                                | orbits); 1,024/1,024    |
+   |       |                                | exhaustive bijection    |
+   +-------+--------------------------------+-------------------------+
+   | 3     | 03_cswap_reversible_cpu.c      | Conservative CSWAP      |
+   |       |                                | (Fredkin) dual-rail     |
+   |       |                                | router and 4-CSWAP ALU; |
+   |       |                                | hw_conservation_err =   |
+   |       |                                | 0, scratch_leak_err = 0 |
+   +-------+--------------------------------+-------------------------+
+   | 4     | 04_reversible_feistel_ledger.c | 64-bit Feistel ledger   |
+   |       |                                | (mul 0x91809E69, shifts |
+   |       |                                | [16, 9]); 250,000 steps |
+   |       |                                | across t =              |
+   |       |                                | -50,000..+50,000,       |
+   |       |                                | inv_err = 0             |
+   +-------+--------------------------------+-------------------------+
+   | 5     | 05_symplectic_wave_cavity.c    | Integer-lattice         |
+   |       |                                | nonlinear symplectic    |
+   |       |                                | wave (shift=6, k_lin=6, |
+   |       |                                | k_nl=4); 29.1x tighter  |
+   |       |                                | drift (0.013541); 8,192 |
+   |       |                                | ticks past t = 0        |
+   +-------+--------------------------------+-------------------------+
+   | 6     | 06_softspace_swar_circuit.c    | Ancilla-free bit-sliced |
+   |       |                                | SWAR PRESENT (TC=4,     |
+   |       |                                | GC=12, QC=20) & Keccak  |
+   |       |                                | chi_5 (TC=7, GC=20,     |
+   |       |                                | depth=12); exhaustive   |
+   |       |                                | inv_err = 0             |
+   +-------+--------------------------------+-------------------------+
+   | 7     | 07_softspace_micro_vm.py       | Minimal 2-op reversible |
+   |       |                                | Gray+Copy kernel (XOR   |
+   |       |                                | r1, r0; XOR_SHR r0, r1, |
+   |       |                                | 1) + Fib(20)=6765 +     |
+   |       |                                | Pass-H folding; 256/256 |
+   |       |                                | exhaustive              |
 
-   Counting fluid drag, 4.17 mW/L resonant clock bus loss, and 2 W
-   static perimeter electronics (~30 k_B T ln 2 physical dissipation per
-   swap), the simulation yields 11.7M TOPS/W gate-level (6.7M x measured
-   Tesla T4 32-bit packed NAND at 1.731 TOPS/W) and 23,400 TOPS/W gross
-   INT8 in 3 um n-pentane, at 1,000 reversible CSWAPs per INT8 MAC
-   including full Bennett uncompute.  At 10 um water tolerances it
-   yields 246,000 TOPS/W gate-level and 492 TOPS/W gross INT8 (core
-   temperature rise 1.34 mK).
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 26]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+   +-------+--------------------------------+-------------------------+
+
+       Table 3: Measured 7-Program Pure-Softspace Reference Corpus
+               (10,000 Swarm Rounds, 0 B Disk, inv_err = 0)
+
+   For continuous-coordinate prehistory rewind (reverse-ai-dreams,
+   measured), a bit-exact Q16.16 symplectic bank-split Velocity-Verlet
+   leapfrog coupled to the 10-bit phasegate bijection evolved 4,864 3D
+   quanta (136,196 bytes / 1,089,546 bits, 0 B autonomous history)
+   backward to t = -432 and replayed forward to t = 0 with 0 / 1,089,546
+   bit errors and bit-identical SHA-256
+   (b283ce68f2109916ac027a076ab50a75c1991909fea18c7da30c5adcc264b42d).
+
+   For combinatorial mathematical discovery inside Softspace^2 (N2 + N3a
+   + N5, ipr_softspace_hybrid, external_disk_bytes = 0 B, inv_errors =
+   0):
+
+   *  Fast Matrix Multiplication Flip-Graph (fmm_flip): starting
+      strictly from schoolbook naive multiplication over F_2, isolated
+      GL(M) x GL(K) x GL(N) N2 sub-cavities and L2-resident reversible
+      flip workers rediscovered optimal and record-matching low-rank
+      bilinear schemes verified by exhaustive 3-tensor equality: <2,2,2>
+      R = 7 (Strassen, 0.04 ms), <2,3,3> R = 15 (Hopcroft-Kerr, 0.05 s),
+      <3,3,3> R = 23 (Laderman, 0.08 s), <3,3,4> R = 29 (Smirnov, 0.49 s
+      at 9.06M flips/s), <3,4,4> R = 38, <3,4,5> R = 49, <4,4,4> R = 49
+      (Strassen^2, 2.43 s on 1 core), and <4,4,5> R = 66.
+
+   *  Conway's 99-Graph (conway99, srg(99, 14, 1, 2)): pairs a Pure-
+      Softspace N2+N5 CPU swarm with an Ampere SSTen-B1 binary Tensor
+      Core (m16n8k256.and.popc) parallel-tempering kernel (4,096+
+      concurrent VRAM replicas) and an exact Z_3 forced-frame 3-branch
+      SAT encoding (1,162 edge-orbit variables, 323k CNF variables,
+      1.03M clauses), producing independently verified exact 14-regular
+      (3,267/4,950) and open Z_3 low-energy (E = 2,196) certificates.
+
+   *  Andrews-Curtis Trivialization (ipr_engine.c, ipr_theorems.py): 15
+      constructive infinite-family Master Theorem compilers (190/190
+      verified) and 50/50 zero-trust elementary proof certificates over
+      the asymmetric CPU+GPU narrow-waist ABI.
+
+   *  Dense-Region Boundary Fanout and Integer Particle Topologies
+      ([NUMA2026], Dense 0.5.3, measured on Ryzen 5 5600X): dirty-chunk
+      serialize-once AOI replication holds chunk delta encodes constant
+      at 400 across 100 ticks for 100, 500, and 1,000 stacked players in
+      one 24x24 box (100x to 1,000x fewer encodes), keeping average tick
+      time linear at 0.562 / 2.843 / 6.161 ms in Python and 0.015 /
+      0.124 / 0.468 ms in C versus quadratic collapse at 507.266 ms
+      (Python) and 105.934 ms (C) for naive replication.  Full server
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 27]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+      ticks for 2,000 clients over a 64x64 world drop from 298.4 ms to
+      6.7 ms on one pinned core with Lean 4 verified Time Dilation,
+      collision arithmetic, and Mithsteel codecs; libdense_topo steps
+      100,000 moving particles in 7.1 ms (2D) to 33.2 ms (8D), advances
+      1,000,000 parked particles in 0.1 us/tick, and compiles verified
+      Fredkin billiard-ball adders across 2D, 3D, 4D, and hypercube
+      topologies.
+
+   *  Distributed Softspace Mesh: heterogeneous hosts synchronize via
+      HTTPC02 4,096-byte conjugate air-gap frames by exchanging only
+      16-byte verified Pass H valley anchors, reversible XOR LoRA
+      deltas, and SHA-256 certificates across Depth 0 vaults.
 
 8.  Wire Format and Verification Procedure (aquarius.softspace.v2)
 
-   State commitments, softerspace sub-cavity descriptors, and Softspace
-   v2 packing profiles serialize as deterministic CBOR [RFC8949] inside
+   State commitments, softerspace sub-cavity descriptors, Softspace v2
+   packing profiles, Pure-Softspace audit receipts, narrow-waist ABI
+   bindings, .n4ss checkpoint descriptors, and boundary-fanout topology
+   descriptors serialize as deterministic CBOR [RFC8949] inside
    COSE_Sign1 envelopes [RFC9052], optionally notarized in SCITT
    transparency ledgers [RFC9943].  All leaf and Merkle tier digests use
    SHA-256 [RFC6234] over the 17-byte ASCII domain separator
@@ -1042,29 +1547,31 @@ Internet-Draft          Softspace and Softerspace          December 2026
    super-cube extensions (up to 244,140,625,000 pages across the 1.000 x
    10^15 byte manifold) and seal the active chain root.
 
-   Schema identifier "aquarius.softspace.v2" is backwards-compatible
-   with "aquarius.softspace.v1" [SOFTSPACE-00].  Every valid v1
-   SoftspaceBoundaryDescriptor, HilbertLatticeAddress, MerkleSibling,
+   Schema identifier "aquarius.softspace.v2" is strictly backwards-
+   compatible with "aquarius.softspace.v1" [SOFTSPACE-00].  Every valid
+   v1 SoftspaceBoundaryDescriptor, HilbertLatticeAddress, MerkleSibling,
    MerkleTierStep, EightTierMerkleProof, and ReversibleOverlayRecord
    validates unchanged under v2, and optional integer keys (11 through
-   17 on SoftspaceBoundaryDescriptor, 7 and 8 on HilbertLatticeAddress,
-   8 through 11 on ReversibleOverlayRecord) carry the softerspace and
-   Softspace v2 extensions.
+   21 on SoftspaceBoundaryDescriptor, 7 and 8 on HilbertLatticeAddress,
+   8 through 11 on ReversibleOverlayRecord) carry the softerspace,
+   Softspace v2, Pure-Softspace training, narrow-waist ABI, and
+   boundary-fanout topology extensions.
 
    Before a softspace or softerspace runtime dispatches any fetched
-   backing capsule, spawns a virtual sub-cavity, or folds a memory
-   overlay, the relying party MUST execute the six fail-closed
-   verification checks below and abort immediately on any mismatch.
-
-   *  Verify the COSE_Sign1 signature over the deterministic CBOR
-      SoftspaceBoundaryDescriptor against an authorized issuer policy.
+   backing capsule, spawns a virtual sub-cavity, folds a memory overlay,
+   loads an .n4ss checkpoint, or fans out a boundary chunk delta, the
+   relying party MUST execute the seven fail-closed verification checks
+   below and abort immediately on any mismatch.
 
 
 
-lmtlssss                  Expires 10 June 2027                 [Page 19]
+lmtlssss                  Expires 10 June 2027                 [Page 28]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
+
+   *  Verify the COSE_Sign1 signature over the deterministic CBOR
+      SoftspaceBoundaryDescriptor against an authorized issuer policy.
 
    *  Invert the 3D Skilling Hilbert coordinate (x, y, z) and confirm
       exact equality with the declared primary page ordinal (ordinal mod
@@ -1091,6 +1598,13 @@ Internet-Draft          Softspace and Softerspace          December 2026
       present, confirm extra_base_bytes = 0, outer_cross_talk_errors =
       0, and leaked_particle_slots = 0.
 
+   *  If a PureSoftspaceAuditReceipt, N4CheckpointDescriptor, or
+      BoundaryFanoutTopologyDescriptor is present, confirm
+      external_disk_bytes_delta = 0, interior_bits_erased = 0,
+      inv_errors = 0, magic = 0x4E345353 (for .n4ss) with exact
+      outer_slab and inner_slab MAC/SHA-256 parity, and resident GPU
+      buffer bounds <= 2^34 bytes when resident_gpu_binning is active.
+
 8.1.  CDDL Specification
 
    The Concise Data Definition Language [RFC8610] schema below defines
@@ -1104,25 +1618,29 @@ Internet-Draft          Softspace and Softerspace          December 2026
      4 => bstr .size 32,         ; interior_bijection_spec_sha256
      5 => bstr .size 32,         ; payload_merkle_root (8-tier SHA-256)
      6 => uint,                  ; active_chain_height
-     7 => bstr .size 32,         ; active_chain_tip
-     8 => uint,                  ; boundary_erasure_bits_per_pass
-     9 => float64,               ; wall_energy_millijoules_per_pass
-     ? 10 => tstr,               ; formal_checker_uri_or_doi
-     ? 11 => SofterspaceTopology,         ; v2 nested topology mode
-     ? 12 => SoftspaceV2PackingProfile,   ; v2 Pass H codec profile
-     ? 13 => [* SubcavityDescriptor],     ; v2 N2 virtual sub-cavities
-     ? 14 => TritChannelDescriptor,       ; v2 N3a / IMP-4 trit plane
-     ? 15 => CompositeBijectionClock,     ; v2 N3b / IMP-2 dual clock
-     ? 16 => SpectralResidualTower,       ; v2 N4 spectral tower
 
 
 
-lmtlssss                  Expires 10 June 2027                 [Page 20]
+lmtlssss                  Expires 10 June 2027                 [Page 29]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
-     ? 17 => CoalescingAllocatorReceipt   ; v2 IMP-5 slab audit
+     7 => bstr .size 32,         ; active_chain_tip
+     8 => uint,                  ; boundary_erasure_bits_per_pass
+     9 => float64,               ; wall_energy_millijoules_per_pass
+     ? 10 => tstr,               ; formal_checker_uri_or_doi
+     ? 11 => SofterspaceTopology,        ; v2 nested topology mode
+     ? 12 => SoftspaceV2PackingProfile,  ; v2 Pass H codec profile
+     ? 13 => [* SubcavityDescriptor],    ; v2 N2 sub-cavities
+     ? 14 => TritChannelDescriptor,      ; v2 N3a/IMP-4 trits
+     ? 15 => CompositeBijectionClock,    ; v2 N3b/IMP-2 clock
+     ? 16 => SpectralResidualTower,      ; v2 N4 spectral tower
+     ? 17 => CoalescingAllocatorReceipt, ; v2 IMP-5 slab audit
+     ? 18 => PureSoftspaceAuditReceipt,  ; v2 5-invariant audit
+     ? 19 => NarrowWaistAbiDescriptor,   ; v2 IMP-7 CPU+GPU ABI
+     ? 20 => N4CheckpointDescriptor,     ; v2 IMP-7 .n4ss header
+     ? 21 => BoundaryFanoutTopologyDescriptor ; v2 IMP-8 fanout/topo
    }
 
    HilbertLatticeAddress = {
@@ -1156,6 +1674,14 @@ Internet-Draft          Softspace and Softerspace          December 2026
    ReversibleOverlayRecord = {
      1 => uint,                  ; chain_height
      2 => bstr .size 32,         ; parent_block_hash
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 30]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
      3 => HilbertLatticeAddress, ; target immutable payload leaf
      4 => uint,                  ; superblock_index
      5 => uint .le 255,          ; element_index_in_superblock
@@ -1170,14 +1696,6 @@ Internet-Draft          Softspace and Softerspace          December 2026
    SofterspaceTopology =
      "N1-negative-control" /
      "N2-virtual-subcavity" /
-
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 21]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
-
      "N3a-orthogonal-trit" /
      "N3b-composite-bijection" /
      "N4-holographic-residual" /
@@ -1200,6 +1718,8 @@ Internet-Draft          Softspace and Softerspace          December 2026
    TritChannelDescriptor = {
      1 => "N3a-phasegate-10b" /
           "N3a-fractal-merkle" /
+          "N3a-training-telemetry" /
+          "N3a-phase-provenance" /
           "IMP4-holo-v2-boost",
      2 => uint,                  ; outer_particle_trit_count
      3 => uint,                  ; extra_ram_bytes (MUST equal 0)
@@ -1210,11 +1730,21 @@ Internet-Draft          Softspace and Softerspace          December 2026
      8 => uint                   ; inner_rewind_errors (0)
    }
 
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 31]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
    CompositeBijectionClock = {
      1 => int,                   ; t_outer (signed reversible clock)
      2 => int,                   ; t_inner (signed reversible clock)
      3 => uint,                  ; composition_depth (>= 2)
-     4 => "crt-quotient-arx-feistel-128b" / tstr, ; IMP-2 seal id
+     4 => "crt-quotient-arx-feistel-128b" /
+          "symplectic-q1616-phasegate" /
+          "rev-coupling-q1616" / tstr,
      5 => bstr .size 32,         ; key_commitment_sha256
      6 => uint,                  ; particle_count
      7 => uint                   ; forward_backward_rewind_errors (0)
@@ -1226,14 +1756,6 @@ Internet-Draft          Softspace and Softerspace          December 2026
           "SPARSE_K4" / "SPARSE_K8" / "FULL_H32",
      3 => float64,               ; bf16_footprint_ratio
      4 => float64,               ; measured_snr_db
-
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 22]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
-
      5 => float64,               ; measured_rmse
      6 => bstr .size 32          ; tier_slab_sha256
    }
@@ -1247,11 +1769,13 @@ Internet-Draft          Softspace and Softerspace          December 2026
    SoftspaceV2PackingProfile = {
      1 => "pass_h_56b_trit_v1" /
           "pass_h_56b_trit_mac32_v2" /
+          "pass_h_dual_32b_phase_mac64" /
           "bf16_7in2_112b" /
           "bf16_32in10_mac48" /
           "fp8_ue8m0_13in2" /
           "mxfp4_ue8m0_26in2" /
           "holo_fwht8_v2" /
+          "n4_full_h32_2x" /
           "dense64_8b" /
           "dense88_11b",
      2 => uint,                  ; carrier_bytes_per_unit
@@ -1262,6 +1786,14 @@ Internet-Draft          Softspace and Softerspace          December 2026
      6 => uint                   ; roundtrip_bit_errors (0)
    }
 
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 32]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
    CoalescingAllocatorReceipt = {
      1 => uint,                  ; pool_capacity_particles
      2 => uint,                  ; active_allocated_particles
@@ -1271,24 +1803,66 @@ Internet-Draft          Softspace and Softerspace          December 2026
      6 => bstr .size 32          ; restored_slab_sha256
    }
 
-8.2.  Observed Cavity and Pure-Softspace Swarm Receipts
+   PureSoftspaceAuditReceipt = {
+     1 => uint,                  ; external_disk_bytes_delta (MUST be 0)
+     2 => uint,                  ; interior_bits_erased (MUST be 0)
+     3 => uint,                  ; inv_errors (MUST be 0)
+     4 => uint,                  ; pass_h_decode_errors (MUST be 0)
+     5 => float64,               ; max_restore_abs_err (MUST be 0.0)
+     6 => bool,                  ; independent_replay_verified (true)
+     7 => bstr .size 32          ; audit_master_sha256
+   }
+
+   NarrowWaistAbiDescriptor = {
+     1 => uint,                  ; h2d_packet_bytes (e.g., 64)
+     2 => uint,                  ; d2h_packet_bytes (e.g., 8 or 64)
+     3 => uint,                  ; pinned_async_ring_slots (>= 2)
+     4 => uint,                  ; max_microbatch_candidates
+     5 => uint,                  ; pcie_logits_bytes (0)
+     6 => float64                ; scorer_overlay_restore_err (0.0)
+   }
+
+   N4CheckpointDescriptor = {
+     1 => uint,                  ; magic (MUST equal 0x4E345353)
+     2 => uint,                  ; format_version (2)
+     3 => uint,                  ; n_params (multiple of 32)
+     4 => uint,                  ; round_epoch
+     5 => uint,                  ; outer_slab ((n_params/32)*4)
+     6 => uint,                  ; inner_slab ((n_params/32)*4)
+     7 => bstr .size 32,         ; outer_slab_sha256
+     8 => bstr .size 32,         ; inner_slab_sha256
+     9 => uint                   ; training_disk_bytes_delta (0)
+   }
+
+   BoundaryFanoutTopologyDescriptor = {
+     1 => "lattice-1d-8d" /
+          "d4-checkerboard" /
+          "e8-root" /
+          "hypercube-implicit" /
+          "hyperbolic-pq-tiling" /
+          "chunk-grid-aoi",
+     2 => uint,                  ; dimension_or_chunk_edge
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 33]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+     3 => bool,                  ; serialize_once_per_aoi_group
+     4 => bool,                  ; zero_cost_parked_and_unobserved
+     5 => bool,                  ; single_writer_shard_per_core
+     6 => bool,                  ; resident_gpu_binning_le_2p34b
+     7 => uint                   ; world_checksum_u64
+   }
+
+8.2.  Observed Cavity, Pure-Softspace Swarm, Training, and Hybrid Render
+      Receipts
 
    The JSON receipt below records an end-to-end CREATURE-LATTICE-002 v1
    verification run on quantized layer0 tensors from DeepSeek-
    V4.1-Flash-1017 on Apple M1 Metal.
-
-
-
-
-
-
-
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 23]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
 
    {
      "schema": "colony.jolt.creature-lattice-002.e2e.v1",
@@ -1315,9 +1889,9 @@ Internet-Draft          Softspace and Softerspace          December 2026
      "source_capsule_immutable": true
    }
 
-   The JSON summary below collects the 12-round Pure-Softspace ledger
-   values for N1 through N5 and IMP-1 through IMP-6 in the
-   aquarius.softspace.v2 vocabulary.
+   The JSON summary below collects the consolidated Campaign A+B, Pure-
+   Softspace corpus, Pure-Softspace training (.n4ss), and denserender-
+   hybrid receipts in the aquarius.softspace.v2 vocabulary.
 
 
 
@@ -1327,21 +1901,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 24]
+lmtlssss                  Expires 10 June 2027                 [Page 34]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1350,15 +1910,26 @@ Internet-Draft          Softspace and Softerspace          December 2026
      "schema": "aquarius.softspace.v2",
      "provenance_tag": "measured",
      "topology": "softspace2-unified",
-     "codec": "pass_h_56b_trit_mac32_v2",
-     "ipr_rounds_completed": 12,
-     "wall_time_s": 2.55,
-     "root_cavity_particles_used": 3367,
-     "root_cavity_particles_capacity": 32768,
-     "reversible_clock_t": 39,
-     "ledger_seal_particles": 3225,
-     "ledger_seal_sha256_prefix": "9d26e56e6cc81c89",
+     "codec": "n4_full_h32_2x",
+     "campaign_ab_ipr_rounds": 12,
+     "campaign_ab_ledger_sha256_prefix": "9d26e56e6cc81c89",
+     "pure_corpus_swarm_rounds": 10000,
+     "pure_corpus_programs_verified": 7,
+     "pure_corpus_master_sha256":
+     "da5a805a4d4554404a191d44c4bc0aebcffaee4def02c0e0ff52831cdb409a54",
+     "denserender_hybrid_master_sha256":
+     "ee2f68d5d010b304b87c478571bbdef9697723eb6b9cdd8f64c0d120ab01f561",
+     "denserender_n4_tables_snr_db": 75.458,
+     "denserender_scout_luminance_corr": 0.99999954,
+     "n4ss_checkpoint_magic": "0x4E345353",
+     "n4ss_model_params": 266816,
+     "n4ss_master_slab_bytes": 1067264,
+     "n4ss_n2_scouts_evaluated": 128,
+     "n4ss_n5_cavities_spawned": 45,
+     "n4ss_n5_rollbacks_unfolded": 9,
+     "n4ss_n4_xor_commits": 28,
      "proc_self_io_external_disk_bytes": 0,
+     "interior_bits_erased": 0,
      "pass_h_inv_errors": 0,
      "crt_feistel_128b_rewind_errors": 0,
      "single_bit_tamper_detection_pct": 100.0,
@@ -1366,7 +1937,6 @@ Internet-Draft          Softspace and Softerspace          December 2026
      "n3a_nested_phasegate_rooms": 16384,
      "n3a_extra_ram_bytes": 0,
      "n4_depth2_snr_db": 70.23,
-     "n4_depth2_rmse": 0.000019,
      "outer_cross_talk_errors": 0,
      "leaked_particle_slots": 0,
      "free_list_fragments_after_unfold": 1,
@@ -1380,64 +1950,102 @@ Internet-Draft          Softspace and Softerspace          December 2026
    time of posting, in accordance with [RFC7942].
 
    *  aquarius (Engine 1.4.0, Paper 2.2.0, Prototype 1.5.0; aquariuslab/
-      aquarius; MIT and CC BY 4.0): 290 machine-checked Lean 4.35.0
-      declarations across 22 modules (Theorems A0 through A26, zero
-      sorry), NVIDIA CUDA and Apple Metal Pass H particle engines,
-      WebGPU RV32IMA Linux 6.5.12 boot verification, and benchtop D_12
-      and 300 K sapphire resonator designs [AQUARIUS-220]
-      [PROTOTYPE-150].
-
-   *  jolt (colony-technology/jolt, Apache-2.0): dual-tier Apple Metal,
-      NVIDIA CUDA, and multi-core CPU Pass H runtime with 4-mode paired
-      2-particle cells (BF16, FP8/UE8M0, MXFP4/UE8M0, HOLO FWHT8),
-      native 40-layer DeepSeek-V4.1-Flash operators, 40-byte
-      JoltStateCapsule40 Merlin Cold/Hot KV swarms (0 B bus logits, 0 B
-      external disk), and eight-tier Ren Merkle verification.
+      aquarius and aquariuslab/visualizer; MIT and CC BY 4.0): 290
+      machine-checked Lean 4.35.0 declarations across 22 modules
+      (Theorems A0 through A26, zero sorry), NVIDIA CUDA and Apple Metal
+      Pass H particle engines, native Pass H / softerspace interactive
 
 
 
-
-lmtlssss                  Expires 10 June 2027                 [Page 25]
+lmtlssss                  Expires 10 June 2027                 [Page 35]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
-   *  IPR Hybrid Swarm reference runtime (colony.technology): the
-      asymmetric CPU+GPU Iterative Prehistory Repositioning engine (C11/
-      OpenMP ipr_hybrid_cpu with an RTX 3070 sm_86 CUDA scorer) and the
-      upgraded jolt_softspace_cpu.py Pass H runtime that carried
-      Campaigns A and B, implementing N1 through N5, codec profile
-      pass_h_56b_trit_mac32_v2, the IMP-2 quotient-preserving seal, the
-      IMP-5 coalescing free-list allocator, and the IMP-6 subcavity_*
-      operations.
+      visualizer, WebGPU RV32IMA Linux 6.5.12 boot verification, and
+      benchtop D_12 and 300 K sapphire resonator designs [AQUARIUS-220]
+      [PROTOTYPE-150].
 
-   *  denserender (colony-technology/denserender, MIT): native Apple
-      Metal and cross-platform Rust wgpu (Vulkan, Metal, DirectX 12) 4K
-      analytic render engine over the reversible integer phase lattice
-      Z_M x Z_M (M = 1,474,560,000), with 11,577x scene-to-video
-      expansion and 845x-859x 4K rendering speedup over Unreal Engine
-      5.8.4 on the same 4-GPU hardware.
+   *  Pure-Softspace Reference Program Corpus (softspace-program-
+      training-examples): 6 strict ISO C11 programs plus 1 zero-
+      dependency Python reversible Micro-VM and the 10,000-round
+      neon_ipr_swarm.c optimizer, independently verified by
+      verify_pure_softspace.py (7/7 PASS, 0 B external disk, 0 erased
+      bits, 0 Pass H decode errors).
+
+   *  Asymmetric CPU+GPU IPR and Combinatorial Discovery Suite
+      (ipr_softspace_hybrid): C11/OpenMP pure_softspace_core.c and
+      softspace_abi.h (IMP-1 through IMP-7), RTX 3070 sm_86 CUDA scorer
+      and binary Tensor Core kernels, Andrews-Curtis Rank-2/Rank-3 IPR
+      solver (15 infinite-family theorems, 190/190 PASS), Fast Matrix
+      Multiplication F_2 flip-graph N5 engine (fmm_flip, Strassen
+      through Strassen^2 from schoolbook naive), and Conway's 99-Graph
+      suite (conway99).
+
+   *  Pure-Softspace AI Training and NeonMath-PureSS (pure-softspace-ai-
+      training, NeonMath-PureSS-0.76M; Apache-2.0): C11/OpenMP N4
+      Full-H32 + N2 + N5 + N3a/N3b training substrate, reversible
+      coupling activation benchmarks, .n4ss checkpoint format
+      (0x4E345353), and trained NeonMath-PureSS model verified at 0 B
+      disk and 0 inversion errors.
+
+   *  jolt (colony-technology/jolt, Apache-2.0): dual-tier Apple Metal,
+      NVIDIA CUDA, and multi-core CPU Pass H runtime with 4-mode paired
+      2-particle cells, IMP-4 PH_HOLO v2 trits, N4 Depth 2 residual
+      tower, IMP-5/IMP-6 sub-cavities, native 40-layer DeepSeek-
+      V4.1-Flash operators, 40-byte JoltStateCapsule40 Merlin Cold/Hot
+      KV swarms (0 B bus logits, 0 B external disk), and eight-tier Ren
+      Merkle verification.
+
+   *  denserender and denserender-hybrid (colony-technology/denserender,
+      MIT; libdense/denserender-hybrid): native Apple Metal, Rust wgpu,
+      and strict C11 Pure-Softspace^2 4K analytic render engines over
+      Z_M x Z_M (M = 1,474,560,000), achieving 11,577x expansion, 845x-
+      859x 4K speedup over Unreal Engine 5.8.4, paired 32-byte Pass H v2
+      MAC-sealed phase parity, 75.458 dB N4 LUT sealing, and
+      10,000-round IPR champion scene synthesis.
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 36]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
+   *  Dense 0.5.3 (libdense_topo 0.2.0 and libdense_gpu 0.2.3;
+      [NUMA2026]): C and Lean 4 verified dense-region multiplayer state
+      engine, serialize-once dirty-chunk AOI fanout, Time Dilation,
+      zero-cost parked pure-integer 1D-8D/D_4/E_8/hypercube/{p,q}
+      particle topologies with billiard-ball Fredkin circuits, and
+      resident GPU exact int32 spatial binning.
 
    *  frac (colony-technology/frac, MIT; kernel modules MIT OR GPL-
       2.0-only): bare-metal native Linux on Softspace built on Omarchy
-      for x86_64 and aarch64 with zero gate simulation and zero CPU
-      emulation, a 3-stage Limine and initcpio boot (Stage 1 saturates
-      46,071,808 Pass H particles on Apple M1, Stage 3 settles at up to
-      31.26 GB/s), softspace_cavity and virtio_softspace kernel drivers
-      across a 1.000 x 10^15 byte sparse Skilling Hilbert and 64-bit
-      Zeckendorf manifold, and zero-drift reversible OS and KV-cache
-      snapshots.
+      for x86_64 and aarch64 with zero gate simulation, device-RAM-aware
+      3-stage Limine/initcpio boot, softspace_cavity and
+      virtio_softspace kernel drivers across a 1.000 x 10^15 byte sparse
+      Skilling Hilbert and 64-bit Zeckendorf manifold, and zero-drift
+      reversible OS and KV-cache snapshots.
 
-   *  particleaccelerator and minefield (colony-technology/
-      particleaccelerator, MIT; colony-technology/minefield, MIT
-      firmware and BSD-2-Clause BIP text): native Metal and CUDA
-      8-particle cavity resonance engines (SSTen-MCT21 at 532.31 PH/s on
-      Apple M1 and 1.648 EH/s on RTX 3070; SSTen-B1-4B at 34.13 TH/s and
-      1.71 J/TH on Tesla T4 and 59.2 TH/s SSTen-B1-4B equivalent on RTX
-      3070), co-rotating 184-byte HTTPC02 (0x80020000) air-gap daemons,
-      the BIP v0.4.1 cooperative consensus node [MINEFIELD-BIP], and a
-      4,194,304-cavity resident Metal full-node verifier (2.27 ms, 1.85B
-      nodes/s).
+   *  particleaccelerator, minefield, and btc-softspace-hybrid (colony-
+      technology/particleaccelerator, colony-technology/minefield):
+      native Metal and CUDA 8-particle cavity resonance engines (SSTen-
+      MCT21, SSTen-B1-4B, Ampere SSTen-B1-4P8B), narrow-waist 64 B hit-
+      only SHA-256d hybrid miner, co-rotating HTTPC02 (0x80020000) air-
+      gap daemons, BIP v0.4.1 cooperative consensus node
+      [MINEFIELD-BIP], and a 4,194,304-cavity resident Metal full-node
+      verifier.
+
+   *  Zero-History 3D Prehistory Rewind (reverse-ai-dreams): C11 and
+      browser Q16.16 symplectic Velocity-Verlet + phasegate bijection
+      verifying 0 / 1,089,546 bit errors across cold forward replay from
+      t = -432 to t = 0 with 0 B autonomous history.
 
 10.  Security Considerations
 
@@ -1448,46 +2056,61 @@ Internet-Draft          Softspace and Softerspace          December 2026
    separator, so a bit flip in stored or transmitted payload bytes fails
    the Merkle check.
 
+   In resident particles and .n4ss checkpoint containers, Softspace v2
+   IMP-3 binds all 128 particle bits with a keyed 32-bit ARX MAC
+   (100.00% single-bit tamper detection), complemented by the 48-bit
+   inline warp block MAC of IMP-1 32-in-10.  Both checks trigger fail-
+   closed rejection before execution or checkpoint activation.
 
 
 
 
 
-lmtlssss                  Expires 10 June 2027                 [Page 26]
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 37]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
-   In resident particles, Softspace v2 IMP-3 binds all 128 particle bits
-   with a keyed 32-bit ARX MAC (single-bit tamper detection raised from
-   66.35% to 100.00%), complemented by the 48-bit inline warp block MAC
-   of IMP-1 32-in-10.  Both checks trigger fail-closed rejection before
-   execution.
-
-   Reversible seals and dual-clock compositions MUST use quotient-
-   preserving bijections such as IMP-2 (128-bit CRT and ARX Feistel).  A
+   Reversible seals, dual-clock compositions, and prehistory rewind
+   engines MUST use quotient-preserving bijections such as IMP-2
+   (128-bit CRT and ARX Feistel) or exact modular bank-split updates.  A
    truncated modular quotient creates many-to-one state collisions that
    break inverse authentication and corrupt t < 0 prehistory rewinds.
 
+   Mutable gradient accumulation inside spectral Pass H carriers MUST
+   respect Obstruction Theorem 2 by maintaining trainable master
+   parameters in N4 Full-H32 or stochastically rounded IMP-1 BF16 slabs,
+   isolating speculative training steps inside N5 sub-cavities so
+   altered bursts, NaN states, or diverging trajectories unwind via
+   IMP-5 with restore_abs_err = 0.0.
+
    Multi-tenant and multi-agent softerspace hosts executing N2 virtual
-   sub-cavities MUST enforce read-only memory protection on outer base
-   slabs, isolate per-sub-cavity XOR delta tables
-   (outer_cross_talk_errors = 0), and reclaim unfolded particle ranges
-   through a coalescing free-list allocator (IMP-5) to prevent slot-
-   exhaustion denial of service across churn cycles.
+   sub-cavities, IMP-7 narrow-waist CPU+GPU rings, or IMP-8 multi-
+   observer boundary-cut fanout MUST enforce read-only memory protection
+   on outer base slabs, isolate per-sub-cavity XOR delta tables
+   (outer_cross_talk_errors = 0), validate fixed packet bounds across
+   the PCIe waist and resident GPU buffers (<= 2^34 bytes), enforce
+   definition-driven boundary input validation and single-writer
+   ownership, and reclaim unfolded particle ranges through a coalescing
+   free-list allocator (IMP-5) to prevent slot exhaustion across churn
+   cycles.
 
    Every SoftspaceBoundaryDescriptor MUST disclose its provenance_tag
    ("proved", "measured", or "simulated"),
    boundary_erasure_bits_per_pass, and wall_energy_millijoules_per_pass
-   in separate fields, so relying parties audit mathematical zero-
-   erasure guarantees independently of physical perimeter dissipation
-   and Shannon source-coding footprint.
+   in separate fields, and multi-mode engines MUST report separate non-
+   summed columns for external consensus hash functions and native
+   separable cavity predicates.
 
 11.  IANA Considerations
 
    This document has no IANA actions.  Registration of CBOR tags or COSE
    content-type identifiers for aquarius.softspace.v1 and
-   aquarius.softspace.v2 descriptors is deferred to a future revision.
+   aquarius.softspace.v2 descriptors, as well as the .n4ss media type,
+   is deferred to a future revision.
 
 12.  References
 
@@ -1498,6 +2121,15 @@ Internet-Draft          Softspace and Softerspace          December 2026
               DOI 10.17487/RFC2119, March 1997,
               <https://www.rfc-editor.org/rfc/rfc2119>.
 
+
+
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 38]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
    [RFC6234]  Eastlake 3rd, D. and T. Hansen, "US Secure Hash Algorithms
               (SHA and SHA-based HMAC and HKDF)", RFC 6234,
               DOI 10.17487/RFC6234, May 2011,
@@ -1506,13 +2138,6 @@ Internet-Draft          Softspace and Softerspace          December 2026
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
-
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 27]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
 
    [RFC8610]  Birkholz, H., Vigano, C., and C. Bormann, "Concise Data
               Definition Language (CDDL): A Notational Convention to
@@ -1554,27 +2179,27 @@ Internet-Draft          Softspace and Softerspace          December 2026
               2026, <https://datatracker.ietf.org/doc/html/draft-
               lmtlssss-exact-state-contraction-01>.
 
+
+
+lmtlssss                  Expires 10 June 2027                 [Page 39]
+
+Internet-Draft          Softspace and Softerspace          December 2026
+
+
    [LANDAUER1961]
               Landauer, R., "Irreversibility and Heat Generation in the
               Computing Process", IBM Journal of Research and
               Development Vol. 5, No. 3, pp. 183-191, July 1961.
-
-
-
-
-
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 28]
-
-Internet-Draft          Softspace and Softerspace          December 2026
-
 
    [MINEFIELD-BIP]
               lmtlssss, "Shared-State Mining, Payback & Keyless
               Authority (BIP Specification v0.4.1)",
               DOI 10.5281/zenodo.24793002, December 2026,
               <https://doi.org/10.5281/zenodo.24793002>.
+
+   [NUMA2026] Numa, M., "Dense-Region MMO Server Architecture: A
+              Treatise in the Discipline of Not Doing Unnecessary Work",
+              Monograph Companion repository Dense 0.5.3, 2026.
 
    [PROTOTYPE-150]
               lmtlssss, "Aquarius Benchtop Prototype and Simulated
@@ -1601,46 +2226,48 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 Appendix A.  Changes Since draft-lmtlssss-softspace-00
 
-   *  Corrected the composition sentence splice in Section 3, which now
-      states the bijective closure of F = f_k o ... o f_1 directly.
-
-   *  Defined softerspace (Softspace^2) in Section 5, with Obstruction
-      Theorem 1 for N1 raw byte-in-byte nesting and the multiplying
-      topologies N2, N3a, N3b, N4, and N5, measured across 12 Pure-
-      Softspace IPR swarm rounds.
-
-   *  Specified the Softspace v2 extensions IMP-1 through IMP-6 in
-      Section 6, covering 7-in-2 and 32-in-10 zero-ULP BF16 packing, the
-      quotient-preserving 128-bit CRT and ARX Feistel seal, the keyed
-      32-bit ARX particle MAC, Dense-64 and Dense-88 particle modes, the
-      PH_HOLO v2 zero-byte trit refinement, the coalescing free-list
-      slab allocator, bijective XOR particle overlays, and the
-      subcavity_* wire operations.
+   *  Formalized softerspace (Softspace^2) in Section 5, defining the
+      five-invariant Pure-Softspace execution contract, zero-history
+      prehistory rewind (t < 0), Obstruction Theorem 1 (N1 raw byte-in-
+      byte nesting), Obstruction Theorem 2 (gradient-accumulation
+      precision cliff on first-stage PH_HOLO resolved by N4 Full-H32),
+      multiplying topologies N2 through N5, and Pure-Softspace hybrid-
+      swarm training with reversible activation coupling.
 
 
 
 
-
-lmtlssss                  Expires 10 June 2027                 [Page 29]
+lmtlssss                  Expires 10 June 2027                 [Page 40]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
+   *  Specified Softspace v2 extensions IMP-1 through IMP-8 in
+      Section 6, covering 7-in-2 and 32-in-10 zero-ULP BF16 packing, the
+      quotient-preserving 128-bit CRT and ARX Feistel seal, keyed 32-bit
+      ARX MAC and Dense-64/Dense-88 carriers, PH_HOLO v2 zero-byte
+      trits, coalescing slab allocation and bijective XOR overlays,
+      subcavity_* wire operations, the asymmetric CPU+GPU narrow-waist
+      ABI and .n4ss checkpoint format (IMP-7), and multi-observer
+      boundary-cut fanout reduction with deterministic integer 1D-
+      8D/D_4/E_8/hypercube/{p,q} particle topologies and resident GPU
+      spatial binning (IMP-8).
+
    *  Updated Section 7 and Section 9 to Aquarius Paper 2.2.0 (290 Lean
       4.35.0 declarations in 22 modules, Theorems A0 through A26) and
-      added measured regimes for denserender, bare-metal frac,
-      particleaccelerator and minefield (SSTen-MCT21, SSTen-B1-4B,
-      HTTPC02, BIP v0.4.1), and jolt (4-mode dual-tier Pass H fabric,
-      40-layer DeepSeek-V4.1-Flash operators, 40-byte capsule swarms).
+      added measured regimes for denserender and denserender-hybrid,
+      bare-metal frac, particleaccelerator, minefield, and btc-
+      softspace-hybrid, jolt and NeonMath-PureSS (.n4ss), the 7-program
+      Pure-Softspace reference corpus (10,000-round Neon IPR swarm),
+      zero-history 3D prehistory rewind, FMM flip-graph discovery,
+      Conway's 99-Graph, Andrews-Curtis trivialization, and Dense 0.5.3
+      boundary-fanout and integer topology proofs.
 
-   *  Extended the CDDL schema in Section 8.1 to the backwards-
-      compatible aquarius.softspace.v2 with SofterspaceTopology,
-      SubcavityDescriptor, TritChannelDescriptor,
-      CompositeBijectionClock, SpectralResidualTower,
-      SoftspaceV2PackingProfile, and CoalescingAllocatorReceipt.
-
-   *  Replaced the AQUARIUS-180 reference with AQUARIUS-220 and added
-      the MINEFIELD-BIP and SOFTSPACE-00 references.
+   *  Extended the backwards-compatible aquarius.softspace.v2 CDDL
+      schema in Section 8.1 with optional keys 11 through 21 (including
+      PureSoftspaceAuditReceipt, NarrowWaistAbiDescriptor,
+      N4CheckpointDescriptor, and BoundaryFanoutTopologyDescriptor) and
+      verification check #7.
 
 Author's Address
 
@@ -1666,15 +2293,4 @@ Author's Address
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-lmtlssss                  Expires 10 June 2027                 [Page 30]
+lmtlssss                  Expires 10 June 2027                 [Page 41]
