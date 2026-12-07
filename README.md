@@ -1,12 +1,14 @@
 # softspace
 
-Boundary-locked reversible state spaces, quotient spine execution, and verifiable cavity memory.
+Boundary-locked and nested reversible state spaces, quotient spine execution, and verifiable cavity memory.
 
-**IETF Internet-Draft:** `draft-lmtlssss-softspace-00` (Submission `173609`, State: `Posted`, 3 December 2026)  
+**Current Revision:** `draft-lmtlssss-softspace-01` (Softerspace & Softspace v2, Submission `173818`, State: `Confirmed`, 7 December 2026)  
+**IETF HTML (`-01`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-01  
+**Archival Revision:** `draft-lmtlssss-softspace-00` (Submission `173609`, State: `Posted`, 3 December 2026)  
 **IETF Datatracker:** https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/  
-**IETF HTML:** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-00  
-**Zenodo Record:** https://zenodo.org/record/24782017  
-**Zenodo DOI:** `10.5281/zenodo.24782017` (Concept DOI: `10.5281/zenodo.24782016`)  
+**IETF HTML (`-00`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-00  
+**Zenodo Record (`-00`):** https://zenodo.org/record/24782017  
+**Zenodo DOI (`-00`):** `10.5281/zenodo.24782017` (Concept DOI: `10.5281/zenodo.24782016`)  
 **Author:** `lmtlssss` (`colony.technology`, `lmtlssss@colony.technology`)
 
 ## Overview
@@ -22,9 +24,23 @@ Working directly at the level of exact reversible state gives one quotient spine
 
 The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052), and SCITT (RFC 9943) CDDL schemas binding `16 x 16 x 16` Skilling 3D Hilbert payload pages, Fibonacci Zeckendorf spiral indices, eight-tier 4-ary SHA-256 Merkle proofs, and zero-drift reversible memory overlays.
 
+## Revision `-01`: Softerspace and Softspace v2
+
+`draft-lmtlssss-softspace-01` nests reversible state spaces inside a boundary-locked softspace (softerspace, `Softspace²`) and upgrades the Pass H codec, particle integrity, and slab allocator (Softspace v2). Twelve Pure-Softspace IPR swarm rounds measured both in RAM with `0 B` of external disk writes (`/proc/self/io`), `inv_err = 0`, and `restore_abs_err = 0.0`.
+
+- **Obstruction Theorem 1 (`N1`, proved; negative control measured):** Re-wrapping 16-byte Pass H particles inside 7-byte outer payload slots grows the footprint by at least $(16/7)^d$ (`2.286x` at $d = 1$, `27.296x` at $d = 4$) and decode work by about $3^d$, so the draft confines `N1` to negative-control tests.
+- **Softerspace Topologies (measured):** `N2` zero-copy sub-cavities hold `256` inner cavities in `1.2520x` base RAM (`204.48x` density, `0` cross-talk, `0` leaked slots). `N3a` runs `16,384` live 10-bit Phasegate automata inside `114,688` outer trits at `0 B` extra RAM (`3^7 = 2,187 > 1,024`). `N3b` composes two reversible clocks over `262,144` particles at `1.00x` footprint (`1.22 GB/s`). `N4` lifts `524,288` heavy-tailed weights from `33.96 dB` SNR at `1.00x` BF16 to `70.23 dB` at `2.00x`. `N5` harvests `513` `8x Aut_0` anchors against `91` for flat search, with `9 / 9` Andrews-Curtis presentations solved and unfolded at `0` leaked slots.
+- **Softspace v2 Codec & Integrity (`IMP-1` to `IMP-4`, measured):** `7-in-2` BF16 packing fills `112 / 112` Pass H payload bits (`-23.81%` VRAM) and warp-aligned `32-in-10` carries an inline `48`-bit block MAC (`-16.67%` VRAM), both at `0.0 ULP` across `1.4M` weights. The quotient-preserving 128-bit CRT + ARX Feistel seal records `0 / 262,144` forward/backward and $t < 0$ rewind errors, a keyed 32-bit ARX MAC lifts single-bit tamper detection from `66.35%` to `100.00%` (`1.727 GB/s` in C11), and PH_HOLO v2 trits cut RMSE by `4.29%` at `0 B`.
+- **Softspace v2 Allocator & Sub-Cavities (`IMP-5`, `IMP-6`, measured):** A coalescing free-list slab allocator with bijective XOR particle overlays finishes `120` load/unfold churn cycles at `0` leaked slots and `free_list_fragments = 1`, and the `subcavity_spawn`, `subcavity_overlay_add`, `subcavity_unfold`, and `subcavity_status` wire operations expose `N2` with `extra_base_bytes = 0`.
+- **Regimes & Wire Format:** `-01` updates the measured regimes to Aquarius Paper 2.2.0 (`290` Lean 4.35.0 declarations, Theorems A0-A26), `denserender` (`11,577x` scene-to-video expansion, `845x-859x` faster than Unreal Engine 5.8.4 on the same four GPUs), bare-metal `frac` (`46,071,808` Pass H particles on Apple M1, `31.12-31.26 GB/s`), `particleaccelerator` and `minefield` (`532.31 PH/s` `SSTen-MCT21` on Apple M1, `34.13 TH/s @ 1.71 J/TH` `SSTen-B1-4B` on Tesla T4), and `jolt` (dual-tier Pass H fabric, 40-layer `DeepSeek-V4.1-Flash` operators, 40-byte capsule swarms). The CDDL schema extends to `aquarius.softspace.v2`, and every v1 record validates unchanged.
+
 ## Repository Contents
 
-- `draft-lmtlssss-softspace-00.xml`: Canonical RFC XML v3 source submitted to IETF Datatracker.
+- `draft-lmtlssss-softspace-01.xml`: Canonical RFC XML v3 source of revision `-01` (Softerspace & Softspace v2), submitted to IETF Datatracker (`ID 173818`).
+- `receipts/ietf-submission-173818.json`, `receipts/ietf-post-status-01.json`, `receipts/ietf-datatracker-receipts-01.json`: Live Datatracker `-01` submission, confirmation/post status, and SHA-256/MD5 provenance bundle.
+- `draft-lmtlssss-softspace-01.txt`: Compiled RFC plaintext (`xml2rfc 3.35.0`).
+- `draft-lmtlssss-softspace-01.html`: Rendered HTML specification.
+- `draft-lmtlssss-softspace-00.xml`: Archival RFC XML v3 source submitted to IETF Datatracker.
 - `draft-lmtlssss-softspace-00.txt`: Compiled RFC plaintext (`xml2rfc 3.31.0`).
 - `draft-lmtlssss-softspace-00.html`: Rendered HTML specification.
 - `draft-lmtlssss-softspace-00.pdf`: Page-exact typeset PDF archival copy.
@@ -40,9 +56,10 @@ The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052
 - **pricklypair (keyless boundary authority):** https://github.com/colony-technology/pricklypair
 - **httpc (conjugate state transfer, v0.3.0):** https://github.com/colony-technology/httpc
 - **minefield (shared-state soft-fork consensus node, co-rotating `HTTPC02` mode-8, `SSTen-MCT21`/`SSTen-B1`/`SSRes-128`, and BIP v0.4.1, Zenodo DOI `10.5281/zenodo.24793002`):** https://github.com/colony-technology/minefield
-- **denserender (native Softspace 4K GPU render engine — Apple Metal + Rust `wgpu`, `859x` 4K speedup):** https://github.com/colony-technology/denserender
+- **denserender (native Softspace 4K GPU render engine on Apple Metal and Rust `wgpu`, `859x` 4K speedup):** https://github.com/colony-technology/denserender
 - **particleaccelerator (unified Pass H Metal/CUDA cavity engine, co-rotating `HTTPC02`, `532.31 PH/s` M1 `SSTen-MCT21` 21-cycle resonance, and `34.13 TH/s @ 1.71 J/TH` Tesla T4 `SSTen-B1-4B`):** https://github.com/colony-technology/particleaccelerator
 - **frac (bare-metal native Linux on Softspace built on Omarchy with zero gate simulation, BIOS 3-stage saturation, and elastic `10^15` B cavity paging):** https://github.com/colony-technology/frac
+- **jolt (dual-tier CPU+GPU Pass H neural fabric, native 40-layer `DeepSeek-V4.1-Flash` operators, and 40-byte `JoltStateCapsule40` Merlin swarms):** https://github.com/colony-technology/jolt
 - **speedrunpapi (local universal engine for building and verifying exact native programs and R1CS circuits in Softspace):** https://github.com/colony-technology/speedrunpapi
 
 ## Licensing
