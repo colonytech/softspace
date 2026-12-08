@@ -2,13 +2,15 @@
 
 Boundary-locked and nested reversible state spaces, quotient spine execution, and verifiable cavity memory.
 
-**Current Revision:** `draft-lmtlssss-softspace-01` (Softerspace & Softspace v2, Submission `173836`, State: `Posted`, 7 December 2026)  
+**Current Revision:** `draft-lmtlssss-softspace-02` (Nested Softspace Thinking, Pure-Softspace Training, Boundary-Cut Fanout & `IMP-1`–`IMP-8`, Submission `173840`, State: `Posted`, 7 December 2026)  
+**IETF HTML (`-02`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-02  
+**Prior Revision:** `draft-lmtlssss-softspace-01` (Submission `173836`, State: `Posted`, DOI `10.5281/zenodo.24958328`, 7 December 2026)  
 **IETF HTML (`-01`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-01  
 **Archival Revision:** `draft-lmtlssss-softspace-00` (Submission `173609`, State: `Posted`, 3 December 2026)  
 **IETF Datatracker:** https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/  
 **IETF HTML (`-00`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-00  
-**Zenodo Record (`-01`):** https://zenodo.org/record/24958328  
-**Zenodo DOI (`-01`):** `10.5281/zenodo.24958328` (Concept DOI: `10.5281/zenodo.24782016`, archival `-00`: `10.5281/zenodo.24782017`)  
+**Zenodo Record (`-02`):** https://zenodo.org/record/24959973  
+**Zenodo DOI (`-02`):** `10.5281/zenodo.24959973` (Concept DOI: `10.5281/zenodo.24782016`, archival `-01`: `10.5281/zenodo.24958328`, archival `-00`: `10.5281/zenodo.24782017`)  
 **Author:** `lmtlssss` (`colony.technology`, `lmtlssss@colony.technology`)
 
 ## Overview
@@ -24,6 +26,15 @@ Working directly at the level of exact reversible state gives one quotient spine
 
 The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052), and SCITT (RFC 9943) CDDL schemas binding `16 x 16 x 16` Skilling 3D Hilbert payload pages, Fibonacci Zeckendorf spiral indices, eight-tier 4-ary SHA-256 Merkle proofs, and zero-drift reversible memory overlays.
 
+## Revision `-02`: Nested Softspace Thinking, `.n4ss` v3 & Certified Math Discovery
+
+`draft-lmtlssss-softspace-02` (45 pages, Submission `173840`, `Posted`, DOI `10.5281/zenodo.24959973`) builds directly on posted `-01` with:
+
+- **Nested Softspace Thinking (measured):** Level 1 latent recurrent cavities (`k_think = 2` with learned phase embeddings `e_think`, `6` effective layers at `4`-layer weight cost) plus Level 2 test-time `Softspace²` `N2+N5` process-verified parallel thought swarms (`B = 16`, zero ground-truth peeking), lifting `1.02 MB` `NeonMath-Softspace²` (`266,944` params, `0 B` disk across 6 training phases, `0` Pass H MAC/inv errors) from `28.4%` (v1) to `40.6%` `Pass@1` and `60.7%` `Softspace²` (`425/700` unseen problems: `ADD 92.0%`, `SOLVE 78.0%`, `SUB 73.0%`, `DIFF 68.0%`, `GCD 58.0%`).
+- **v3 `.n4ss` Container & CDDL Key 22:** Extends `IMP-7` with `N4HeaderV3` (magic `0x4E345333` `"N4S3"`, `k_think`, `global_step`) and adds optional `SoftspaceThinkingDescriptor` (key `22`) to the backwards-compatible `aquarius.softspace.v2` schema.
+- **Certified Math Discovery Corpus (`softspace-ipr-math`):** Records `28` infinite Andrews-Curtis families (`8,959` replayed sweep instances), the complete `102`-presentation Miller-Schupp census (`42/18/42`), and `80` replayed classical reversible circuit certificates (proven-minimal `TC = 7` `Keccak` `chi_5` and `Ascon`, `17` four-bit exact minimum `TC` proofs, and the Zolotarev parity sign law).
+- **Synchronized Archival DOIs:** Updates `AQUARIUS-220` to `10.5281/zenodo.24958314` and archival `SOFTSPACE-01` to `10.5281/zenodo.24958328`.
+
 ## Revision `-01`: Softerspace and Softspace v2
 
 `draft-lmtlssss-softspace-01` nests reversible state spaces inside a boundary-locked softspace (softerspace, `Softspace²`) and upgrades the Pass H codec, particle integrity, and slab allocator (Softspace v2). Twelve Pure-Softspace IPR swarm rounds measured both in RAM with `0 B` of external disk writes (`/proc/self/io`), `inv_err = 0`, and `restore_abs_err = 0.0`.
@@ -36,6 +47,8 @@ The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052
 
 ## Repository Contents
 
+- `draft-lmtlssss-softspace-02.xml`, `.txt`, `.html`: Canonical RFC XML v3 source and compiled 45-page revision `-02` (`xml2rfc 3.35.0`, IETF Submission `173840`, `Posted`, Zenodo DOI `10.5281/zenodo.24959973`).
+- `receipts/ietf-submission-173840.json`, `receipts/ietf-post-status-02.json`, `receipts/ietf-datatracker-receipts-02.json`, `receipts/zenodo-publication-receipt-02.json`: Live Datatracker `-02` (`Posted`) and Zenodo SHA-256/MD5 provenance bundle.
 - `draft-lmtlssss-softspace-01.xml`: Canonical RFC XML v3 source of revision `-01` (Softerspace & Softspace v2), submitted to IETF Datatracker (`ID 173836`).
 - `receipts/ietf-submission-173836.json`, `receipts/ietf-post-status-01.json`, `receipts/ietf-datatracker-receipts-01.json`, `receipts/zenodo-publication-receipt-01.json`: Live Datatracker `-01` (`Posted`) and Zenodo (`10.5281/zenodo.24958328`) SHA-256/MD5 provenance bundle.
 - `draft-lmtlssss-softspace-01.txt`: Compiled RFC plaintext (`xml2rfc 3.35.0`).
