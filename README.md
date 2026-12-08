@@ -2,15 +2,17 @@
 
 Boundary-locked and nested reversible state spaces, quotient spine execution, and verifiable cavity memory.
 
-**Current Revision:** `draft-lmtlssss-softspace-02` (Nested Softspace Thinking, Pure-Softspace Training, Boundary-Cut Fanout & `IMP-1`–`IMP-8`, Submission `173840`, State: `Posted`, 7 December 2026)  
+**Current Revision:** `draft-lmtlssss-softspace-03` (Intentional Softspace Programming, Exact $\mathbb{K}$ Compilation, Damped ODE Recurrence, Crossover Bounds & `harmonic-cavity`, Submission `173872`, State: `Posted`, 8 December 2026)  
+**IETF HTML (`-03`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-03  
+**Prior Revision:** `draft-lmtlssss-softspace-02` (Submission `173840`, State: `Posted`, DOI `10.5281/zenodo.24959973`, 7 December 2026)  
 **IETF HTML (`-02`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-02  
 **Prior Revision:** `draft-lmtlssss-softspace-01` (Submission `173836`, State: `Posted`, DOI `10.5281/zenodo.24958328`, 7 December 2026)  
 **IETF HTML (`-01`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-01  
 **Archival Revision:** `draft-lmtlssss-softspace-00` (Submission `173609`, State: `Posted`, 3 December 2026)  
 **IETF Datatracker:** https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/  
 **IETF HTML (`-00`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-00  
-**Zenodo Record (`-02`):** https://zenodo.org/record/24959973  
-**Zenodo DOI (`-02`):** `10.5281/zenodo.24959973` (Concept DOI: `10.5281/zenodo.24782016`, archival `-01`: `10.5281/zenodo.24958328`, archival `-00`: `10.5281/zenodo.24782017`)  
+**Zenodo Record (`-03`):** https://zenodo.org/record/24985270  
+**Zenodo DOI (`-03`):** `10.5281/zenodo.24985270` (Concept DOI: `10.5281/zenodo.24782016`, archival `-02`: `10.5281/zenodo.24959973`, archival `-01`: `10.5281/zenodo.24958328`, archival `-00`: `10.5281/zenodo.24782017`)  
 **Author:** `lmtlssss` (`colony.technology`, `lmtlssss@colony.technology`)
 
 ## Overview
@@ -25,6 +27,14 @@ Working directly at the level of exact reversible state gives one quotient spine
 - **Physical Resonator Hardware (300 K 3D simulation):** `240 x 80 mm` benchtop cast-PMMA $D_{12}$ ring (`Prototype 1.5.0`, DOI `10.5281/zenodo.24665054`) and 300 K 1 L monocrystalline sapphire resonator simulation (`11.7M TOPS/W` gate-level, `23,400 TOPS/W` gross INT8 at `2 W` static perimeter power).
 
 The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052), and SCITT (RFC 9943) CDDL schemas binding `16 x 16 x 16` Skilling 3D Hilbert payload pages, Fibonacci Zeckendorf spiral indices, eight-tier 4-ary SHA-256 Merkle proofs, and zero-drift reversible memory overlays.
+
+## Revision `-03`: Intentional Softspace Programming, Exact $\mathbb{K}$ Compilation & `harmonic-cavity`
+
+`draft-lmtlssss-softspace-03` (48 pages, Submission `173872`, `Posted`, DOI `10.5281/zenodo.24985270`) extends `-02` with:
+
+- **Intentional Softspace Programming (Section 5.7, measured):** Logical advancement and retardation under the Galois adjunction, cavity intertwining, lexicographic non-regressing Da'at commit gating evaluated strictly on decoded MAC-verified particles (`eval(decode(encode(candidate)))`), exact nested-cavity conjugation compilation over $\mathbb{K} = \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5})$ (`-31.25%` worst-case bound, `-26.63%` to `-29.02%` mean instructions on 256 zero-leak tasks), orthogonal $\ker(\mathcal{C}_T)$ fiber projection (`-73.4%` control energy), and input-anchored damped ODE-recurrent cavities ($\alpha_0 = 0.9354$, decay `0.6117`, $\beta_{\text{in}} = 0.0577$).
+- **1,000-Scout Synthesis Swarm & Plain-FP32 Crossover (measured):** `13,887,908` verified Pass H particles, `0 B` external disk, `128/128` single-bit `state_mismatch` detection, `0.729732` vs `0.326879` matched plain FP32 control, `24/24` Denchev Ising at `28.65x` evaluation speedup, and explicit single-stream FP32 decode crossover (`2,329.26` vs `48.34 Mw/s` CPU streaming).
+- **Standalone `harmonic-cavity` Receipts & CDDL Key 23:** Records `particleaccelerator/harmonic-cavity` verified ranks (`<4,4,4> = 47`, `<3,4,5> = 48`, `<4,4,5> = 62`) and adds optional `IntentionalCavityDescriptor` (key `23`) to `aquarius.softspace.v2`.
 
 ## Revision `-02`: Nested Softspace Thinking, `.n4ss` v3 & Certified Math Discovery
 
@@ -47,6 +57,8 @@ The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052
 
 ## Repository Contents
 
+- `draft-lmtlssss-softspace-03.xml`, `.txt`, `.html`: Canonical RFC XML v3 source and compiled 48-page revision `-03` (`xml2rfc 3.35.0`, IETF Submission `173872`, `Posted`, Zenodo DOI `10.5281/zenodo.24985270`).
+- `receipts/ietf-submission-173872.json`, `receipts/ietf-post-status-03.json`, `receipts/ietf-datatracker-receipts-03.json`, `receipts/zenodo-publication-receipt-03.json`: Live Datatracker `-03` (`Posted`) and Zenodo SHA-256/MD5 provenance bundle.
 - `draft-lmtlssss-softspace-02.xml`, `.txt`, `.html`: Canonical RFC XML v3 source and compiled 45-page revision `-02` (`xml2rfc 3.35.0`, IETF Submission `173840`, `Posted`, Zenodo DOI `10.5281/zenodo.24959973`).
 - `receipts/ietf-submission-173840.json`, `receipts/ietf-post-status-02.json`, `receipts/ietf-datatracker-receipts-02.json`, `receipts/zenodo-publication-receipt-02.json`: Live Datatracker `-02` (`Posted`) and Zenodo SHA-256/MD5 provenance bundle.
 - `draft-lmtlssss-softspace-01.xml`: Canonical RFC XML v3 source of revision `-01` (Softerspace & Softspace v2), submitted to IETF Datatracker (`ID 173836`).
