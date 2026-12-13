@@ -2363,7 +2363,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
       40.6% Pass@1 / 60.7% N2+N5 Softspace^2 across 700 unseen math
       problems at 0 B disk and 0 inversion errors).
 
-   *  jolt (colony-technology/jolt, Apache-2.0): dual-tier Apple Metal,
+   *  jolt (colonytech/jolt, Apache-2.0): dual-tier Apple Metal,
       NVIDIA CUDA, and multi-core CPU Pass H runtime with 4-mode paired
       2-particle cells, IMP-4 PH_HOLO v2 trits, N4 Depth 2 residual
       tower, IMP-5/IMP-6 sub-cavities, native 40-layer DeepSeek-
@@ -2371,7 +2371,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
       KV swarms (0 B bus logits, 0 B external disk), and eight-tier Ren
       Merkle verification.
 
-   *  denserender and denserender-hybrid (colony-technology/denserender,
+   *  denserender and denserender-hybrid (colonytech/denserender,
       MIT; libdense/denserender-hybrid): native Apple Metal, Rust wgpu,
       and strict C11 Pure-Softspace^2 4K analytic render engines over
       Z_M x Z_M (M = 1,474,560,000), achieving 11,577x expansion, 845x-
@@ -2386,7 +2386,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
       particle topologies with billiard-ball Fredkin circuits, and
       resident GPU exact int32 spatial binning.
 
-   *  frac (colony-technology/frac, MIT; kernel modules MIT OR GPL-
+   *  frac (colonytech/frac, MIT; kernel modules MIT OR GPL-
       2.0-only): bare-metal native Linux on Softspace built on Omarchy
       for x86_64 and aarch64 with zero gate simulation, device-RAM-aware
       3-stage Limine/initcpio boot, softspace_cavity and
@@ -2411,7 +2411,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
    *  particleaccelerator, minefield, and btc-softspace-hybrid (colony-
-      technology/particleaccelerator, colony-technology/minefield):
+      technology/particleaccelerator, colonytech/minefield):
       native Metal and CUDA 8-particle cavity resonance engines (SSTen-
       MCT21, SSTen-B1-4B, Ampere SSTen-B1-4P8B), narrow-waist 64 B hit-
       only SHA-256d hybrid miner, co-rotating HTTPC02 (0x80020000) air-
