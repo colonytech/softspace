@@ -1,0 +1,79 @@
+{
+  "schema": "aquarius.softspace.v2",
+  "receipt_id": "trifecta-c94-pathway-crystallization",
+  "document_revision": "draft-lmtlssss-softspace-04",
+  "provenance_tag": "measured",
+  "c11_determinism": "-O0 == -O3 (-ffp-contract=off)",
+  "imp9_incremental_seal": {
+    "envelope_bytes": 224,
+    "header_bytes": 64,
+    "hwm1_oracle_bytes": 160,
+    "prf": "siphash24-128-additive-mod-2p128",
+    "complexity": "O(changed)",
+    "involutory_undo_memcmp_zero": true,
+    "altered_single_bit_rejection": {
+      "particle16": "128/128",
+      "header64": "512/512",
+      "daat20": "160/160",
+      "hwm1_oracle160": "1280/1280"
+    }
+  },
+  "sphere144_mordell_zeckendorf": {
+    "carrier_grid": "12x12",
+    "recovered_at_sigma_0p120": 144,
+    "negative_control_undivided_at_sigma_0p050": 0,
+    "phase_noise_margin_ratio": 3.0,
+    "zeck144_nonadjacent_bijection": true,
+    "max_parallax_depth_err": 2.220446e-15
+  },
+  "mobius_z2z_double_cover": {
+    "stiefel_whitney_w1": 1,
+    "orientable_single_sheet_lambda_min": 0.40875476,
+    "double_cover_2k_lambda_min": 0.0,
+    "jacobi_eigen_residual": 1.091011e-15
+  },
+  "daat20_borromean_triads": {
+    "witness_bytes": 20,
+    "c11_laws_wasm_bytes": 41140,
+    "c11_laws_wasm_imports": 0,
+    "c11_conservation_port_calls": 72,
+    "stallman_sussman_nogoods_pruned_o1": 5,
+    "negative_control_v_bad_unwound": true,
+    "leaked_n5_bits": 0
+  },
+  "pathway_crystallization_and_storage_bypass": {
+    "resolved_pathways": 4,
+    "layers_per_pathway": 40,
+    "pass_h_cells_verified": 17289976,
+    "sinkhorn_20iter_matrices_verified": 320,
+    "hodge_max_div_residual": 9.3e-13,
+    "schur_40_to_8_max_err": 2.2e-16,
+    "ho_kalman_hankel_d_min": [
+      5,
+      8,
+      5,
+      4
+    ],
+    "mean_trajectory_cosine_fidelity": 0.999021,
+    "shared_n4_trunk_bytes": 2048,
+    "shared_n4_trunk_snr_db": 82.9339,
+    "n5_bennett_commits": 117,
+    "n5_bennett_rollbacks": 3,
+    "imp5_fragments_after_unfold": 1,
+    "imp5_leaked_slots": 0,
+    "pass1_active_streamed_bytes": 973789440,
+    "pass2_resolved_storage_bytes": 0,
+    "sealed_prism_crystal_bytes": 4192,
+    "active_pathway_contraction_ratio": 232297.1,
+    "pass1_storage_bypass_pct": 0.0,
+    "pass2_storage_bypass_pct": 100.0,
+    "open_cold_shannon_floor_gb": 161.011,
+    "negative_control_unseen_false_hit": false,
+    "external_disk_bytes_delta": 0
+  },
+  "sha256_anchors": {
+    "n5_impart_o0_eq_o3_sha256": "0dbe4adb8be6495ec453012e149524395f0983d3c710121278543dd2e5f726bb",
+    "softspace_laws_wasm_sha256": "660f2b3e7dbc41814c2d4d9854daa0c4df9fff5e9f1bc5a1678e84b83ea995ec",
+    "release5_founding_crystal_sha256": "a38e8423727dc22eaf06a49302d891d55e9258228a5c0323167278c418d731c0"
+  }
+}

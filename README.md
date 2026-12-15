@@ -2,7 +2,8 @@
 
 Boundary-locked and nested reversible state spaces, quotient spine execution, and verifiable cavity memory.
 
-**Current Revision:** `draft-lmtlssss-softspace-03` (Intentional Softspace Programming, Exact $\mathbb{K}$ Compilation, Damped ODE Recurrence, Crossover Bounds & `harmonic-cavity`, Submission `173872`, State: `Posted`, 8 December 2026)  
+**Staged Revision:** `draft-lmtlssss-softspace-04` (`IMP-9` $O(\text{changed})$ `224 B` Additive-PRF Incremental Seals, `144`-Sphere Mordell–Zeckendorf Dual Carriers, $\mathbb{Z}/2\mathbb{Z}$ Möbius Double Covers, 3-Arity `Da'at-20` Borromean Triads & Zero-GPU Sparse Pathway Crystallization / `Storage-Bypass Meter`, 15 December 2026 — staged locally for owner Datatracker review)  
+**Current Posted Revision:** `draft-lmtlssss-softspace-03` (Intentional Softspace Programming, Exact $\mathbb{K}$ Compilation, Damped ODE Recurrence, Crossover Bounds & `harmonic-cavity`, Submission `173872`, State: `Posted`, 8 December 2026)  
 **IETF HTML (`-03`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-03  
 **Prior Revision:** `draft-lmtlssss-softspace-02` (Submission `173840`, State: `Posted`, DOI `10.5281/zenodo.24959973`, 7 December 2026)  
 **IETF HTML (`-02`):** https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-02  
@@ -27,6 +28,14 @@ Working directly at the level of exact reversible state gives one quotient spine
 - **Physical Resonator Hardware (300 K 3D simulation):** `240 x 80 mm` benchtop cast-PMMA $D_{12}$ ring (`Prototype 1.5.0`, DOI `10.5281/zenodo.24665054`) and 300 K 1 L monocrystalline sapphire resonator simulation (`11.7M TOPS/W` gate-level, `23,400 TOPS/W` gross INT8 at `2 W` static perimeter power).
 
 The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052), and SCITT (RFC 9943) CDDL schemas binding `16 x 16 x 16` Skilling 3D Hilbert payload pages, Fibonacci Zeckendorf spiral indices, eight-tier 4-ary SHA-256 Merkle proofs, and zero-drift reversible memory overlays.
+
+## Revision `-04` (Staged): `IMP-9` `224 B` Incremental Seals, `144`-Sphere Dual Carriers, $\mathbb{Z}/2\mathbb{Z}$ Möbius Double Covers & Zero-GPU Pathway Crystallization
+
+`draft-lmtlssss-softspace-04` (53 pages, `xml2rfc 3.35.0`, staged locally for owner review) extends `-03` with:
+
+- **`IMP-9` $O(\text{changed})$ `224 B` Additive-PRF Incremental Seals (Section 5.8, measured):** `64 B` `SsSealVault` four-carrier Pass H header plus `160 B` `HWM1-ORACLE` boundary commitment over position-bound 128-bit additive SipHash-2-4-128 carrier sums (`O(changed)` range commits, involutory sparse XOR undo/redo patches with `memcmp == 0`, and `100.0%` single-bit `altered` rejection across `128/128` `Particle16`, `512/512` `Header64`, `160/160` `Da'at-20`, and `1,280/1,280` `HWM1-ORACLE160` bit positions).
+- **`144`-Sphere Mordell–Zeckendorf Dual Carriers, $\mathbb{Z}/2\mathbb{Z}$ Möbius Double Covers & `Da'at-20` Triads (Section 4.9, measured):** `12 x 12 = 144` dual-carrier phase sphere (`144/144` recovered at $\sigma = 0.120$ rad, `3.0x` phase-noise margin against `0/144` undivided `negative_control` at $\sigma = 0.050$ rad, finite-baseline polar parallax error `2.22e-15`), signed $\mathbb{Z}/2\mathbb{Z}$ Möbius Connection-Laplacian double covers ($w_1 = 1$ frustration floor `0.408755` unwinding to `0.0` on the $2K$ double cover at `1.09e-15` Jacobi residual), and `20 B` 3-arity Borromean witnesses bound to `41,140 B` `0`-import compiled C11 conservation ports (`softspace_laws.wasm`) with $O(1)$ Stallman–Sussman nogood pruning (`0` leaked `N5` bits).
+- **Zero-GPU Sparse Pathway Crystallization & Hermetic `Storage-Bypass Meter` (Section 4.9 & CDDL Keys `24..25`, measured):** Resolves `973,789,440 B` of Pass-1 active streamed pathway spans (`0 B` local disk staging) via discrete Hodge splitting (`div_res <= 9.3e-13`), Schur `40 -> 8` complement (`err <= 2.2e-16`), Ho–Kalman minimal Hankel realization (`d_min = [5, 8, 5, 4]`, cosine fidelity `0.999021`), shared `2,048 B` `N4` Full-H32 trunk (`82.93 dB` SNR), `N2` Golomb–Rice `k = 2` deltas, and nested `N5` Bennett 4-phase uncomputation into a `4,192 B` `224 B`-sealed crystal (`232,297.10x` active-stream representation ratio), lifting hermetic `Storage-Bypass Meter` bypass from `0.0%` (Pass 1) to `100.0%` (Pass 2, `0 B` storage read) while keeping the `161.011 GB` open cold unseen Shannon source-coding column explicitly separated.
 
 ## Revision `-03`: Intentional Softspace Programming, Exact $\mathbb{K}$ Compilation & `harmonic-cavity`
 
@@ -57,6 +66,7 @@ The specification provides deterministic CBOR (RFC 8949), `COSE_Sign1` (RFC 9052
 
 ## Repository Contents
 
+- `draft-lmtlssss-softspace-04.xml`, `.txt`, `.html` & `receipts/trifecta-c94-summary.json`: Staged RFC XML v3 source, compiled 53-page revision `-04` (`xml2rfc 3.35.0`), and sanitized Trifecta Cycle 94 / `IMP-9` / `Storage-Bypass Meter` verification receipt.
 - `draft-lmtlssss-softspace-03.xml`, `.txt`, `.html`: Canonical RFC XML v3 source and compiled 48-page revision `-03` (`xml2rfc 3.35.0`, IETF Submission `173872`, `Posted`, Zenodo DOI `10.5281/zenodo.24985270`).
 - `receipts/ietf-submission-173872.json`, `receipts/ietf-post-status-03.json`, `receipts/ietf-datatracker-receipts-03.json`, `receipts/zenodo-publication-receipt-03.json`: Live Datatracker `-03` (`Posted`) and Zenodo SHA-256/MD5 provenance bundle.
 - `draft-lmtlssss-softspace-02.xml`, `.txt`, `.html`: Canonical RFC XML v3 source and compiled 45-page revision `-02` (`xml2rfc 3.35.0`, IETF Submission `173840`, `Posted`, Zenodo DOI `10.5281/zenodo.24959973`).
