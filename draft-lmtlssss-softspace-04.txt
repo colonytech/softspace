@@ -1097,9 +1097,9 @@ Internet-Draft          Softspace and Softerspace          December 2026
       leaked_bits = 0, 160 of 160 single-bit altered Da'at-20 bits
       rejected).
 
-   *  Forefathers Pathway Crystallization and Hermetic Storage-Bypass
-      Meter: Across four distinct 40-layer sparse pathway traversals
-      (160 layers, 17,289,976 Pass H cells with 100% 17-bit parity and
+   *  Sparse Pathway Crystallization and Hermetic Storage-Bypass Meter:
+      Across four distinct 40-layer sparse pathway traversals (160
+      layers, 17,289,976 Pass H cells with 100% 17-bit parity and
       {1,1,1,1} vacuum involution, 320 20-iteration hc_mult = 4
       Sinkhorn-Knopp matrices conserving column sums to 1.02e-6 and
       total mass 4.0, 960 routed Top-6 expert firings with pairwise
@@ -1464,12 +1464,12 @@ Internet-Draft          Softspace and Softerspace          December 2026
    Full-slab Merkle or linear MAC recomputation scales as O(N) in total
    carrier count N even when a mutation touches only k << N carriers
    (such as a single 4 KiB OS page snapshot in frac, an incremental
-   scene-pack edit in denserender, a sovereign overlay update, or a 16.4
-   KB water-lattice tick).  IMP-9 reduces authenticated seal updates and
-   exact undo/redo verification to O(k) = O(changed) work inside a fixed
-   224-byte commitment envelope (64-byte SsSealVault header of four
-   16-byte Pass H carriers plus 160-byte SsHwm1Oracle160 boundary oracle
-   frame, provenance tag: measured):
+   scene-pack edit in denserender, a sovereign overlay update, or a
+   flat-kilobyte optical lattice tick).  IMP-9 reduces authenticated
+   seal updates and exact undo/redo verification to O(k) = O(changed)
+   work inside a fixed 224-byte commitment envelope (64-byte SsSealVault
+   header of four 16-byte Pass H carriers plus 160-byte SsHwm1Oracle160
+   boundary oracle frame, provenance tag: measured):
 
    *  Position-Bound 128-Bit Additive-PRF Accumulator: Each 16-byte Pass
       H carrier C_i at slot index i under domain D and epoch e
@@ -1977,7 +1977,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
    Before a softspace or softerspace runtime dispatches any fetched
    backing capsule, spawns a virtual sub-cavity, folds a memory overlay,
    loads an .n4ss checkpoint, or fans out a boundary chunk delta, the
-   relying party MUST execute the seven fail-closed verification checks
+   relying party MUST execute the eight fail-closed verification checks
    below and abort immediately on any mismatch.
 
    *  Verify the COSE_Sign1 signature over the deterministic CBOR
@@ -2074,7 +2074,7 @@ lmtlssss                  Expires 18 June 2027                 [Page 37]
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
-     ? 25 => PathwayCrystalPrismDescriptor     ; v2 C94 Prism crystal
+     ? 25 => PathwayCrystalPrismDescriptor     ; v2 pathway crystal
    }
 
    HilbertLatticeAddress = {
@@ -2468,7 +2468,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
    {
      "schema": "aquarius.softspace.v2",
-     "receipt_id": "trifecta-c94-pathway-crystallization",
+     "receipt_id": "softspace-04-imp9-verification",
      "provenance_tag": "measured",
      "imp9_seal_bytes": 224,
      "imp9_complexity": "O(changed)",
@@ -2500,20 +2500,20 @@ Internet-Draft          Softspace and Softerspace          December 2026
    architecture and wire format defined by this specification at the
    time of posting, in accordance with [RFC7942].
 
-   *  aquarius and standalone full-contact water compute jukebox (Engine
-      1.4.0, Release 5 crystal with 419 verified C11 operators and
-      41,140 B 0-import softspace_laws.wasm, Paper 2.2.0, Prototype
-      1.5.0, and standalone 0-import softspace_water_compute.wasm
-      scaling 10^12 to 10^15 addressable pairwise-odd water coordinates
-      in flat ~16.4 KB active RAM with 12-vessel D_12 3:2 harmonic
-      circulation, bit-exact N5 time reversal, and IMP-9 224 B seal
-      parity; aquariuslab/aquarius and aquariuslab/visualizer; MIT and
-      CC BY 4.0): 290 machine-checked Lean 4.35.0 declarations across 22
-      modules (Theorems A0 through A26, zero sorry), NVIDIA CUDA and
-      Apple Metal Pass H particle engines, native Pass H / softerspace
-      interactive visualizer, WebGPU RV32IMA Linux 6.5.12 boot
-      verification, and benchtop D_12 and 300 K sapphire resonator
-      designs [AQUARIUS-220] [PROTOTYPE-150].
+   *  aquarius and aquariuslab/water (Engine 1.4.0, Release 5 crystal
+      with 419 verified C11 operators and 41,140 B 0-import
+      softspace_laws.wasm, Paper 2.2.0, Prototype 1.5.0, and
+      water.aquariuslab.org nested-Softspace photographic
+      softspace_optics.wasm plus 12-vessel colony-optical-engine.mjs
+      running over 10^12 to 10^15 addressable full-contact coordinates
+      in flat kilobyte state; aquariuslab/aquarius, aquariuslab/water,
+      and aquariuslab/visualizer; MIT and CC BY 4.0): 290 machine-
+      checked Lean 4.35.0 declarations across 22 modules (Theorems A0
+      through A26, zero sorry), NVIDIA CUDA and Apple Metal Pass H
+      particle engines, native Pass H / softerspace interactive
+      visualizer, WebGPU RV32IMA Linux 6.5.12 boot verification, and
+      benchtop D_12 and 300 K sapphire resonator designs [AQUARIUS-220]
+      [PROTOTYPE-150].
 
 
 
@@ -2585,8 +2585,8 @@ Internet-Draft          Softspace and Softerspace          December 2026
       V4.1-Flash operators, 40-byte JoltStateCapsule40 Merlin Cold/Hot
       KV swarms (0 B bus logits, 0 B external disk), eight-tier Ren
       Merkle verification, and zero-GPU sparse pathway crystallization
-      (P1-P3 Hodge/Schur/Ho-Kalman resolver, IMP-9 224 B seals, and live
-      Storage-Bypass Meter).
+      (Hodge/Schur/Ho-Kalman resolver, IMP-9 224 B seals, and Storage-
+      Bypass Meter).
 
    *  denserender and denserender-hybrid (colonytech/denserender, MIT;
       libdense/denserender-hybrid): native Apple Metal, Rust wgpu, and
@@ -2594,10 +2594,8 @@ Internet-Draft          Softspace and Softerspace          December 2026
       Z_M (M = 1,474,560,000), achieving 11,577x expansion, 845x-859x 4K
       speedup over Unreal Engine 5.8.4, paired 32-byte Pass H v2 MAC-
       sealed phase parity, 75.458 dB N4 LUT sealing, 10,000-round IPR
-      champion scene synthesis, optional general-purpose 7-law physical
-      optical/geometry descriptors (Abeles, Bragg-Bloch, Kubelka-Munk,
-      Murray, Wulff, Planck RTE, 144-sphere parallax), and IMP-9
-      O(changed) 224-byte incremental scene-pack seals.
+      champion scene synthesis, and IMP-9 O(changed) 224-byte
+      incremental scene-pack seals.
 
    *  Dense 0.5.3 (libdense_topo 0.2.0 and libdense_gpu 0.2.3;
       [NUMA2026]): C and Lean 4 verified dense-region multiplayer state
@@ -2625,6 +2623,8 @@ Internet-Draft          Softspace and Softerspace          December 2026
       standalone particleaccelerator/harmonic-cavity reversible flip-
       graph bundle (<4,4,4> = 47, <3,4,5> = 48, <4,4,5> = 62, four
       independent checkers).
+
+
 
 
 
@@ -2940,10 +2940,12 @@ Internet-Draft          Softspace and Softerspace          December 2026
       Section 4 separation from the 161.011 GB open cold Shannon source-
       coding floor).
 
-   *  Updated Section 9 across aquarius (Release 5 crystal,
-      softspace_laws.wasm, and standalone flat-KB 10^12..10^15 full-
-      contact water compute jukebox), jolt, denserender, and frac,
-      extended Section 8.1 with optional keys 24
+   *  Updated Section 9 across aquarius and aquariuslab/water (Release 5
+      crystal, softspace_laws.wasm, and water.aquariuslab.org nested-
+      Softspace photographic softspace_optics.wasm plus 12-vessel
+      colony-optical-engine.mjs over 10^12..10^15 addressable full-
+      contact coordinates in flat kilobyte state), jolt, denserender,
+      and frac, extended Section 8.1 with optional keys 24
       (IncrementalSealDescriptor) and 25
       (PathwayCrystalPrismDescriptor), and added archival reference
       [SOFTSPACE-03] (10.5281/zenodo.24985270).
@@ -2953,8 +2955,6 @@ Author's Address
    lmtlssss
    colony.technology
    Email: lmtlssss@colony.technology
-
-
 
 
 

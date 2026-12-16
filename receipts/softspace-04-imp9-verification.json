@@ -1,6 +1,6 @@
 {
   "schema": "aquarius.softspace.v2",
-  "receipt_id": "trifecta-c94-pathway-crystallization",
+  "receipt_id": "softspace-04-imp9-verification",
   "document_revision": "draft-lmtlssss-softspace-04",
   "provenance_tag": "measured",
   "c11_determinism": "-O0 == -O3 (-ffp-contract=off)",
