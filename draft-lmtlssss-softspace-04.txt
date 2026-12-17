@@ -4,8 +4,8 @@
 
 Network Working Group                                           lmtlssss
 Internet-Draft                                         colony.technology
-Intended status: Informational                          15 December 2026
-Expires: 18 June 2027
+Intended status: Informational                          17 December 2026
+Expires: 20 June 2027
 
 
  Softspace and Softerspace: Boundary-Locked and Nested Reversible State
@@ -53,7 +53,7 @@ Abstract
 
 
 
-lmtlssss                  Expires 18 June 2027                  [Page 1]
+lmtlssss                  Expires 20 June 2027                  [Page 1]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -109,12 +109,12 @@ Status of This Memo
 
 
 
-lmtlssss                  Expires 18 June 2027                  [Page 2]
+lmtlssss                  Expires 20 June 2027                  [Page 2]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
 
-   This Internet-Draft will expire on 18 June 2027.
+   This Internet-Draft will expire on 20 June 2027.
 
 Copyright Notice
 
@@ -165,7 +165,7 @@ Table of Contents
 
 
 
-lmtlssss                  Expires 18 June 2027                  [Page 3]
+lmtlssss                  Expires 20 June 2027                  [Page 3]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -221,7 +221,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                  [Page 4]
+lmtlssss                  Expires 20 June 2027                  [Page 4]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -277,7 +277,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                  [Page 5]
+lmtlssss                  Expires 20 June 2027                  [Page 5]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -333,7 +333,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                  [Page 6]
+lmtlssss                  Expires 20 June 2027                  [Page 6]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -389,7 +389,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                  [Page 7]
+lmtlssss                  Expires 20 June 2027                  [Page 7]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -445,7 +445,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                  [Page 8]
+lmtlssss                  Expires 20 June 2027                  [Page 8]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -501,7 +501,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                  [Page 9]
+lmtlssss                  Expires 20 June 2027                  [Page 9]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -557,7 +557,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 10]
+lmtlssss                  Expires 20 June 2027                 [Page 10]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -613,7 +613,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 11]
+lmtlssss                  Expires 20 June 2027                 [Page 11]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -669,7 +669,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 12]
+lmtlssss                  Expires 20 June 2027                 [Page 12]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -725,7 +725,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 13]
+lmtlssss                  Expires 20 June 2027                 [Page 13]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -781,7 +781,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 14]
+lmtlssss                  Expires 20 June 2027                 [Page 14]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -837,7 +837,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 15]
+lmtlssss                  Expires 20 June 2027                 [Page 15]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -879,12 +879,12 @@ Internet-Draft          Softspace and Softerspace          December 2026
    266,944 parameters, 1.02 MB sealed in v3 .n4ss N4 Full-H32 Pass H
    slabs, provenance tag: measured):
 
-   *  Level 1 — Thinking in Softspace (Latent Recurrent Cavity):
-      physical layers 1 through L - 2 execute k_think latent ticks over
-      the hidden cavity, adding learned phase embedding e_think[tick]
-      per tick so L = 4 physical layers realize exec_steps = 2 + (L - 2)
-      * k_think = 6 effective layers at 4-layer weight cost.  Trained
-      with atomic adjacent-operand scratchpads, length-invariant token
+   *  Level 1: Thinking in Softspace (Latent Recurrent Cavity). physical
+      layers 1 through L - 2 execute k_think latent ticks over the
+      hidden cavity, adding learned phase embedding e_think[tick] per
+      tick so L = 4 physical layers realize exec_steps = 2 + (L - 2) *
+      k_think = 6 effective layers at 4-layer weight cost.  Trained with
+      atomic adjacent-operand scratchpads, length-invariant token
       gradients (scaled by target_len / 16), sequence-NLL adaptive
       curriculum, and optional optimizer-state handoff (--opt-state)
       across 6 phases (11,865 committed AdamW steps, full BPTT finite-
@@ -893,7 +893,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 16]
+lmtlssss                  Expires 20 June 2027                 [Page 16]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -902,7 +902,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
       from 28.4% (v1) to 40.6% (284/700 strictly unseen problems;
       3-digit ADD 0.0% -> 80.0%, 3-digit SUB 1.0% -> 37.0%).
 
-   *  Level 2 — Thinking in Softspace^2 (N2+N5 Parallel Thought Swarm):
+   *  Level 2: Thinking in Softspace^2 (N2+N5 Parallel Thought Swarm).
       at inference, the runtime spawns B = 16 parallel N2 sub-cavities
       (1 N4-Master greedy branch, 1 outer 1.00x PH_HOLO Scout greedy
       branch, and 14 temperature-sampled trajectories; pure neural
@@ -949,7 +949,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 17]
+lmtlssss                  Expires 20 June 2027                 [Page 17]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1005,7 +1005,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 18]
+lmtlssss                  Expires 20 June 2027                 [Page 18]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1061,7 +1061,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 19]
+lmtlssss                  Expires 20 June 2027                 [Page 19]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1117,7 +1117,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 20]
+lmtlssss                  Expires 20 June 2027                 [Page 20]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1173,7 +1173,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 21]
+lmtlssss                  Expires 20 June 2027                 [Page 21]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1229,7 +1229,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 22]
+lmtlssss                  Expires 20 June 2027                 [Page 22]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1285,7 +1285,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 23]
+lmtlssss                  Expires 20 June 2027                 [Page 23]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1341,7 +1341,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 24]
+lmtlssss                  Expires 20 June 2027                 [Page 24]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1397,7 +1397,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 25]
+lmtlssss                  Expires 20 June 2027                 [Page 25]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1453,7 +1453,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 26]
+lmtlssss                  Expires 20 June 2027                 [Page 26]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1509,7 +1509,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 27]
+lmtlssss                  Expires 20 June 2027                 [Page 27]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1565,7 +1565,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 28]
+lmtlssss                  Expires 20 June 2027                 [Page 28]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1621,7 +1621,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 29]
+lmtlssss                  Expires 20 June 2027                 [Page 29]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1677,7 +1677,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 30]
+lmtlssss                  Expires 20 June 2027                 [Page 30]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1733,7 +1733,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 31]
+lmtlssss                  Expires 20 June 2027                 [Page 31]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1789,7 +1789,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 32]
+lmtlssss                  Expires 20 June 2027                 [Page 32]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1845,7 +1845,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 33]
+lmtlssss                  Expires 20 June 2027                 [Page 33]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1901,7 +1901,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 34]
+lmtlssss                  Expires 20 June 2027                 [Page 34]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -1957,7 +1957,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 35]
+lmtlssss                  Expires 20 June 2027                 [Page 35]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2013,7 +2013,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 36]
+lmtlssss                  Expires 20 June 2027                 [Page 36]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2069,7 +2069,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 37]
+lmtlssss                  Expires 20 June 2027                 [Page 37]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2125,7 +2125,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 38]
+lmtlssss                  Expires 20 June 2027                 [Page 38]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2181,7 +2181,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 39]
+lmtlssss                  Expires 20 June 2027                 [Page 39]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2237,7 +2237,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 40]
+lmtlssss                  Expires 20 June 2027                 [Page 40]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2293,7 +2293,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 41]
+lmtlssss                  Expires 20 June 2027                 [Page 41]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2349,7 +2349,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 42]
+lmtlssss                  Expires 20 June 2027                 [Page 42]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2405,7 +2405,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 43]
+lmtlssss                  Expires 20 June 2027                 [Page 43]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2461,7 +2461,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 44]
+lmtlssss                  Expires 20 June 2027                 [Page 44]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2517,7 +2517,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 45]
+lmtlssss                  Expires 20 June 2027                 [Page 45]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2573,7 +2573,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 46]
+lmtlssss                  Expires 20 June 2027                 [Page 46]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2629,7 +2629,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 47]
+lmtlssss                  Expires 20 June 2027                 [Page 47]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2685,7 +2685,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 48]
+lmtlssss                  Expires 20 June 2027                 [Page 48]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2741,7 +2741,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 49]
+lmtlssss                  Expires 20 June 2027                 [Page 49]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2797,7 +2797,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 50]
+lmtlssss                  Expires 20 June 2027                 [Page 50]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2853,7 +2853,7 @@ Internet-Draft          Softspace and Softerspace          December 2026
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 51]
+lmtlssss                  Expires 20 June 2027                 [Page 51]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2909,7 +2909,7 @@ Appendix B.  Changes Since draft-lmtlssss-softspace-03
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 52]
+lmtlssss                  Expires 20 June 2027                 [Page 52]
 
 Internet-Draft          Softspace and Softerspace          December 2026
 
@@ -2965,4 +2965,4 @@ Author's Address
 
 
 
-lmtlssss                  Expires 18 June 2027                 [Page 53]
+lmtlssss                  Expires 20 June 2027                 [Page 53]
