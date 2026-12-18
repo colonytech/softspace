@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-18T01:49:38.491882+00:00",
+  "cancelled_submission_ids": [
+    "174368",
+    "174473"
+  ],
+  "submission_id": "174474",
+  "name": "draft-lmtlssss-softspace",
+  "rev": "04",
+  "api_status": {
+    "id": "174474",
+    "state": "posted",
+    "state_desc": "Posted"
+  },
+  "doc_url": "https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-04",
+  "doc_http_status": 200,
+  "status_url": "https://datatracker.ietf.org/submit/status/174474/",
+  "api_status_url": "https://datatracker.ietf.org/api/submission/174474/status",
+  "submitter": "lmtlssss@colony.technology",
+  "verified_live_url": "https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/04/",
+  "verified_live_http_status": 200,
+  "verified_live_bytes": 186410,
+  "canonical_doc_url": "https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/",
+  "canonical_doc_http_status": 200
+}
