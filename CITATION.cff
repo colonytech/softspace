@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you cite softspace or draft-lmtlssss-softspace-00, please use this metadata."
-title: "Softspace: Boundary-Locked Reversible State Spaces, Quotient Spine Execution, and Verifiable Cavity Memory"
-version: "00"
-date-released: 2026-12-03
-doi: 10.5281/zenodo.24782017
+message: "cite softspace or draft-lmtlssss-softspace-05 using this metadata."
+title: "softspace and softerspace: boundary-locked and nested reversible state spaces, nested kinetic charts, school-of-fish pod alignment, boundary-only language membranes, and verifiable cavity memory"
+version: "05"
+date-released: 2026-12-20
+doi: 10.5281/zenodo.24782016
 url: "https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/"
-repository-code: "https://git.colony.technology/softspace"
+repository-code: "https://git.colony.technology/colonytech/softspace"
 license: CC-BY-4.0
 authors:
   - name: "lmtlssss"
@@ -13,10 +13,17 @@ authors:
     email: "lmtlssss@colony.technology"
 keywords:
   - softspace
+  - softerspace
+  - nested kinetic data structures
+  - local collision certificates
+  - school-of-fish pod alignment
+  - shannon surprise separation
+  - boundary-only language membrane
+  - grp1 geometric round points
   - reversible computing
   - exact state contraction
-  - Hilbert lattice
-  - Merkle tree
-  - CBOR
-  - COSE
-  - IETF Internet-Draft
+  - hilbert lattice
+  - merkle tree
+  - cbor
+  - cose
+  - ietf internet-draft
