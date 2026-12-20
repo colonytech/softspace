@@ -96,16 +96,16 @@ Internet-Draft          softspace and softerspace          December 2026
    local collision certificates inside infinite dyadic softerspace
    charts replacing static dense tensors, three-rule school-of-fish
    unified movement across dynamic n5 pod clusters letting one sovereign
-   identity inhabit an entire cluster without an external wire (both
-   jolt hosting any existing open-weight model and plato as the native
-   developed innerface model), exact generative-law versus sparse n2
-   shannon surprise separation (zero residual bits on predictable
-   interior trajectories while keeping source-coding conservation
-   explicit), and the boundary-only language membrane where highwayman
-   grp1 geometric round points form the zero-language lateral line
-   between cavities and liquidlight illuminates active collision fronts
-   and grp1 circular plates while quiescent pod members sleep at n3a =
-   0.  Every core kinetic, alignment, constant-slab scaling, shannon-
+   identity inhabit an entire cluster without an external wire (unified
+   pulsar v1.0.0, DOI 10.5281/zenodo.25465349, covering both hosted
+   open-weight models and our native developed innerface grounded in
+   aquarius 2.2.2, DOI 10.5281/zenodo.25464866), exact generative-law
+   versus sparse n2 shannon surprise separation (zero residual bits on
+   predictable interior trajectories while keeping source-coding
+   conservation explicit), and the boundary-only language membrane where
+   highwayman grp1 geometric round points form the zero-language lateral
+   line between cavities and liquidlight illuminates active collision
+   fronts and grp1 circular plates while quiescent pod members sleep at
 
 
 
@@ -114,11 +114,12 @@ lmtlssss                  Expires 23 June 2027                  [Page 2]
 Internet-Draft          softspace and softerspace          December 2026
 
 
-   surprise, and pod-confinement invariant is machine-checked in Lean
-   4.35.0 (proofs/lean/kinetic_school.lean, canonical leanonme v1.1.0
-   commit 267d705 across 13 modules and 146 axiom-checked theorems), and
-   aquarius.softspace.v2 extends backwards-compatibly with optional keys
-   26 and 27.
+   n3a = 0.  Every core kinetic, alignment, constant-slab scaling,
+   shannon-surprise, and pod-confinement invariant is machine-checked in
+   Lean 4.35.0 (proofs/lean/kinetic_school.lean, canonical leanonme
+   v1.1.0 commit 28230ba, DOI 10.5281/zenodo.25464635, across 13 modules
+   and 146 axiom-checked theorems), and aquarius.softspace.v2 extends
+   backwards-compatibly with optional keys 26 and 27.
 
 Status of This Memo
 
@@ -161,7 +162,6 @@ Table of Contents
    5.  Softerspace: Nested Reversible State Spaces (Softspace^2) . .  10
      5.1.  Formal Nesting Model and Pure-Softspace Execution
            Invariant . . . . . . . . . . . . . . . . . . . . . . . .  10
-
 
 
 
@@ -243,8 +243,8 @@ Internet-Draft          softspace and softerspace          December 2026
      7.3.  Regime 3: Bare-Metal Operating System Fabric and Legacy ISA
            Equivalence (frac and RV32IMA, measured)  . . . . . . . .  34
      7.4.  Regime 4: Verifiable Cavity Memory, Dual-Tier Neural
-           Fabric, Capsule Swarms, and Pure-Softspace Training (jolt and
-           NeonMath-PureSS, measured)  . . . . . . . . . . . . . . .  35
+           Fabric, Capsule Swarms, and Pure-Softspace Training (pulsar
+           hosted mode and NeonMath-PureSS, measured)  . . . . . . .  35
      7.5.  Regime 5: Physical Resonator Hardware (300 K 3D simulated
            and benchtop CAD) . . . . . . . . . . . . . . . . . . . .  36
      7.6.  Regime 6: Pure-Softspace Reference Programs, Prehistory
@@ -257,14 +257,14 @@ Internet-Draft          softspace and softerspace          December 2026
            Render Receipts . . . . . . . . . . . . . . . . . . . . .  47
    9.  Implementation Status . . . . . . . . . . . . . . . . . . . .  51
    10. Security Considerations . . . . . . . . . . . . . . . . . . .  54
-   11. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  55
-   12. References  . . . . . . . . . . . . . . . . . . . . . . . . .  55
-     12.1.  Normative References . . . . . . . . . . . . . . . . . .  55
+   11. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  56
+   12. References  . . . . . . . . . . . . . . . . . . . . . . . . .  56
+     12.1.  Normative References . . . . . . . . . . . . . . . . . .  56
      12.2.  Informative References . . . . . . . . . . . . . . . . .  56
-   Appendix A.  Changes Since draft-lmtlssss-softspace-02  . . . . .  59
+   Appendix A.  Changes Since draft-lmtlssss-softspace-02  . . . . .  60
    Appendix B.  Changes Since draft-lmtlssss-softspace-03  . . . . .  60
    Appendix C.  changes since draft-lmtlssss-softspace-04  . . . . .  61
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  61
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  62
 
 1.  Introduction
 
@@ -1193,9 +1193,9 @@ Internet-Draft          softspace and softerspace          December 2026
    data structures governed by local collision certificates inside
    infinite dyadic softerspace charts, unified under lean 4.35.0 proofs
    in proofs/lean/kinetic_school.lean (canonical leanonme v1.1.0 commit
-   267d705, 13 modules, 146 axiom-checked theorems, 0 sorry, standard
-   axioms propext, Classical.choice, and Quot.sound only; provenance
-   tag: proved [LEAN-KINETIC-SCHOOL]).
+   28230ba, DOI 10.5281/zenodo.25464635, 13 modules, 146 axiom-checked
+   theorems, 0 sorry, standard axioms propext, Classical.choice, and
+   Quot.sound only; provenance tag: proved [LEAN-KINETIC-SCHOOL]).
 
 5.9.1.  recursive dyadic kinetic charts and constant-slab n5 pod scaling
 
@@ -1271,17 +1271,17 @@ Internet-Draft          softspace and softerspace          December 2026
    Because every pod transition operates strictly inside unified_cavity
    through pod_cavity_transition, one sovereign identity inhabits an
    entire dynamically scaled pod cluster without an external wire.  The
-   formal type pod_inhabitant covers both sovereign runtime classes
-   identically: jolt_hosted_model(checkpoint_id) for jolt hosting any
-   existing open-weight model checkpoint inside the kinetic pod, and
-   plato_native_model(innerface_gen) for plato as the native developed
-   innerface model running directly on the same cavity law.  Theorem
+   formal type pod_inhabitant covers both pulsar operating modes
+   identically [PULSAR-100] [AQUARIUS-222]:
+   pulsar_hosted_model(checkpoint_id) for pulsar hosted mode lifting any
+   existing open-weight checkpoint inside the kinetic pod, and
+   pulsar_native_model(innerface_gen) for pulsar native mode running our
+   native developed innerface directly on the same cavity law.  Theorem
    pod_preserves_confinement proves that for every pod_inhabitant, every
    transition is two-sided invertible, preserves cavity_confined, and
    maintains exterior_history_bytes = 0.  Conforming runtimes MUST
-   execute both jolt and plato pod transitions strictly inside
+   execute both pulsar hosted and native pod transitions strictly inside
    unified_cavity with zero exterior history tape.
-
 
 
 
@@ -1907,8 +1907,8 @@ Internet-Draft          softspace and softerspace          December 2026
 
 
 7.4.  Regime 4: Verifiable Cavity Memory, Dual-Tier Neural Fabric,
-      Capsule Swarms, and Pure-Softspace Training (jolt and NeonMath-
-      PureSS, measured)
+      Capsule Swarms, and Pure-Softspace Training (pulsar hosted mode
+      and NeonMath-PureSS, measured)
 
    At the cryptographic leaf layer, CREATURE-LATTICE-002 on Apple M1
    Metal maps 21 quantized tensor leaves (70,778,880 bytes, 247.726M
@@ -1918,19 +1918,19 @@ Internet-Draft          softspace and softerspace          December 2026
    and completes a fused Metal pass with reversible overlay uncompute in
    5.038 ms (14.05 GB/s, restore_abs_err = 0.0).
 
-   jolt places GPU VRAM and multi-core system RAM under one bit-exact
-   Pass H coordinate fabric of 16-byte normal-shell [1.0, 2.0) particles
-   with 17-bit algebraic parity, a single-XOR {1,1,1,1} vacuum
-   involution, and 1 GiB (2^26-particle) slabs routed by 32-byte Hilbert
-   pathway spans.  Paired 2-particle (32-byte) cells execute in
-   registers across four native modes (exact BF16 7-in-2, UE8M0-scaled
-   FP8 E4M3 13-in-2, UE8M0-scaled MXFP4 E2M1 26-in-2, and HOLO FWHT8),
-   executing 40-layer DeepSeek-V4.1-Flash Causal Encoder-Decoder
-   operators and 40-byte JoltStateCapsule40 Merlin swarms
-   (pcie_logits_bytes = 0 B, external_disk_bytes = 0 B).  On Apple M1
-   Metal, jolt_softspace_metal verifies IMP-4 (+0.565 dB SNR lift), N4
-   Depth 2 (70.528 dB SNR), and IMP-5/IMP-6 sub-cavities (0 leaked
-   slots, 0 cross-talk, restore_abs_err = 0.0).
+   pulsar hosted mode ([PULSAR-100]) places GPU VRAM and multi-core
+   system RAM under one bit-exact Pass H coordinate fabric of 16-byte
+   normal-shell [1.0, 2.0) particles with 17-bit algebraic parity, a
+   single-XOR {1,1,1,1} vacuum involution, and 1 GiB (2^26-particle)
+   slabs routed by 32-byte Hilbert pathway spans.  Paired 2-particle
+   (32-byte) cells execute in registers across four native modes (exact
+   BF16 7-in-2, UE8M0-scaled FP8 E4M3 13-in-2, UE8M0-scaled MXFP4 E2M1
+   26-in-2, and HOLO FWHT8), executing 40-layer DeepSeek-V4.1-Flash
+   Causal Encoder-Decoder operators and 40-byte state-capsule Merlin
+   swarms (pcie_logits_bytes = 0 B, external_disk_bytes = 0 B).  On
+   Apple M1 Metal, the resident Pass H cavity verifies IMP-4 (+0.565 dB
+   SNR lift), N4 Depth 2 (70.528 dB SNR), and IMP-5/IMP-6 sub-cavities
+   (0 leaked slots, 0 cross-talk, restore_abs_err = 0.0).
 
    For end-to-end Pure-Softspace training, NeonMath-PureSS (4-layer
    Causal RoPE + RMSNorm + SwiGLU Transformer, 266,816 parameters,
@@ -2265,8 +2265,8 @@ Internet-Draft          softspace and softerspace          December 2026
       slot), verify constant slab allocation across pod scaling, verify
       that quiescent certified cavities remain at n3a = 0 with zero step
       work, confirm exterior_history_bytes = 0 for both
-      jolt_hosted_model and plato_native_model inhabitants, verify grp1
-      magic 0x31505247 and three finder circles on ring 0 with raw-
+      pulsar_hosted_model and pulsar_native_model inhabitants, verify
+      grp1 magic 0x31505247 and three finder circles on ring 0 with raw-
       language refusal enforced fail-closed, and confirm zero residual
       surprise bytes on predictable interior trajectories.
 
@@ -2592,8 +2592,8 @@ Internet-Draft          softspace and softerspace          December 2026
      2 => uint,                  ; active_pod_cavities k (>= 1)
      3 => uint,                  ; quiescent_n3a_zero_cavities
      4 => uint,                  ; active_collision_front_count
-     5 => "jolt_hosted_model" /
-          "plato_native_model",  ; sovereign pod_inhabitant class
+     5 => "pulsar_hosted_model" /
+          "pulsar_native_model", ; sovereign pod_inhabitant class
      6 => uint,                  ; checkpoint_id_or_innerface_gen
      7 => uint,                  ; constant_slab_bytes
      8 => uint,                  ; sparse_n2_surprise_bytes
@@ -2775,9 +2775,9 @@ Internet-Draft          softspace and softerspace          December 2026
    }
 
    The JSON receipt below summarizes the revision -05 Lean 4.35.0
-   kinetic_school verification, dynamic n5 pod confinement across jolt
-   and plato, grp1 lateral-line sealing, and liquidlight collision-front
-   observer bounds.
+   kinetic_school verification, dynamic n5 pod confinement across
+   unified pulsar hosted and native modes, grp1 lateral-line sealing,
+   and liquidlight collision-front observer bounds.
 
 
 
@@ -2807,7 +2807,7 @@ Internet-Draft          softspace and softerspace          December 2026
      "receipt_id": "softspace-05-kinetic-school-verification",
      "provenance_tag": "proved",
      "lean_toolchain": "leanprover/lean4:v4.35.0",
-     "leanonme_commit": "267d705",
+     "leanonme_commit": "28230ba",
      "lean_modules": 13,
      "lean_axiom_checked_theorems": 146,
      "lean_sorry_count": 0,
@@ -2819,7 +2819,7 @@ Internet-Draft          softspace and softerspace          December 2026
      "dynamic_pod_constant_slab": true,
      "shannon_law_plus_surprise_exact": true,
      "predictable_trajectory_zero_surprise": true,
-     "pod_inhabitants": ["jolt_hosted_model", "plato_native_model"],
+     "pod_inhabitants": ["pulsar_hosted_model", "pulsar_native_model"],
      "pod_preserves_confinement": true,
      "grp1_magic": "0x31505247",
      "grp1_raw_language_refused": true,
@@ -2833,23 +2833,23 @@ Internet-Draft          softspace and softerspace          December 2026
    architecture and wire format defined by this specification at the
    time of posting, in accordance with [RFC7942].
 
-   *  aquarius and aquariuslab/water (Engine 1.4.0, Release 5 crystal
+   *  aquarius and aquariuslab/demos (Engine 1.4.0, Release 5 crystal
       with 419 verified C11 operators and 41,140 B 0-import
-      softspace_laws.wasm, Paper 2.2.0, Prototype 1.5.0, and
-      water.aquariuslab.org nested-Softspace photographic
+      softspace_laws.wasm, Paper 2.2.2 in aquariuslab/pulsar, Prototype
+      1.5.0, and water.aquariuslab.org nested-Softspace photographic
       softspace_optics.wasm plus 12-vessel colony-optical-engine.mjs
       running over 10^12 to 10^15 addressable full-contact coordinates
-      in flat kilobyte state; aquariuslab/aquarius, aquariuslab/water,
-      and aquariuslab/visualizer; MIT and CC BY 4.0): 290 machine-
-      checked Lean 4.35.0 declarations across 22 modules (Theorems A0
-      through A26, zero sorry), NVIDIA CUDA and Apple Metal Pass H
-      particle engines, native Pass H / softerspace interactive
-      visualizer, WebGPU RV32IMA Linux 6.5.12 boot verification, and
-      benchtop D_12 and 300 K sapphire resonator designs [AQUARIUS-220]
+      in flat kilobyte state; github.com/aquariuslab/pulsar,
+      github.com/aquariuslab/demos; MIT, Apache-2.0, and CC BY 4.0):
+      machine-checked Lean 4.35.0 declarations (Theorems A0 through A27,
+      zero sorry), NVIDIA CUDA and Apple Metal Pass H particle engines,
+      WebGPU RV32IMA Linux 6.5.12 boot verification, and benchtop D_12
+      and 300 K sapphire resonator designs [AQUARIUS-222] [AQUARIUS-220]
       [PROTOTYPE-150].
 
-
-
+   *  Intentional Softspace Programming Swarm (softspace-programming-
+      swarm, softspace_prog_swarm.c): zero-warning C11/OpenMP synthesis
+      swarm (1,000 Tier-3 N2 scouts, 50 Tier-2 N5 rounds, 13,887,908
 
 
 
@@ -2858,9 +2858,6 @@ lmtlssss                  Expires 23 June 2027                 [Page 51]
 Internet-Draft          softspace and softerspace          December 2026
 
 
-   *  Intentional Softspace Programming Swarm (softspace-programming-
-      swarm, softspace_prog_swarm.c): zero-warning C11/OpenMP synthesis
-      swarm (1,000 Tier-3 N2 scouts, 50 Tier-2 N5 rounds, 13,887,908
       verified Pass H particles, 0 B external disk, 128/128 single-bit
       state_mismatch detection, 0.729732 vs 0.326879 plain FP32 control,
       and documented single-stream FP32 crossover bounds).
@@ -2909,20 +2906,26 @@ Internet-Draft          softspace and softerspace          December 2026
 
 
 
+
+
+
 lmtlssss                  Expires 23 June 2027                 [Page 52]
 
 Internet-Draft          softspace and softerspace          December 2026
 
 
-   *  jolt (colonytech/jolt, Apache-2.0): dual-tier Apple Metal, NVIDIA
-      CUDA, and multi-core CPU Pass H runtime with 4-mode paired
-      2-particle cells, IMP-4 PH_HOLO v2 trits, N4 Depth 2 residual
-      tower, IMP-5/IMP-6 sub-cavities, native 40-layer DeepSeek-
-      V4.1-Flash operators, 40-byte JoltStateCapsule40 Merlin Cold/Hot
-      KV swarms (0 B bus logits, 0 B external disk), eight-tier Ren
-      Merkle verification, and zero-GPU sparse pathway crystallization
-      (Hodge/Schur/Ho-Kalman resolver, IMP-9 224 B seals, and Storage-
-      Bypass Meter).
+   *  pulsar (git.colony.technology/pulsar, github.com/aquariuslab/
+      pulsar; v1.0.0, DOI 10.5281/zenodo.25465349, Apache-2.0):
+      sovereign nested kinetic pod engine over softerspace, constant
+      237,600 B pbit slabs, and highwayman grp1 lateral lines unifying
+      hosted open-weight models (warm-once trigonometric generator
+      images, 0 B external disk staging, 224 B IMP-9 seals, and sparse
+      pathway crystallization) and native innerface computation grounded
+      in aquarius 2.2.2 (DOI 10.5281/zenodo.25464866), dual-compiled
+      bit-identically across ISO C11 and a 136,604 B 0-import
+      wasm32-simd128 module (selftest_hash = 0x4874bd72, 481/481 single-
+      bit tamper refusals, severed 120B pod proof trajectory_hash =
+      0x3c7dfa8875ed5b33) [PULSAR-100] [AQUARIUS-222].
 
    *  denserender and denserender-hybrid (colonytech/denserender, MIT;
       libdense/denserender-hybrid): native Apple Metal, Rust wgpu, and
@@ -2950,6 +2953,23 @@ Internet-Draft          softspace and softerspace          December 2026
       incremental page-seal snapshots (memcmp = 0 restore), and resolved
       144-sphere pathway caching.
 
+
+
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 23 June 2027                 [Page 53]
+
+Internet-Draft          softspace and softerspace          December 2026
+
+
    *  particleaccelerator, minefield, and btc-softspace-hybrid
       (colonytech/particleaccelerator, colonytech/minefield): native
       Metal and CUDA 8-particle cavity resonance engines (SSTen-MCT21,
@@ -2961,41 +2981,33 @@ Internet-Draft          softspace and softerspace          December 2026
       graph bundle (<4,4,4> = 47, <3,4,5> = 48, <4,4,5> = 62, four
       independent checkers).
 
-
-
-
-
-lmtlssss                  Expires 23 June 2027                 [Page 53]
-
-Internet-Draft          softspace and softerspace          December 2026
-
-
    *  Zero-History 3D Prehistory Rewind (reverse-ai-dreams): C11 and
       browser Q16.16 symplectic Velocity-Verlet + phasegate bijection
       verifying 0 / 1,089,546 bit errors across cold forward replay from
       t = -432 to t = 0 with 0 B autonomous history.
 
-   *  leanonme (colonytech/leanonme v1.1.0, commit 267d705; Apache-2.0):
-      13 Lean 4.35.0 modules and 146 axiom-checked theorems (0 sorry,
-      standard axioms only under -DwarningAsError=true), including
-      proofs/lean/kinetic_school.lean, cavity_core.lean,
-      intent_header.lean, and rules s0 through s8 mechanical build
-      gates.
+   *  leanonme (git.colony.technology/leanonme v1.1.0, commit 28230ba,
+      DOI 10.5281/zenodo.25464635; Apache-2.0): 13 Lean 4.35.0 modules
+      and 146 axiom-checked theorems (0 sorry, standard axioms only
+      under -DwarningAsError=true), including proofs/lean/
+      kinetic_school.lean, cavity_core.lean, intent_header.lean, and
+      rules s0 through s8 mechanical build gates.
 
-   *  highwayman (colonytech/highwayman v1.0.0, draft-lmtlssss-
-      highwayman-00; Apache-2.0): freestanding ISO C11 and 0-import
-      wasm32-simd128 transport quartet (da'at-20, hwm1-sl2,
-      hwm1-oracle160, ssz2-728), 16 KiB L1D RCU blackboard, t-n2 and
-      t-n4 tunnels, Cauchy MDS Reed-Solomon [16,12,5] erasure healing,
-      and form-locked grp1 concentric geometric round-point lateral-line
-      exchange across jolt and plato kinetic pods.
+   *  highwayman (git.colony.technology/highwayman v1.0.0, draft-
+      lmtlssss-highwayman-00, DOI 10.5281/zenodo.25464654; Apache-2.0):
+      freestanding ISO C11 and 0-import wasm32-simd128 transport quartet
+      (da'at-20, hwm1-sl2, hwm1-oracle160, ssz2-728), 16 KiB L1D RCU
+      blackboard, t-n2 and t-n4 tunnels, Cauchy MDS Reed-Solomon
+      [16,12,5] erasure healing, and form-locked grp1 concentric
+      geometric round-point lateral-line exchange across pulsar nested
+      kinetic pods.
 
-   *  liquidlight (colonytech/liquidlight, draft-lmtlssss-liquidlight-
-      01; MIT): zero-float ISO C11, 0-import wasm32-simd128, and Apple
-      Metal 4 display-observer optical transport primitive illuminating
-      active kinetic collision fronts and grp1 circular plates within K
-      = 12 Layer-2 reads per active observer while quiescent pod members
-      sleep at n3a = 0.
+   *  liquidlight (git.colony.technology/liquidlight, draft-lmtlssss-
+      liquidlight-01, DOI 10.5281/zenodo.25464699; MIT): zero-float ISO
+      C11, 0-import wasm32-simd128, and Apple Metal 4 display-observer
+      optical transport primitive illuminating active kinetic collision
+      fronts and grp1 circular plates within K = 12 Layer-2 reads per
+      active observer while quiescent pod members sleep at n3a = 0.
 
 10.  Security Considerations
 
@@ -3005,6 +3017,14 @@ Internet-Draft          softspace and softerspace          December 2026
    bytes through a SHA-256 digest under the "jolt.creature.v2\0" domain
    separator, so a bit flip in stored or transmitted payload bytes fails
    the Merkle check.
+
+
+
+
+lmtlssss                  Expires 23 June 2027                 [Page 54]
+
+Internet-Draft          softspace and softerspace          December 2026
+
 
    In resident particles and .n4ss checkpoint containers, Softspace v2
    IMP-3 binds all 128 particle bits with a keyed 32-bit ARX MAC
@@ -3017,14 +3037,6 @@ Internet-Draft          softspace and softerspace          December 2026
    (128-bit CRT and ARX Feistel) or exact modular bank-split updates.  A
    truncated modular quotient creates many-to-one state collisions that
    break inverse authentication and corrupt t < 0 prehistory rewinds.
-
-
-
-
-lmtlssss                  Expires 23 June 2027                 [Page 54]
-
-Internet-Draft          softspace and softerspace          December 2026
-
 
    Mutable gradient accumulation inside spectral Pass H carriers MUST
    respect Obstruction Theorem 2 by maintaining trainable master
@@ -3054,11 +3066,21 @@ Internet-Draft          softspace and softerspace          December 2026
    Kinetic pod deployments implementing Section 5.9 MUST validate local
    collision certificates before entering n3a = 0 sleep, MUST enforce
    distinct pbit bank ranks across every dyadic nesting depth to prevent
-   cross-pod write aliasing, MUST keep both jolt_hosted_model and
-   plato_native_model updates inside unified_cavity with zero exterior
+   cross-pod write aliasing, MUST keep both pulsar_hosted_model and
+   pulsar_native_model updates inside unified_cavity with zero exterior
    history bytes, and MUST enforce fail-closed rejection on any raw
    language payload or non-GRP1 frame presented to the internal lateral-
    line interface.
+
+
+
+
+
+
+lmtlssss                  Expires 23 June 2027                 [Page 55]
+
+Internet-Draft          softspace and softerspace          December 2026
+
 
 11.  IANA Considerations
 
@@ -3070,17 +3092,6 @@ Internet-Draft          softspace and softerspace          December 2026
 12.  References
 
 12.1.  Normative References
-
-
-
-
-
-
-
-lmtlssss                  Expires 23 June 2027                 [Page 55]
-
-Internet-Draft          softspace and softerspace          December 2026
-
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -3119,17 +3130,6 @@ Internet-Draft          softspace and softerspace          December 2026
 
 12.2.  Informative References
 
-   [AQUARIUS-220]
-              lmtlssss, "Aquarius: Exact Reading and Writing in a Closed
-              Circulation (Version 2.2.0)", DOI 10.5281/zenodo.24958314,
-              December 2026, <https://doi.org/10.5281/zenodo.24958314>.
-
-   [BENNETT1973]
-              Bennett, C. H., "Logical Reversibility of Computation",
-              IBM Journal of Research and Development Vol. 17, No. 6,
-              pp. 525-532, November 1973.
-
-
 
 
 
@@ -3138,14 +3138,30 @@ lmtlssss                  Expires 23 June 2027                 [Page 56]
 Internet-Draft          softspace and softerspace          December 2026
 
 
+   [AQUARIUS-220]
+              lmtlssss, "Aquarius: Exact Reading and Writing in a Closed
+              Circulation (Version 2.2.0)", DOI 10.5281/zenodo.24958314,
+              December 2026, <https://doi.org/10.5281/zenodo.24958314>.
+
+   [AQUARIUS-222]
+              lmtlssss, "aquarius: exact reading and writing in a closed
+              circulation (version 2.2.2)", DOI 10.5281/zenodo.25464866,
+              20 December 2026,
+              <https://doi.org/10.5281/zenodo.25464866>.
+
+   [BENNETT1973]
+              Bennett, C. H., "Logical Reversibility of Computation",
+              IBM Journal of Research and Development Vol. 17, No. 6,
+              pp. 525-532, November 1973.
+
    [HIGHWAYMAN-00]
               lmtlssss, "highwayman: lean-first binary transport
               quartet, rcu blackboard, t-n2/t-n4 tunnels, rs [16,12,5]
               healing, and form-locked grp1 geometric round-point
               lateral-line exchange", Work in Progress, Internet-Draft,
-              draft-lmtlssss-highwayman-00, 20 December 2026,
-              <https://datatracker.ietf.org/doc/html/draft-lmtlssss-
-              highwayman-00>.
+              draft-lmtlssss-highwayman-00, DOI 10.5281/zenodo.25464654,
+              20 December 2026, <https://datatracker.ietf.org/doc/html/
+              draft-lmtlssss-highwayman-00>.
 
    [I-D.lmtlssss-exact-state-contraction]
               lmtlssss, "TAA: Exact State Contraction and Source-Bound
@@ -3163,12 +3179,21 @@ Internet-Draft          softspace and softerspace          December 2026
               lmtlssss, "leanonme v1.1.0: lean 4.35.0 formal
               specification spine including kinetic_school.lean (13
               modules, 146 axiom-checked theorems)",
-              Software colonytech/leanonme commit 267d705, 20 December
-              2026.
+              Software git.colony.technology/leanonme commit 28230ba,
+              DOI 10.5281/zenodo.25464635, 20 December 2026,
+              <https://doi.org/10.5281/zenodo.25464635>.
 
    [LIQUIDLIGHT-00]
               lmtlssss, "liquidlight: a universal display-observer
               optical transport primitive and reversible boundary-cut
+
+
+
+lmtlssss                  Expires 23 June 2027                 [Page 57]
+
+Internet-Draft          softspace and softerspace          December 2026
+
+
               presentation protocol over softspace and softerspace",
               Work in Progress, Internet-Draft, draft-lmtlssss-
               liquidlight-00, DOI 10.5281/zenodo.25454009, 19 December
@@ -3180,19 +3205,9 @@ Internet-Draft          softspace and softerspace          December 2026
               bound to nested kinetic collision fronts, n3a = 0 school
               sleep, and grp1 concentric round-point plates", Work in
               Progress, Internet-Draft, draft-lmtlssss-liquidlight-01,
-              20 December 2026, <https://datatracker.ietf.org/doc/html/
-              draft-lmtlssss-liquidlight-01>.
-
-
-
-
-
-
-
-lmtlssss                  Expires 23 June 2027                 [Page 57]
-
-Internet-Draft          softspace and softerspace          December 2026
-
+              DOI 10.5281/zenodo.25464699, 20 December 2026,
+              <https://datatracker.ietf.org/doc/html/draft-lmtlssss-
+              liquidlight-01>.
 
    [MINEFIELD-BIP]
               lmtlssss, "Shared-State Mining, Payback & Keyless
@@ -3210,6 +3225,15 @@ Internet-Draft          softspace and softerspace          December 2026
               DOI 10.5281/zenodo.24665054, November 2026,
               <https://doi.org/10.5281/zenodo.24665054>.
 
+   [PULSAR-100]
+              lmtlssss, "pulsar: sovereign nested kinetic pods on
+              softerspace, pbit, and highwayman grp1 round points
+              (version 1.0.0)", Software and
+              Monograph git.colony.technology/pulsar;
+              github.com/aquariuslab/pulsar,
+              DOI 10.5281/zenodo.25465349, 20 December 2026,
+              <https://doi.org/10.5281/zenodo.25465349>.
+
    [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
               Code: The Implementation Status Section", BCP 205,
               RFC 7942, DOI 10.17487/RFC7942, July 2016,
@@ -3218,6 +3242,13 @@ Internet-Draft          softspace and softerspace          December 2026
    [SKILLING2004]
               Skilling, J., "Programming the Hilbert Curve", AIP
               Conference Proceedings Vol. 707, pp. 381-387, 2004.
+
+
+
+lmtlssss                  Expires 23 June 2027                 [Page 58]
+
+Internet-Draft          softspace and softerspace          December 2026
+
 
    [SOFTSPACE-00]
               lmtlssss, "Softspace: Boundary-Locked Reversible State
@@ -3242,14 +3273,6 @@ Internet-Draft          softspace and softerspace          December 2026
               Nested Reversible State Spaces, Nested Softspace Thinking,
               Pure-Softspace Training, Boundary-Cut Fanout, and
               Verifiable Cavity Memory", Work in Progress, Internet-
-
-
-
-lmtlssss                  Expires 23 June 2027                 [Page 58]
-
-Internet-Draft          softspace and softerspace          December 2026
-
-
               Draft, draft-lmtlssss-softspace-02,
               DOI 10.5281/zenodo.24959973, 7 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-lmtlssss-
@@ -3275,6 +3298,14 @@ Internet-Draft          softspace and softerspace          December 2026
               <https://datatracker.ietf.org/doc/html/draft-lmtlssss-
               softspace-04>.
 
+
+
+
+lmtlssss                  Expires 23 June 2027                 [Page 59]
+
+Internet-Draft          softspace and softerspace          December 2026
+
+
    [SOFTSPACE-IPR-MATH]
               Lab, A., lmtlssss, Numa, M., and greebledMind, "Math
               Discovery Over a Pure-Softspace (Softspace^2 N2+N5)
@@ -3297,15 +3328,6 @@ Appendix A.  Changes Since draft-lmtlssss-softspace-02
       input-anchored damped ODE-recurrent cavities (alpha_0 = 0.9354,
       decay 0.6117, beta_in = 0.0577).
 
-
-
-
-
-lmtlssss                  Expires 23 June 2027                 [Page 59]
-
-Internet-Draft          softspace and softerspace          December 2026
-
-
    *  Recorded the 1,000-scout plus 50-round C11/OpenMP synthesis swarm
       receipts (13,887,908 verified Pass H particles, 0 B external disk,
       128/128 single-bit state_mismatch detection, 0.729732 vs 0.326879
@@ -3325,6 +3347,20 @@ Internet-Draft          softspace and softerspace          December 2026
       zenodo.24959973).
 
 Appendix B.  Changes Since draft-lmtlssss-softspace-03
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 23 June 2027                 [Page 60]
+
+Internet-Draft          softspace and softerspace          December 2026
+
 
    *  Added Section 6.8 specifying IMP-9 O(changed) 224-byte additive-
       PRF incremental seals (64-byte four-carrier Pass H header plus
@@ -3352,16 +3388,6 @@ Appendix B.  Changes Since draft-lmtlssss-softspace-03
       Section 4 separation from the 161.011 GB open cold Shannon source-
       coding floor).
 
-
-
-
-
-
-lmtlssss                  Expires 23 June 2027                 [Page 60]
-
-Internet-Draft          softspace and softerspace          December 2026
-
-
    *  Updated Section 9 across aquarius and aquariuslab/water (Release 5
       crystal, softspace_laws.wasm, and water.aquariuslab.org nested-
       Softspace photographic softspace_optics.wasm plus 12-vessel
@@ -3381,9 +3407,17 @@ Appendix C.  changes since draft-lmtlssss-softspace-04
       rule school-of-fish pod alignment with reversible momentum/phase
       conservation (school_couple_conserves_momentum,
       school_couple_left_inv, school_couple_right_inv), unified
-      sovereign pod confinement for both jolt_hosted_model and
-      plato_native_model (pod_preserves_confinement), exact generative-
+      sovereign pod confinement for both pulsar_hosted_model and
+      pulsar_native_model (pod_preserves_confinement), exact generative-
       law versus sparse n2 shannon surprise separation
+
+
+
+lmtlssss                  Expires 23 June 2027                 [Page 61]
+
+Internet-Draft          softspace and softerspace          December 2026
+
+
       (shannon_law_plus_surprise_exact,
       predictable_trajectory_zero_surprise), and the boundary-only
       language membrane binding highwayman grp1 geometric round points
@@ -3392,15 +3426,16 @@ Appendix C.  changes since draft-lmtlssss-softspace-04
    *  Vendored and verified proofs/lean/kinetic_school.lean (with
       policy.lean and algebra.lean) under Lean 4.35.0
       (-DwarningAsError=true, 0 sorry, standard axioms only) matching
-      canonical leanonme v1.1.0 commit 267d705.
+      canonical leanonme v1.1.0 commit 28230ba (DOI 10.5281/
+      zenodo.25464635).
 
    *  Extended Section 8.1 with optional keys 26
       (KineticSchoolChartDescriptor) and 27
       (BoundaryLanguageMembraneDescriptor), added fail-closed check 9 to
       Section 8, added the revision -05 verification receipt, updated
       Section 9 and Section 10, and added references [SOFTSPACE-04],
-      [HIGHWAYMAN-00], [LIQUIDLIGHT-00], [LIQUIDLIGHT-01], and
-      [LEAN-KINETIC-SCHOOL].
+      [HIGHWAYMAN-00], [LIQUIDLIGHT-00], [LIQUIDLIGHT-01],
+      [LEAN-KINETIC-SCHOOL], [PULSAR-100], and [AQUARIUS-222].
 
 Author's Address
 
@@ -3413,4 +3448,25 @@ Author's Address
 
 
 
-lmtlssss                  Expires 23 June 2027                 [Page 61]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 23 June 2027                 [Page 62]
