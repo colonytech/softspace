@@ -5,7 +5,7 @@ version: "05"
 date-released: 2026-12-20
 doi: 10.5281/zenodo.24782016
 url: "https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/"
-repository-code: "https://git.colony.technology/colonytech/softspace"
+repository-code: "https://git.colony.technology/softspace"
 license: CC-BY-4.0
 authors:
   - name: "lmtlssss"
