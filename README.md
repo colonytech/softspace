@@ -1,6 +1,6 @@
 # softspace
 
-we run on a quotient spine and verify cavity memory inside reversible state spaces that stay locked at their boundaries and nested.
+softspace separates the depth of a computation from the number of times it crosses a physical boundary. a program can compose reversible steps inside one closed state space and nest another space inside it. the observation map preserves the exact result at the boundary.
 
 **current revision:** `draft-lmtlssss-softspace-05` (`61` pages compiled with `xml2rfc 3.35.0`, `20` december `2026`, doi `10.5281/zenodo.25464671`, nested kinetic data structures with local collision certificates inside infinite dyadic `softerspace` charts, three-rule school-of-fish pod alignment across dynamic `n5` clusters for unified `pulsar` `v1.0.0` doi `10.5281/zenodo.25465349` and `aquarius 2.2.2` doi `10.5281/zenodo.25464866`, generative-law versus sparse `n2` shannon surprise separation, boundary-only language membrane over `highwayman` `grp1` round points and `liquidlight` collision-front observers, kernel-checked in `lean 4.35.0` under `proofs/lean/kinetic_school.lean`)
 
@@ -14,11 +14,13 @@ we run on a quotient spine and verify cavity memory inside reversible state spac
 
 we specify `softspace` using four objects: an interior state set `S`, a family of bijective interior transitions `f_i : S -> S`, one declared boundary cut `B`, and an exact commuting observation quotient `pi : S -> Q`, which together form a closed computational medium. because any composition of bijections stays bijective, interior execution erases zero logical bits and confines mandatory landauer erasure (`k_b t ln 2` per erased bit) to the boundary cut.
 
-accounting keeps four ledger columns strictly separated and never sums one column into another: logical erasure, algebraic contraction, source-coding conservation, and wall-plug power.
+we account separately for logical erasure, algebraic contraction, source-coding conservation and wall-plug power. each has its own unit and measurement.
 
 when we work directly at the level of exact reversible state, one quotient spine spans four tagged regimes:
 
-- **stock gpu native kernels (measured):** fixed `22.04 mj` tesla t4 boundary pass (`4.17x` faster than matched bit-sliced cuda; `2.50x` on apple m1 metal), `10^15` exact 64-bit crt transitions across `12` theorem `a17` channels (`4.76e10 tops/w`), `57.585` lossless bits/particle in pass `h`, `1.028x` native `u32` dram efficiency in pass `i`, `405x` theorem `a0` contraction on epfl `twenty`, and `particleaccelerator` `softspace` v2 saturating `12.72 gib` tesla t4 gddr6 with `853,876,080` particles (`8.5388e23` reversible `a17` transitions in `122.33 ms` at `223.36 gb/s`, `0` inverse errors), `16,777,216` embedded-clock `tau: 0->128->0` sha-256d fibers (`0` restore errors), and `1.5965 gh/s` `lop3` throughput (`5.56x` naive; `240.83 mh/s` on apple m1 metal).
+- **stock gpu native kernels.** one resident pass over `1,048,576` particles on a tesla t4 took `0.4902 ms` and `22.04 mJ`. the pass ran `4.17x` faster than matched bit-sliced cuda. the apple m1 metal comparison gave `2.50x`. inside the same pass, the crt workload composed `10^15` exact 64-bit steps per particle across `12` theorem `a17` channels (`4.76e10 TOPS/W`).
+  - pass `h` stored `57.585` lossless bits per particle. pass `i` reached `1.028x` native `u32` dram efficiency. theorem `a0` contracted the epfl `twenty` benchmark by `405x`.
+  - `particleaccelerator` with `softspace` v2 filled `12.72 GiB` of tesla t4 gddr6 with `853,876,080` particles. the run covered `8.5388e23` reversible `a17` transitions in `122.33 ms` at `223.36 GB/s` with zero inverse errors. all `16,777,216` embedded-clock `tau: 0->128->0` sha-256d fibers restored exactly. `lop3` throughput reached `1.5965 GH/s` (`5.56x` the naive implementation). the apple m1 metal run reached `240.83 MH/s`.
 - **binary isa equivalence on the quotient spine (measured):** unmodified `rv32ima` linux `6.5.12` cold boot in webgpu in `57.7 s` (`41,667` core junctions, `671,088,512` ram junctions, `7 / 7` sha-256 checkpoints across `51,304,055` instructions).
 - **verifiable cavity memory (measured):** `creature-lattice-002` on apple m1 metal mapping `21` quantized tensor leaves (`70,778,880` bytes, `247.726m` weights from `deepseek-v4.1-flash-1017` `layer0`) into `73.83 mib` unified gpu memory with `34.42 ms` eight-tier 4-ary sha-256 merkle sealing, `5.038 ms` fused metal pass (`14.05 gb/s`), and zero-drift reversible overlays (`restore_abs_err = 0.0`).
 - **physical resonator hardware (300 k 3d simulation):** `240 x 80 mm` benchtop cast-pmma `d_12` ring (`prototype 1.5.0`, doi `10.5281/zenodo.24665054`) and 300 k 1 l monocrystalline sapphire resonator simulation (`11.7m tops/w` gate-level, `23,400 tops/w` gross `int8` at `2 w` static perimeter power).
@@ -48,7 +50,7 @@ deterministic cbor (`rfc 8949`), `cose_sign1` (`rfc 9052`), and scitt (`rfc 9943
 
 ## lean 4.35.0 formal verification
 
-`proofs/lean/` vendors and checks six `lean 4.35.0` specification modules (`policy.lean`, `algebra.lean`, `reverse_uno.lean`, `jolt_spec.lean`, `cavity_core.lean`, `kinetic_school.lean`) enforced by `architecture-lock.json`:
+lean 4.35.0 checks 57 theorems and lemmas across the six modules in [proofs/lean](proofs/lean). ten of those theorems are in [kinetic_school.lean](proofs/lean/kinetic_school.lean). they cover the work of quiet pods, conservation of momentum, reversal, separation of banks, reconstruction from a law and its residual, and confinement. [architecture-lock.json](architecture-lock.json) names the required modules.
 
 ```sh
 cd proofs/lean
@@ -64,7 +66,7 @@ LEAN_PATH=. lean -R . -DwarningAsError=true -o kinetic_school.olean kinetic_scho
 
 - `draft-lmtlssss-softspace-05.xml`, `.txt`, `.html`: rfcxml v3 source and compiled `61`-page revision `-05` (`xml2rfc 3.35.0`).
 - `draft-lmtlssss-softspace-00..04.*`: frozen archival posted internet-draft revisions preserved verbatim.
-- `proofs/lean/`: `lean 4.35.0` formal proofs including `kinetic_school.lean` (`57` theorems/lemmas, `0` `sorry`, standard axioms only).
+- [proofs/lean](proofs/lean) contains the six checked modules with zero `sorry` and standard axioms only.
 - `architecture-lock.json`: mechanical lean-first, cavity confinement, and affirmative language lock manifest.
 - `receipts/`: ietf datatracker submission receipts, `imp-9` verification receipts, and zenodo publication receipts.
 - `CITATION.cff`: citation metadata updated for revision `05` (`2026-12-20`).
