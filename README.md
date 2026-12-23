@@ -2,6 +2,14 @@
 
 softspace composes reversible steps inside a closed state space. a program can nest one space inside another. this separates the depth of the computation from the number of times it crosses a physical boundary. the observation map preserves the exact result at that boundary.
 
+try [qbit](https://git.colony.technology/qbit) with node 20 or later. two linked ghz registers change their joint parity after a phase edit, and the inverse circuit restores all 4,096 state bytes.
+
+```sh
+git clone https://git.colony.technology/qbit.git
+cd qbit
+node bin/qbit.mjs entangle
+```
+
 **current revision:** `draft-lmtlssss-softspace-05` (`61` pages compiled with `xml2rfc 3.35.0`, `20` december `2026`, doi `10.5281/zenodo.25464671`, nested kinetic data structures with local collision certificates inside infinite dyadic `softerspace` charts, three-rule school-of-fish pod alignment across dynamic `n5` clusters for unified `pulsar` `v1.0.0` doi `10.5281/zenodo.25465349` and `aquarius 2.2.2` doi `10.5281/zenodo.25464866`, generative-law versus sparse `n2` shannon surprise separation, boundary-only language membrane over `highwayman` `grp1` round points and `liquidlight` collision-front observers, kernel-checked in `lean 4.35.0` under `proofs/lean/kinetic_school.lean`)
 
 **posted revision `-04`:** `draft-lmtlssss-softspace-04` (submission `174474`, state `posted`, doi `10.5281/zenodo.25454057`, `17` december `2026`, `imp-9` `224 b` additive-prf incremental seals, `144`-sphere mordell-zeckendorf dual carriers, `z/2z` mobius double covers, `3`-arity `da'at-20` borromean triads, and zero-gpu sparse pathway crystallization)
