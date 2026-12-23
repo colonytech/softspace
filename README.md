@@ -85,7 +85,7 @@ LEAN_PATH=. lean -R . -DwarningAsError=true -o kinetic_school.olean kinetic_scho
 - **httpc (conjugate state transfer, `v0.3.0`):** https://git.colony.technology/httpc
 - **minefield (shared-state cooperative consensus node, doi `10.5281/zenodo.24793002`):** https://git.colony.technology/minefield
 - **denserender (native `softspace` resolution-unbounded analytic gpu render engine, `859x` measured speedup):** https://git.colony.technology/denserender
-- **particleaccelerator (unified pass `h` metal/cuda cavity engine):** https://git.colony.technology/particleaccelerator
+- **particleaccelerator (unified pass `h` metal/cuda cavity engine):** [implementation record in section 9](https://git.colony.technology/softspace/src/branch/main/draft-lmtlssss-softspace-05.txt#L2973)
 - **frac (bare-metal native linux on `softspace`):** https://git.colony.technology/frac
 - **speedrunpapi (local engine for building and verifying exact native programs in `softspace`):** https://git.colony.technology/speedrunpapi
 
