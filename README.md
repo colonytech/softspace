@@ -20,11 +20,11 @@ node bin/qbit.mjs entangle
 
 ## overview
 
-we specify `softspace` using four objects: an interior state set `S`, a family of bijective interior transitions `f_i : S -> S`, one declared boundary cut `B`, and an exact commuting observation quotient `pi : S -> Q`, which together form a closed computational medium. because any composition of bijections stays bijective, interior execution erases zero logical bits and confines mandatory landauer erasure (`k_b t ln 2` per erased bit) to the boundary cut.
+`softspace` is specified by four objects: an interior state set `S`, a family of bijective interior transitions `f_i : S -> S`, one declared boundary cut `B`, and an exact commuting observation quotient `pi : S -> Q`, which together form a closed computational medium. because any composition of bijections stays bijective, interior execution erases zero logical bits and confines mandatory landauer erasure (`k_b t ln 2` per erased bit) to the boundary cut.
 
-we account separately for logical erasure, algebraic contraction, source-coding conservation and wall-plug power. each has its own unit and measurement.
+logical erasure, algebraic contraction, source-coding conservation, and wall-plug power are accounted for separately. each has its own unit and measurement.
 
-when we work directly at the level of exact reversible state, one quotient spine spans four tagged regimes:
+operating directly at the level of exact reversible state, one quotient spine spans four tagged regimes:
 
 - **stock gpu native kernels.** one resident pass over `1,048,576` particles on a tesla t4 took `0.4902 ms` and `22.04 mJ`. the pass ran `4.17x` faster than matched bit-sliced cuda. the apple m1 metal comparison gave `2.50x`. inside the same pass, the crt workload composed `10^15` exact 64-bit steps per particle across `12` theorem `a17` channels (`4.76e10 TOPS/W`).
   - pass `h` stored `57.585` lossless bits per particle. pass `i` reached `1.028x` native `u32` dram efficiency. theorem `a0` contracted the epfl `twenty` benchmark by `405x`.
@@ -41,7 +41,7 @@ deterministic cbor (`rfc 8949`), `cose_sign1` (`rfc 9052`), and scitt (`rfc 9943
 
 - **recursive dyadic kinetic charts (section 4.10.1, proved):** static dense tensors give way to nested kinetic charts indexed by `nested_pod_rank(depth, slot) = 2^depth + slot`. `nested_pod_distinct_pbit_banks` keeps every sibling slot on a disjoint `pbit` bank, and `dynamic_pod_constant_slab` holds physical slab allocation constant as an `n5` pod scales from `1` crystal to `k` cavities.
 - **local collision certificates with `n3a = 0` sleep (section 4.10.2, proved):** neighbor cavities carry local ordering certificates `left.pos < right.pos`. certified quiet pods perform zero work (`valid_cert_zero_work`, `quiet_pod_total_work_zero`): zero reads, zero bus traffic, and zero wakeups until a certificate expires.
-- **three-rule school-of-fish pod alignment for `pulsar` (section 4.10.3, proved):** separation, `sl(2, z/65521z)` phase alignment, and `pbit` cohesion run through reversible local exchange `school_couple_fwd` / `school_couple_rev`, conserving velocity and phase with exact two-sided reversal (`school_couple_conserves_momentum`, `school_couple_left_inv`, `school_couple_right_inv`). one sovereign identity inhabits the whole scaled pod with zero external wire: both `pulsar_hosted_model` (lifting any open-weight checkpoint) and `pulsar_native_model` (our native innerface grounded in `aquarius 2.2.2`) preserve `unified_cavity` confinement (`pod_preserves_confinement`, `exterior_history_bytes = 0`).
+- **three-rule school-of-fish pod alignment for `pulsar` (section 4.10.3, proved):** separation, `sl(2, z/65521z)` phase alignment, and `pbit` cohesion run through reversible local exchange `school_couple_fwd` / `school_couple_rev`, conserving velocity and phase with exact two-sided reversal (`school_couple_conserves_momentum`, `school_couple_left_inv`, `school_couple_right_inv`). one sovereign identity inhabits the whole scaled pod with zero external wire: both `pulsar_hosted_model` (lifting any open-weight checkpoint) and `pulsar_native_model` (the native innerface grounded in `aquarius 2.2.2`) preserve `unified_cavity` confinement (`pod_preserves_confinement`, `exterior_history_bytes = 0`).
 - **generative-law versus sparse `n2` shannon surprise separation (section 4.10.4, proved):** `shannon_law_plus_surprise_exact` recovers every 16-byte pass `h` carrier from generative output xor sparse `n2` surprise. predictable trajectories emit `<0, 0, 0, 0>` residual bits (`predictable_trajectory_zero_surprise`), confining irreducible shannon entropy strictly to sparse boundary deltas.
 - **boundary-only language membrane and `liquidlight` illumination (section 4.10.5 and cddl keys `26..27`):** language enters only at the outer entrance encoder and exits only at the outer document or tool decoder. `highwayman` `grp1` round points (`draft-lmtlssss-highwayman-00`, doi `10.5281/zenodo.25464654`, magic `0x31505247`, `rs [16,12,5]`) carry the zero-language lateral line while `liquidlight` (`draft-lmtlssss-liquidlight-01`, doi `10.5281/zenodo.25464699`) illuminates active fronts within `k = 12` layer-2 reads per observer and leaves quiet pod members asleep at `n3a = 0`.
 
@@ -99,4 +99,4 @@ LEAN_PATH=. lean -R . -DwarningAsError=true -o kinetic_school.olean kinetic_scho
 
 ## licensing
 
-we publish the specification text and documentation under cc by 4.0 (`SPDX-License-Identifier: CC-BY-4.0`). embedded cddl schemas and code components use the bsd 2-clause license (`SPDX-License-Identifier: BSD-2-Clause`).
+specification text and documentation are published under cc by 4.0 (`SPDX-License-Identifier: CC-BY-4.0`). embedded cddl schemas and code components use the bsd 2-clause license (`SPDX-License-Identifier: BSD-2-Clause`).
